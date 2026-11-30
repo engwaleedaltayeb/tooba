@@ -3001,7 +3001,7 @@
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4"/><path d="M8.5 7.5L12 4l3.5 3.5"/><path d="M5 12v5a3 3 0 0 0 3 3h8a3 3 0 0 0 3-3v-5"/></svg>
       <span id="aboutShareLabel">شارك الأجر واجعلها صدقة جارية عنك</span>
     </button>
-    <div class="about-ver">الإصدار 2.4.473</div>
+    <div class="about-ver">الإصدار 2.4.474</div>
     <button class="sheet-close" id="aboutClose">إغلاق</button>
   </div>
 </div>
@@ -9118,6 +9118,9 @@ document.getElementById('zqBody').addEventListener('click', (e) => { if(e.target
 function handleZkUrl(u){
   const m = /[#&?]zk=1\.(\d{1,4})\.([A-Za-z0-9_-]+)/.exec(u || '');
   if(!m) return false;
+  // (2.4.474) على أندرويد نفس الرابط يصل مرتين (appUrlOpen وgetLaunchUrl): نتجاهل التكرار حتى لا تحلّ رسالة «موجود بالفعل» محل شاشة النجاح
+  if(window.__zkLast && window.__zkLast.k === m[0] && Date.now() - window.__zkLast.t < 20000) return true;
+  window.__zkLast = { k:m[0], t:Date.now() };
   let text = '', count = Math.min(Math.max(parseInt(m[1], 10) || 1, 1), 1000);
   try{ text = new TextDecoder('utf-8', { fatal:true }).decode(b64uToU8(m[2])).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, '').trim(); }catch(e){ return false; }
   try{ history.replaceState(null, '', location.pathname + location.search); }catch(e){}
