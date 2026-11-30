@@ -1,4 +1,4 @@
-const VERSION = 'tooba-v2.4.465';
+const VERSION = 'tooba-v2.4.472';
 const CORE = [
   '/', '/index.html', '/manifest.webmanifest',
   '/icon-192.png', '/icon-512.png', '/icon-maskable-512.png', '/badge-96.png',
@@ -10,7 +10,12 @@ const CORE = [
 self.addEventListener('install', (e) => {
   e.waitUntil(
     caches.open(VERSION).then((cache) =>
-      Promise.allSettled(CORE.map((url) => cache.add(url)))
+      Promise.allSettled(CORE.map(async (url) => {
+        // /index.html بيتحوّل (308) لـ/ على Cloudflare Pages؛ رد محوَّل لا يصلح لطلب تنقّل (ERR_FAILED)، فنخزّن نسخة نظيفة
+        const res = await fetch(url, { cache: 'reload' });
+        if (!res.ok) return;
+        await cache.put(url, res.redirected ? new Response(await res.blob(), { status: 200, headers: res.headers }) : res);
+      }))
     ).then(() => self.skipWaiting())
   );
 });
@@ -45,7 +50,7 @@ self.addEventListener('fetch', (e) => {
             }
             return res;
           });
-          if (cached) { e.waitUntil(fresh.catch(() => {})); return cached; }
+          if (cached && !cached.redirected) { e.waitUntil(fresh.catch(() => {})); return cached; }
           return fresh.catch(() => caches.match('/'));
         })
       );
