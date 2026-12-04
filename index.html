@@ -2467,6 +2467,7 @@
   .mstk .mc + .mc{ margin-inline-start:-8px; }
   .mstk .mc:not(:last-child){ justify-content:flex-start; padding-inline-start:3px; }   /* الأيقونة في الجزء الظاهر من الدايرة (الدايرة التالية بتغطي طرفها) */
   .mstk .mc .aic{ width:14px; height:14px; fill:none; stroke:currentColor; stroke-width:2.1; stroke-linecap:round; stroke-linejoin:round; }
+  .mstk .mc.on{ background:var(--accent); border-color:var(--accent); color:var(--on-brand); }
   .mstk .mc.md svg{ width:16px; height:16px; fill:currentColor; stroke:none; }
   .achip.aord{ position:relative; width:52px; min-width:0; padding:0; border-style:dashed; color:var(--accent-text); border-color:color-mix(in srgb, var(--accent) 55%, transparent); box-shadow:none; background:transparent; }
   .achip.on{ background:var(--accent); border-color:var(--accent); color:var(--on-brand); }
@@ -3106,7 +3107,7 @@
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4"/><path d="M8.5 7.5L12 4l3.5 3.5"/><path d="M5 12v5a3 3 0 0 0 3 3h8a3 3 0 0 0 3-3v-5"/></svg>
       <span id="aboutShareLabel">شارك الأجر واجعلها صدقة جارية عنك</span>
     </button>
-    <div class="about-ver">الإصدار 2.4.528</div>
+    <div class="about-ver">الإصدار 2.4.529</div>
     <button class="sheet-close" id="aboutClose">إغلاق</button>
   </div>
 </div>
@@ -7523,14 +7524,17 @@ function moreSeen(){ try{ const a = JSON.parse(localStorage.getItem(MORE_SEEN_KE
 function moreNew(){ const h = secHome(), seen = moreSeen(); return SEC_DEF.some(k => !h.includes(k) && !seen.includes(k)); }
 // (2.4.527) أيقونة «المزيد»: دوائر متراكبة (مثل صور المستخدمين) فيها أيقونات أول قسمين غير مثبّتين فعلًا، وآخرها دايرة ثلاث نقاط
 function moreStack(){
-  const home = secHome(), rest = SEC_DEF.filter(k => !home.includes(k)).slice(0, 2);
+  const home = secHome(), cards = secView === 'cards';
+  const act = cards && SEC_DEF.includes(mode) && !home.includes(mode) ? mode : null;   // قسم مفتوح من جوه «المزيد»: دايرته خضرا أول واحدة
+  const rest = SEC_DEF.filter(k => !home.includes(k) && k !== act).slice(0, act ? 1 : 2), keys = act ? [act].concat(rest) : rest;
   let h = '';
-  rest.forEach((k) => { const c = document.querySelector('#adhkarSel .achip[data-m="' + k + '"] .aic'); if(c) h += '<i class="mc">' + c.outerHTML + '</i>'; });
+  keys.forEach((k) => { const c = document.querySelector('#adhkarSel .achip[data-m="' + k + '"] .aic'); if(c) h += '<i class="mc' + (k === act ? ' on' : '') + '">' + c.outerHTML + '</i>'; });
   h += '<i class="mc md"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5.5" cy="12" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="18.5" cy="12" r="1.9"/></svg></i>';
   document.querySelectorAll('#secMore, #svMore').forEach((b) => {
     let st = b.querySelector('.mstk');
     if(!st){ st = document.createElement('span'); st.className = 'mstk'; st.setAttribute('aria-hidden', 'true'); const old = [...b.children].find(c => c.tagName === 'svg'); if(old) b.replaceChild(st, old); else b.insertBefore(st, b.firstChild); }
-    if(st.dataset.sig !== h){ st.innerHTML = h; st.dataset.sig = h; }
+    const hh = b.id === 'svMore' ? h : h.replace(/ on"/g, '"');   // الشريط: القسم المفتوح ظاهر أصلًا كشريحة خضرا
+    if(st.dataset.sig !== hh){ st.innerHTML = hh; st.dataset.sig = hh; }
   });
 }
 function secMoreDot(){ document.querySelectorAll('#secMore, #svMore').forEach(b => b.classList.toggle('has-new', moreNew())); try{ moreStack(); }catch(e){} }
@@ -7634,6 +7638,7 @@ function svUpdate(){
     b.classList.toggle('on', on); b.classList.toggle('done', done); b.setAttribute('aria-pressed', on ? 'true' : 'false');
     b.querySelector('.sv-bar u').style.width = (p.t ? Math.round(p.d / p.t * 100) : 0) + '%';
   });
+  try{ moreStack(); }catch(e){}   // (2.4.529) دايرة القسم المفتوح من «المزيد»
 }
 window.svBuild = svBuild; window.svUpdate = svUpdate;
 // ---------- (2.4.520) سحب المربعات في وضع الترتيب (بدون ضغط مطوّل): الترتيب بخاصية order فلا تُنقل عقد الصفحة أثناء اللمس ----------
