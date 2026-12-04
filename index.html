@@ -101,6 +101,7 @@
     --accent-out:var(--brand);
     --accent-mosque:var(--brand);
     --accent-food:var(--brand);
+    --accent-fast:var(--brand);
     --accent-travel:var(--brand);
     --accent-tasbeeh:var(--brand);
     --bell-on:var(--brand-text);
@@ -270,6 +271,9 @@
   .sec-ic.play .frk{ animation:saFrk 1.2s ease-in-out .2s; }
   .sec-ic.play .knf{ animation:saFrk 1.2s ease-in-out .45s; }
   @keyframes saFrk{ 0%,100%{ transform:none; } 45%{ transform:translateY(-2px) rotate(-6deg); } }
+  /* (2.4.503) الصيام: مستوى الماء في الكوب يعلى، وهلال صغير يظهر بجواره */
+  .sec-ic.play .wtr{ animation:saWtr 1.8s ease-in-out .2s; }
+  @keyframes saWtr{ 0%,100%{ transform:none; opacity:1; } 28%{ transform:translateY(5px); opacity:0; } 75%{ transform:none; opacity:1; } }
   .sec-ic.play .pln{ animation:saPln 2.2s cubic-bezier(.5,0,.3,1) .2s; }
   @keyframes saPln{ 0%{ transform:none; opacity:1; } 40%{ transform:translateY(-14px) scale(.8); opacity:0; } 41%{ transform:translateY(14px) scale(.8); opacity:0; } 80%,100%{ transform:none; opacity:1; } }
   .sec-ic.play svg.ts circle{ animation:saBead .5s ease-in-out; }
@@ -2381,7 +2385,7 @@
   .toggle{ display:none !important; }
   .about-wrap{ display:none !important; }
   #syncBtn{ display:none !important; }
-  body[data-mode="morning"] .font-ctrl, body[data-mode="evening"] .font-ctrl, body[data-mode="prayer"] .font-ctrl, body[data-mode="sleep"] .font-ctrl, body[data-mode="wake"] .font-ctrl, body[data-mode="wudu"] .font-ctrl, body[data-mode="out"] .font-ctrl, body[data-mode="mosque"] .font-ctrl, body[data-mode="food"] .font-ctrl, body[data-mode="travel"] .font-ctrl{ display:none; }
+  body[data-mode="morning"] .font-ctrl, body[data-mode="evening"] .font-ctrl, body[data-mode="prayer"] .font-ctrl, body[data-mode="sleep"] .font-ctrl, body[data-mode="wake"] .font-ctrl, body[data-mode="wudu"] .font-ctrl, body[data-mode="out"] .font-ctrl, body[data-mode="mosque"] .font-ctrl, body[data-mode="food"] .font-ctrl, body[data-mode="fast"] .font-ctrl, body[data-mode="travel"] .font-ctrl{ display:none; }
   .promo:not(.in-settings):not(.inline){ display:none !important; }   /* (2.4.153) النسخة الداخلية (حبّاية) رجعت تحت الأذكار؛ الثابت لسه مخفي */
   .wrap{ padding-bottom:calc(104px + var(--sa-bottom)) !important; }
   /* الشرائح */
@@ -2393,6 +2397,48 @@
   .achip{ display:inline-flex; align-items:center; justify-content:center; gap:9px; flex-shrink:0; height:52px; min-width:128px; padding:0 28px; border-radius:999px; border:1px solid var(--border); background:var(--surface); color:var(--text); font-family:inherit; font-size:17px; font-weight:500; white-space:nowrap; cursor:pointer; box-shadow:0 1px 3px var(--shadow); transition:background .3s ease, color .3s ease, border-color .3s ease, transform .15s ease; }
   .achip .aic{ width:20px; height:20px; flex:none; fill:none; stroke:currentColor; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; }
   .achip.soon{ opacity:.62; }
+  .achip.nohome{ display:none; }
+  /* (2.4.511) نقطة «جديد» على المزيد */
+  /* (2.4.520) وضع الترتيب: المربعات تهتز ويمكن سحبها فورًا */
+  @keyframes svJigA{ from{ transform:rotate(-1.4deg); } to{ transform:rotate(1.4deg); } }
+  @keyframes svJigB{ from{ transform:rotate(1.4deg); } to{ transform:rotate(-1.4deg); } }
+  .svgrid.edit .sv-card[data-m]{ animation:svJigA .22s ease-in-out infinite alternate; touch-action:none; cursor:grab; user-select:none; -webkit-user-select:none; -webkit-touch-callout:none; }
+  .svgrid.edit .sv-card[data-m]:nth-child(even){ animation-name:svJigB; animation-duration:.27s; }
+  .svgrid.edit .sv-card[data-m].sv-ph{ opacity:.28; animation:none; }
+  @media (prefers-reduced-motion:reduce){ .svgrid.edit .sv-card[data-m]{ animation:none !important; outline:2px dashed color-mix(in srgb, var(--accent) 60%, transparent); outline-offset:-3px; } }
+  .sv-ghost{ position:fixed !important; z-index:9999; margin:0 !important; pointer-events:none; box-shadow:0 14px 30px var(--shadow); animation:none !important; touch-action:none; }
+  .sv-hint{ display:none; grid-column:1 / -1; text-align:center; font-size:13px; color:var(--text-dim); margin-top:2px; }
+  .svgrid.edit .sv-hint{ display:block; }
+  .sv-mv{ display:none; position:absolute; top:7px; inset-inline-end:8px; width:17px; height:17px; opacity:.6; pointer-events:none; }
+  .sv-mv svg{ width:17px; height:17px; fill:currentColor; stroke:none; display:block; }
+  .svgrid.edit .sv-mv{ display:block; }
+  .sv-card.on .sv-mv{ opacity:.8; }
+  .sv-reset{ display:none; grid-column:1 / -1; justify-self:center; margin-top:2px; padding:8px 16px; border:0; border-radius:999px; background:transparent; color:var(--text-dim); font-family:inherit; font-size:13px; cursor:pointer; -webkit-tap-highlight-color:transparent; }
+  .svgrid.edit .sv-reset.show{ display:block; }
+  .sv-reset.armed{ color:#c0392b; font-weight:600; }
+  .mr-end{ display:inline-flex; align-items:center; gap:4px; }
+  .mr-ord{ border:0; background:transparent; padding:2px 8px; margin:-3px 0; border-radius:999px; font-family:inherit; font-size:13px; color:var(--accent-text); display:inline-flex; align-items:center; gap:4px; cursor:pointer; -webkit-tap-highlight-color:transparent; }
+  .mr-ord svg{ width:15px; height:15px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+  .sv-card.act.editing{ background:var(--accent); color:var(--on-brand); border-style:solid; border-color:var(--accent); }
+  .mdot{ display:none; position:absolute; top:8px; inset-inline-end:8px; width:9px; height:9px; border-radius:50%; background:var(--accent); box-shadow:0 0 0 2px var(--bg); pointer-events:none; }
+  .has-new > .mdot{ display:block; }
+  /* (2.4.511) نافذة المزيد: كل الأقسام، والدبوس لإظهار القسم في الرئيسية */
+  .mr-grid{ display:grid; grid-template-columns:repeat(3, 1fr); gap:10px; flex:1 1 auto; min-height:0; overflow-y:auto; overscroll-behavior:contain; margin:0 -8px 14px; padding:2px 8px; align-content:start; }
+  .mr-h{ grid-column:1 / -1; display:flex; justify-content:space-between; align-items:center; margin:10px 2px 0; font-size:13px; color:var(--text-dim); }
+  .mr-h:first-child{ margin-top:2px; }
+  .mr-hc{ direction:ltr; font-variant-numeric:tabular-nums; }
+  .mr-t{ position:relative; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px; min-width:0; min-height:92px; padding:14px 4px 12px; border-radius:20px; border:1px solid var(--border); background:var(--surface); color:var(--text); font-size:14px; font-weight:500; line-height:1.25; text-align:center; cursor:pointer; box-shadow:0 1px 3px var(--shadow); -webkit-tap-highlight-color:transparent; transition:transform .15s ease, opacity .2s ease; }
+  .mr-t:active{ transform:scale(.96); }
+  .mr-t > svg.aic{ width:22px; height:22px; flex:none; fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; }
+  .mr-n{ max-width:100%; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; padding:0 4px; }
+  @keyframes mrShake{ 0%,100%{ transform:translateX(0); } 18%{ transform:translateX(-8px); } 38%{ transform:translateX(7px); } 58%{ transform:translateX(-5px); } 78%{ transform:translateX(3px); } }
+  .mr-t.shake, #moreNote.shake{ animation:mrShake .46s cubic-bezier(.36,.07,.19,.97); }
+  .mr-t.home{ border-color:color-mix(in srgb, var(--accent) 55%, var(--border)); }
+  .mr-t.soon{ opacity:.55; border-style:dashed; box-shadow:none; background:transparent; }
+  .mr-pin{ position:absolute; top:3px; inset-inline-start:3px; width:30px; height:30px; padding:0; border:0; border-radius:50%; background:transparent; color:var(--text-dim); display:flex; align-items:center; justify-content:center; cursor:pointer; -webkit-tap-highlight-color:transparent; }
+  .mr-pin svg{ width:16px; height:16px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+  .mr-t.home .mr-pin{ color:var(--accent-text); }
+  .mr-t.home .mr-pin svg{ fill:currentColor; fill-opacity:.22; }
   .achip:active{ transform:scale(.96); }
   /* (2.4.245) الأقسام ككروت في نفس مكان الشريط */
   .svgrid{ display:none; grid-template-columns:repeat(3, 1fr); gap:10px; margin:26px 0 12px; }
@@ -2411,7 +2457,7 @@
   .sv-card.on{ background:var(--accent); border-color:var(--accent); color:var(--on-brand); }
   .sv-card.on .sv-bar u{ background:var(--on-brand); }
   .sv-card.act{ border-style:dashed; box-shadow:none; background:transparent; color:var(--accent-text); border-color:color-mix(in srgb, var(--accent) 55%, transparent); }
-  .achip.aord{ width:52px; min-width:0; padding:0; border-style:dashed; color:var(--accent-text); border-color:color-mix(in srgb, var(--accent) 55%, transparent); box-shadow:none; background:transparent; }
+  .achip.aord{ position:relative; width:52px; min-width:0; padding:0; border-style:dashed; color:var(--accent-text); border-color:color-mix(in srgb, var(--accent) 55%, transparent); box-shadow:none; background:transparent; }
   .achip.on{ background:var(--accent); border-color:var(--accent); color:var(--on-brand); }
   body[data-mode="tasbeeh"] .asel, body.settings-open .asel{ display:none; }
   body.intro-go .asel{ animation:rvIn .85s cubic-bezier(.2,.8,.3,1) backwards; animation-delay:calc(2 * 80ms); }
@@ -2760,7 +2806,7 @@
     </button>
   </div>
 
-  <div class="asel" id="adhkarSel" role="group" aria-label="الأذكار"><button type="button" class="achip on" data-m="morning"><svg class="aic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/></svg><span>الصباح</span></button><button type="button" class="achip" data-m="evening"><svg class="aic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg><span>المساء</span></button><button type="button" class="achip" data-m="wudu"><svg class="aic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5c3.4 4.1 5.5 7 5.5 10a5.5 5.5 0 0 1-11 0c0-3 2.1-5.9 5.5-10Z"/></svg><span>الوضوء</span></button><button type="button" class="achip" data-m="out"><svg class="aic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4.5A1.5 1.5 0 0 1 6.5 3h11A1.5 1.5 0 0 1 19 4.5V21M3 21h18M8 21V6.5a.5.5 0 0 1 .5-.5h7a.5.5 0 0 1 .5.5V21M13.2 13.5h1.6"/></svg><span>الخروج</span></button><button type="button" class="achip" data-m="mosque"><svg class="aic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 21h20M7 21v-7a5 5 0 0 1 10 0v7M12 9V6.5M10.5 21v-2.5a1.5 1.5 0 0 1 3 0V21M2.5 21V11.5L3.5 9l1 2.5V21M19.5 21V11.5L20.5 9l1 2.5V21"/></svg><span>المسجد</span></button><button type="button" class="achip" data-m="prayer"><svg class="aic" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="4.5" width="12" height="15" rx="1.5"/><path d="M9 17v-4.5l3-3.5 3 3.5V17M8 2.5v2M12 2.5v2M16 2.5v2M8 19.5v2M12 19.5v2M16 19.5v2"/></svg><span>بعد الصلاة</span></button><button type="button" class="achip" data-m="food"><svg class="aic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5.5"/><path d="M3 4v4a1.5 1.5 0 0 0 3 0V4M4.5 4v16M20.5 20V4c-1.5 1-2.5 3-2.5 6v3h2.5"/></svg><span>الطعام</span></button><button type="button" class="achip" data-m="travel"><svg class="aic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5Z"/></svg><span>السفر</span></button><button type="button" class="achip" data-m="sleep"><svg class="aic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.4 10.1a4.2 4.2 0 0 0 6.3 6.3 6.3 6.3 0 1 1-6.3-6.3ZM13 3.5h5l-5 6h5"/></svg><span>النوم</span></button><button type="button" class="achip" data-m="wake"><svg class="aic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18h18M6.5 18a5.5 5.5 0 0 1 11 0M12 6.5V9M4.6 10.6l1.7 1.5M19.4 10.6l-1.7 1.5"/></svg><span>الاستيقاظ</span></button><button type="button" class="achip aord" id="secOrd" aria-label="ترتيب الأقسام"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4v16"/><path d="M4.5 7.5L8 4l3.5 3.5"/><path d="M16 20V4"/><path d="M12.5 16.5L16 20l3.5-3.5"/></svg></button><button type="button" class="achip aord" id="svBtn" aria-label="عرض الأقسام ككروت"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.6"/></svg></button></div>
+  <div class="asel" id="adhkarSel" role="group" aria-label="الأذكار"><button type="button" class="achip on" data-m="morning"><svg class="aic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/></svg><span>الصباح</span></button><button type="button" class="achip" data-m="evening"><svg class="aic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg><span>المساء</span></button><button type="button" class="achip" data-m="wudu"><svg class="aic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5c3.4 4.1 5.5 7 5.5 10a5.5 5.5 0 0 1-11 0c0-3 2.1-5.9 5.5-10Z"/></svg><span>الوضوء</span></button><button type="button" class="achip" data-m="out"><svg class="aic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4.5A1.5 1.5 0 0 1 6.5 3h11A1.5 1.5 0 0 1 19 4.5V21M3 21h18M8 21V6.5a.5.5 0 0 1 .5-.5h7a.5.5 0 0 1 .5.5V21M13.2 13.5h1.6"/></svg><span>الخروج</span></button><button type="button" class="achip" data-m="mosque"><svg class="aic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 21h20M7 21v-7a5 5 0 0 1 10 0v7M12 9V6.5M10.5 21v-2.5a1.5 1.5 0 0 1 3 0V21M2.5 21V11.5L3.5 9l1 2.5V21M19.5 21V11.5L20.5 9l1 2.5V21"/></svg><span>المسجد</span></button><button type="button" class="achip" data-m="prayer"><svg class="aic" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="4.5" width="12" height="15" rx="1.5"/><path d="M9 17v-4.5l3-3.5 3 3.5V17M8 2.5v2M12 2.5v2M16 2.5v2M8 19.5v2M12 19.5v2M16 19.5v2"/></svg><span>بعد الصلاة</span></button><button type="button" class="achip" data-m="food"><svg class="aic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5.5"/><path d="M3 4v4a1.5 1.5 0 0 0 3 0V4M4.5 4v16M20.5 20V4c-1.5 1-2.5 3-2.5 6v3h2.5"/></svg><span>الطعام</span></button><button type="button" class="achip" data-m="fast"><svg class="aic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 8h11l-1.4 12.2a1.4 1.4 0 0 1-1.4 1.3H9.3a1.4 1.4 0 0 1-1.4-1.3L6.5 8ZM7.3 14h9.4"/></svg><span>الصيام</span></button><button type="button" class="achip" data-m="travel"><svg class="aic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5Z"/></svg><span>السفر</span></button><button type="button" class="achip" data-m="sleep"><svg class="aic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.4 10.1a4.2 4.2 0 0 0 6.3 6.3 6.3 6.3 0 1 1-6.3-6.3ZM13 3.5h5l-5 6h5"/></svg><span>النوم</span></button><button type="button" class="achip" data-m="wake"><svg class="aic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18h18M6.5 18a5.5 5.5 0 0 1 11 0M12 6.5V9M4.6 10.6l1.7 1.5M19.4 10.6l-1.7 1.5"/></svg><span>الاستيقاظ</span></button><button type="button" class="achip aord" id="secMore" aria-label="المزيد من الأقسام"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.6"/><path d="M16.8 13.8v6M13.8 16.8h6"/></svg><i class="mdot"></i></button><button type="button" class="achip aord" id="secOrd" aria-label="ترتيب الأقسام"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4v16"/><path d="M4.5 7.5L8 4l3.5 3.5"/><path d="M16 20V4"/><path d="M12.5 16.5L16 20l3.5-3.5"/></svg></button><button type="button" class="achip aord" id="svBtn" aria-label="عرض الأقسام ككروت"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.6"/></svg></button></div>
   <div class="svgrid" id="svGrid" role="group" aria-label="الأقسام"></div>
 
   <div class="font-ctrl" aria-label="حجم الخط">
@@ -3049,7 +3095,7 @@
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4"/><path d="M8.5 7.5L12 4l3.5 3.5"/><path d="M5 12v5a3 3 0 0 0 3 3h8a3 3 0 0 0 3-3v-5"/></svg>
       <span id="aboutShareLabel">شارك الأجر واجعلها صدقة جارية عنك</span>
     </button>
-    <div class="about-ver">الإصدار 2.4.502</div>
+    <div class="about-ver">الإصدار 2.4.524</div>
     <button class="sheet-close" id="aboutClose">إغلاق</button>
   </div>
 </div>
@@ -3135,6 +3181,16 @@
     <div class="zsheet-note" id="dlLinked" hidden>هذا الجهاز مرتبط بأجهزة أخرى؛ سيُفصل عنها وتبقى بياناتها كما هي.</div>
     <button class="done-btn wird-del" id="dlGo"><span>احذف بياناتي</span></button>
     <button class="sheet-close" id="dlCancel">إلغاء</button>
+  </div>
+</div>
+
+<div class="sheet-overlay" id="moreOverlay">
+  <div class="sheet" style="max-height:92vh;display:flex;flex-direction:column;">
+    <div class="sheet-handle"></div>
+    <h2>المزيد</h2>
+    <div class="zsheet-note" id="moreNote">اضغط القسم لفتحه، والدبوس لإظهاره في الرئيسية.</div>
+    <div class="mr-grid" id="moreGrid"></div>
+    <button class="sheet-close" id="moreDone">تم</button>
   </div>
 </div>
 
@@ -3381,6 +3437,13 @@ data.food = [
   {text:"اللّهمّ بارك لهم فيما رزقتهم، واغفر لهم وارحمهم", count:1, when:"لصاحب الطعام"},
   {text:"اللّهمّ أطعم من أطعمني، واسق من سقاني", count:1, when:"لصاحب الطعام"}
 ];
+// (2.4.503) أذكار الصيام (بموافقة المستخدم على «ذهب الظمأ» وهو حسن، وإظهار الهلال دائمًا)
+data.fast = [
+  {text:"ذهب الظّمأ، وابتلّت العروق، وثبت الأجر إن شاء اللّه", count:1, when:"عند الفطر"},
+  {text:"أفطر عندكم الصّائمون، وأكل طعامكم الأبرار، وصلّت عليكم الملائكة", count:1, when:"إذا أفطر عند أحد"},
+  {text:"إنّي صائم", count:2, when:"إذا شاتمه أحد أو قاتله"},
+  {text:"اللّهمّ أَهِلَّه علينا باليُمن والإيمان، والسّلامة والإسلام، ربّي وربّك اللّه", count:1, when:"عند رؤية هلال رمضان"}
+];
 data.travel = [
   {text:"بسم اللّه، الحمد للّه، سُبْحَانَ الَّذِي سَخَّرَ لَنَا هَٰذَا وَمَا كُنَّا لَهُ مُقْرِنِينَ، وَإِنَّا إِلَىٰ رَبِّنَا لَمُنْقَلِبُونَ، الحمد للّه، الحمد للّه، الحمد للّه، اللّه أكبر، اللّه أكبر، اللّه أكبر، سبحانك إنّي ظلمت نفسي فاغفر لي، فإنّه لا يغفر الذّنوب إلّا أنت", count:1, when:"عند الركوب"},
   {text:"اللّه أكبر، اللّه أكبر، اللّه أكبر، سُبْحَانَ الَّذِي سَخَّرَ لَنَا هَٰذَا وَمَا كُنَّا لَهُ مُقْرِنِينَ، وَإِنَّا إِلَىٰ رَبِّنَا لَمُنْقَلِبُونَ، اللّهمّ إنّا نسألك في سفرنا هذا البرّ والتّقوى، ومن العمل ما ترضى، اللّهمّ هوّن علينا سفرنا هذا واطو عنّا بعده، اللّهمّ أنت الصّاحب في السّفر، والخليفة في الأهل، اللّهمّ إنّي أعوذ بك من وعثاء السّفر، وكآبة المنظر، وسوء المنقلب في المال والأهل", count:1, when:"دعاء السفر"},
@@ -3390,10 +3453,10 @@ data.travel = [
   {text:"أستودعكم اللّه الّذي لا تضيع ودائعه", count:1, when:"المسافر لمن يودّعه"},
   {text:"أستودع اللّه دينك، وأمانتك، وخواتيم عملك", count:1, when:"لمن تودّعه"}
 ];
-const GAP_FRESH = { wudu:30 * 60 * 1000, out:30 * 60 * 1000, mosque:120 * 60 * 1000, food:60 * 60 * 1000, travel:360 * 60 * 1000 };
+const GAP_FRESH = { wudu:30 * 60 * 1000, out:30 * 60 * 1000, mosque:120 * 60 * 1000, food:60 * 60 * 1000, fast:120 * 60 * 1000, travel:360 * 60 * 1000 };
 let mode = "morning";
 let bannerLockUntil = 0;
-let progress = { morning:{}, evening:{}, prayer:{}, sleep:{}, wake:{}, wudu:{}, out:{}, mosque:{}, food:{}, travel:{} };
+let progress = { morning:{}, evening:{}, prayer:{}, sleep:{}, wake:{}, wudu:{}, out:{}, mosque:{}, food:{}, fast:{}, travel:{} };
 
 // يوم تحميل الصفحة: كل ما يتحفظ يُوسَم بيه (مش بتاريخ لحظة الحفظ)، عشان لو الصفحة فضلت مفتوحة بعد منتصف الليل ما يتحسبش تقدّم أمس كأنه تقدّم اليوم
 const BOOT_DAY = new Date().toDateString();
@@ -3410,7 +3473,7 @@ const STORAGE_KEY = 'tooba-progress-v1';
   }catch(e){ /* تجاهل أي خطأ في القراءة، الصفحة تشتغل عادي بدون حفظ */ }
 })();
 
-['morning','evening','prayer','sleep','wake','wudu','out','mosque','food','travel'].forEach(k => { if(!progress[k]) progress[k] = {}; });
+['morning','evening','prayer','sleep','wake','wudu','out','mosque','food','fast','travel'].forEach(k => { if(!progress[k]) progress[k] = {}; });
 // (2.4.173) أرقام أذكار الاستيقاظ اتغيّرت بعد شيل أول ذكر: نصفّر تقدّمها مرة واحدة
 try{ if(localStorage.getItem('tooba-wake-v') !== '2'){ progress.wake = {}; const o = JSON.parse(localStorage.getItem('tooba-order') || 'null'); if(o && o.wake){ delete o.wake; localStorage.setItem('tooba-order', JSON.stringify(o)); } localStorage.setItem('tooba-wake-v', '2'); } }catch(e){}
 // أذكار النوم محفوظة لوحدها بمفتاح «الليلة» (من 12 الظهر لـ12 الظهر)
@@ -3443,10 +3506,10 @@ const listEl = document.getElementById('list');
 const body = document.body;
 const btnMorning = document.getElementById('btnMorning');
 const btnEvening = document.getElementById('btnEvening');
-const MODE_TITLES = { morning:'أذكار الصباح', evening:'أذكار المساء', prayer:'أذكار بعد الصلاة', sleep:'أذكار النوم', wake:'أذكار الاستيقاظ', wudu:'أذكار الوضوء', out:'أذكار الخروج من المنزل', mosque:'أذكار المسجد', food:'أذكار الطعام', travel:'أذكار السفر', tasbeeh:'السبحة' };
-const MODE_DONE = { morning:'أتممت أذكار الصباح', evening:'أتممت أذكار المساء', prayer:'أتممت أذكار بعد الصلاة', sleep:'أتممت أذكار النوم', wake:'أتممت أذكار الاستيقاظ', wudu:'أتممت أذكار الوضوء', out:'أتممت أذكار الخروج من المنزل', mosque:'أتممت أذكار المسجد', food:'أتممت أذكار الطعام', travel:'أتممت أذكار السفر' };
-const MODE_REMIND_BTN = { morning:'ذكّر أحبابك بأذكار الصباح', evening:'ذكّر أحبابك بأذكار المساء', prayer:'ذكّر أحبابك بأذكار بعد الصلاة', sleep:'ذكّر أحبابك بأذكار النوم', wake:'ذكّر أحبابك بأذكار الاستيقاظ', wudu:'ذكّر أحبابك بأذكار الوضوء', out:'ذكّر أحبابك بأذكار الخروج', mosque:'ذكّر أحبابك بأذكار المسجد', food:'ذكّر أحبابك بأذكار الطعام', travel:'ذكّر أحبابك بأذكار السفر' };
-const MODE_REMIND = { morning:'لا تنسَ أذكار الصباح 🤍 ذكّرتك بها هنا:', evening:'لا تنسَ أذكار المساء 🤍 ذكّرتك بها هنا:', prayer:'لا تنسَ أذكار بعد الصلاة 🤍 ذكّرتك بها هنا:', sleep:'لا تنسَ أذكار النوم 🤍 ذكّرتك بها هنا:', wake:'لا تنسَ أذكار الاستيقاظ 🤍 ذكّرتك بها هنا:', wudu:'لا تنسَ أذكار الوضوء 🤍 ذكّرتك بها هنا:', out:'لا تنسَ أذكار الخروج من المنزل 🤍 ذكّرتك بها هنا:', mosque:'لا تنسَ أذكار المسجد 🤍 ذكّرتك بها هنا:', food:'لا تنسَ أذكار الطعام 🤍 ذكّرتك بها هنا:', travel:'لا تنسَ أذكار السفر 🤍 ذكّرتك بها هنا:' };
+const MODE_TITLES = { morning:'أذكار الصباح', evening:'أذكار المساء', prayer:'أذكار بعد الصلاة', sleep:'أذكار النوم', wake:'أذكار الاستيقاظ', wudu:'أذكار الوضوء', out:'أذكار الخروج من المنزل', mosque:'أذكار المسجد', food:'أذكار الطعام', fast:'أذكار الصيام', travel:'أذكار السفر', tasbeeh:'السبحة' };
+const MODE_DONE = { morning:'أتممت أذكار الصباح', evening:'أتممت أذكار المساء', prayer:'أتممت أذكار بعد الصلاة', sleep:'أتممت أذكار النوم', wake:'أتممت أذكار الاستيقاظ', wudu:'أتممت أذكار الوضوء', out:'أتممت أذكار الخروج من المنزل', mosque:'أتممت أذكار المسجد', food:'أتممت أذكار الطعام', fast:'أتممت أذكار الصيام', travel:'أتممت أذكار السفر' };
+const MODE_REMIND_BTN = { morning:'ذكّر أحبابك بأذكار الصباح', evening:'ذكّر أحبابك بأذكار المساء', prayer:'ذكّر أحبابك بأذكار بعد الصلاة', sleep:'ذكّر أحبابك بأذكار النوم', wake:'ذكّر أحبابك بأذكار الاستيقاظ', wudu:'ذكّر أحبابك بأذكار الوضوء', out:'ذكّر أحبابك بأذكار الخروج', mosque:'ذكّر أحبابك بأذكار المسجد', food:'ذكّر أحبابك بأذكار الطعام', fast:'ذكّر أحبابك بأذكار الصيام', travel:'ذكّر أحبابك بأذكار السفر' };
+const MODE_REMIND = { morning:'لا تنسَ أذكار الصباح 🤍 ذكّرتك بها هنا:', evening:'لا تنسَ أذكار المساء 🤍 ذكّرتك بها هنا:', prayer:'لا تنسَ أذكار بعد الصلاة 🤍 ذكّرتك بها هنا:', sleep:'لا تنسَ أذكار النوم 🤍 ذكّرتك بها هنا:', wake:'لا تنسَ أذكار الاستيقاظ 🤍 ذكّرتك بها هنا:', wudu:'لا تنسَ أذكار الوضوء 🤍 ذكّرتك بها هنا:', out:'لا تنسَ أذكار الخروج من المنزل 🤍 ذكّرتك بها هنا:', mosque:'لا تنسَ أذكار المسجد 🤍 ذكّرتك بها هنا:', food:'لا تنسَ أذكار الطعام 🤍 ذكّرتك بها هنا:', fast:'لا تنسَ أذكار الصيام 🤍 ذكّرتك بها هنا:', travel:'لا تنسَ أذكار السفر 🤍 ذكّرتك بها هنا:' };
 const title = document.getElementById('pageTitle');
 // (2.4.180) أيقونة القسم الكبيرة فوق العنوان: نفس أيقونة شريحة القسم، والسبحة بأيقونة الحبّات
 const secIcon = document.getElementById('secIcon');
@@ -3464,6 +3527,7 @@ const SEC_ANIM = {
   out:'<svg viewBox="0 0 24 24"><path d="M5 21V4.5A1.5 1.5 0 0 1 6.5 3h11A1.5 1.5 0 0 1 19 4.5V21M3 21h18"/><g class="xa op"><path d="M8 21V6L4 4.6V22.4Z"/><path d="M5.2 13.5h1.1"/></g><g class="dr"><path d="M8 21V6.5a.5.5 0 0 1 .5-.5h7a.5.5 0 0 1 .5.5V21"/><path class="lv" d="M13.2 13.5h1.6"/></g></svg>',
   mosque:'<svg viewBox="0 0 24 24"><path d="M2 21h20M7 21v-7a5 5 0 0 1 10 0v7M12 9V6.5M10.5 21v-2.5a1.5 1.5 0 0 1 3 0V21"/><path class="mnr mnr1" d="M2.5 21V11.5L3.5 9l1 2.5V21"/><path class="mnr mnr2" d="M19.5 21V11.5L20.5 9l1 2.5V21"/><path class="xa hil" d="M12.7 2.3a1.5 1.5 0 1 0 1 2.4 1.2 1.2 0 1 1-1-2.4Z"/></svg>',
   food:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5.5"/><path class="frk" d="M3 4v4a1.5 1.5 0 0 0 3 0V4M4.5 4v16"/><path class="knf" d="M20.5 20V4c-1.5 1-2.5 3-2.5 6v3h2.5"/><path class="xa stm stm1" d="M11 4.6c-.8-.9.8-1.6 0-2.6"/><path class="xa stm stm2" d="M13 4.6c-.8-.9.8-1.6 0-2.6"/></svg>',
+  fast:'<svg viewBox="0 0 24 24"><path d="M6.5 8h11l-1.4 12.2a1.4 1.4 0 0 1-1.4 1.3H9.3a1.4 1.4 0 0 1-1.4-1.3L6.5 8Z"/><path class="wtr" d="M7.3 14h9.4"/><g transform="translate(15 -1) scale(.4)" stroke-width="2.2"><path class="xa hil" d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></g></svg>',
   travel:'<svg viewBox="0 0 24 24"><g class="pln"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5Z"/></g></svg>',
   prayer:'<svg viewBox="0 0 24 24"><g class="mat"><rect x="6" y="4.5" width="12" height="15" rx="1.5"/><path class="arch" pathLength="1" d="M9 17v-4.5l3-3.5 3 3.5V17"/><path d="M8 2.5v2M12 2.5v2M16 2.5v2M8 19.5v2M12 19.5v2M16 19.5v2"/></g></svg>'
 };
@@ -3490,7 +3554,7 @@ setInterval(() => {
 document.addEventListener('visibilitychange', () => { if(!document.hidden) secShownAt = Date.now(); });
 window.addEventListener('scroll', () => { if(window.scrollY > 160 && secIcon.classList.contains('play')) secIcon.classList.remove('play'); }, { passive:true });
 // (2.4.199) مشهد كبير على الشاشة كلها لما المستخدم يضغط الأيقونة (الصباح والمساء بس لحد دلوقتي)
-const SX_MODES = ['morning', 'evening', 'wudu', 'out', 'mosque', 'prayer', 'food', 'travel', 'sleep', 'wake'];
+const SX_MODES = ['morning', 'evening', 'wudu', 'out', 'mosque', 'prayer', 'food', 'fast', 'travel', 'sleep', 'wake'];
 function secBig(){
   const m = secIcon.dataset.m;
   if(m === 'tasbeeh' || body.classList.contains('focus')) return;
@@ -3658,6 +3722,20 @@ function secBig(){
       pl.querySelector('path').style.fill = 'color-mix(in srgb, var(--accent) 25%, var(--bg))';
       pl.animate([{ transform:'translate(0,0) rotate(' + ang + 'deg) scale(.8)', opacity:0 }, { transform:'translate(' + (dx * .2) + 'px,' + (-dist * .2) + 'px) rotate(' + ang + 'deg) scale(.95)', opacity:1, offset:.18 },
         { transform:'translate(' + (dx * .8) + 'px,' + (-dist * .8) + 'px) rotate(' + ang + 'deg) scale(1.05)', opacity:1, offset:.8 }, { transform:'translate(' + dx + 'px,' + (-dist) + 'px) rotate(' + ang + 'deg) scale(1.1)', opacity:0 }], { duration:rnd(1900, 2500), delay:i * 110 + rnd(0, 250), easing:'cubic-bezier(.35,.1,.5,1)', fill:'both' });
+    }
+  }
+  if(m === 'fast'){
+    // (2.4.503) الصيام: توهّج دافئ من تحت (وقت المغرب) وأهلّة ناعمة بتطلع ببطء وتتلاشى (من غير الكوب)
+    glowB(22);
+    const HIL = '<path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/>';
+    const bx = fadeBox(80);
+    for(let i = 0; i < 9; i++){
+      const sz = rnd(28, 58), x = rnd(W * .08, W * .92), y0 = H * rnd(.8, 1.02), rise = H * rnd(.42, .72), rot = rnd(-28, 28), dl = i * 140 + rnd(0, 260);
+      const hl = mk('0 0 24 24', HIL, 'width:' + sz + 'px;height:' + sz + 'px;left:' + (x - sz / 2) + 'px;top:' + (y0 - sz / 2) + 'px;stroke-width:1.5;opacity:0;');
+      hl.querySelector('path').style.fill = 'color-mix(in srgb, var(--accent) 26%, transparent)';
+      bx.appendChild(hl);
+      hl.animate([{ transform:'translateY(0) rotate(' + rot + 'deg) scale(.7)', opacity:0 }, { transform:'translateY(' + (-rise * .25) + 'px) rotate(' + rot + 'deg) scale(.95)', opacity:1, offset:.2 },
+        { transform:'translateY(' + (-rise * .8) + 'px) rotate(' + (rot + 8) + 'deg) scale(1.05)', opacity:.9, offset:.75 }, { transform:'translateY(' + (-rise) + 'px) rotate(' + (rot + 12) + 'deg) scale(1.1)', opacity:0 }], { duration:rnd(2000, 2500), delay:dl, easing:'cubic-bezier(.35,.1,.5,1)', fill:'both' });
     }
   }
   if(m === 'sleep'){
@@ -3864,7 +3942,14 @@ const TR_META = [
 [null,"رواه أحمد وابن ماجه، وحسّنه الألباني"],
 [null,"رواه أبو داود والترمذي وقال: حسن صحيح"]
 ];
+const FS_META = [
+[null,"رواه أبو داود، وحسّنه الألباني"],
+[null,"رواه أبو داود وابن ماجه، وصحّحه الألباني"],
+[null,"رواه البخاري ومسلم"],
+[null,"رواه الترمذي، وصحّحه الألباني"]
+];
 function metaFor(i){
+  if(mode === 'fast') return FS_META[i];
   if(mode === 'food') return FD_META[i];
   if(mode === 'travel') return TR_META[i];
   if(mode === 'wudu') return WD_META[i];
@@ -3926,7 +4011,7 @@ async function shareOrCopy(btn, text, title){
   }catch(err){ /* المستخدم لغى المشاركة */ }
 }
 
-const ringPrev = { morning:{}, evening:{}, prayer:{}, sleep:{}, wake:{}, wudu:{}, out:{}, mosque:{}, food:{}, travel:{} };
+const ringPrev = { morning:{}, evening:{}, prayer:{}, sleep:{}, wake:{}, wudu:{}, out:{}, mosque:{}, food:{}, fast:{}, travel:{} };
 function drawRing(chip, f, prev){
   if(!chip || f <= 0) return;
   const r = chip.getBoundingClientRect();
@@ -4380,7 +4465,7 @@ function setFocus(on){
 }
 let focusPushed = false;
 // زر الرجوع يقفل النافذة المنبثقة المفتوحة فقط بدل ما يقفل التطبيق
-const OV_IDS = ['nmOverlay','duOverlay','dlOverlay','fbOverlay','wnOverlay','wcOverlay','wwOverlay','wdOverlay','flameOverlay','cbOverlay','aboutOverlay','wirdOverlay','zOverlay','zqOverlay','kfOverlay','rOverlay','sheetOverlay','syncOverlay','pairOverlay','ordOverlay','supOverlay'];
+const OV_IDS = ['nmOverlay','duOverlay','dlOverlay','fbOverlay','wnOverlay','wcOverlay','wwOverlay','wdOverlay','flameOverlay','cbOverlay','aboutOverlay','wirdOverlay','zOverlay','zqOverlay','kfOverlay','rOverlay','sheetOverlay','syncOverlay','pairOverlay','ordOverlay','moreOverlay','supOverlay'];
 const ovStack = [];
 let ovIgnore = 0;
 let ovNativeBack = false;
@@ -6149,7 +6234,7 @@ function wdFresh(){ return gapFresh('wudu'); }
 // ---------- (2.4.260) تخصيص الأذكار: إخفاء ذكر وتعديل عدده ----------
 // المعرّف ثابت لكل ذكر (من نصه بدون التشكيل، مش من رقم مكانه)، فلو اتغيّر الترتيب أو اتضاف ذكر في تحديث جاي ما يتلخبطش المخفي ولا العدد
 const CUS_KEY = 'tooba-cust';
-const CUS_MODES = ['morning', 'evening', 'prayer', 'sleep', 'wake', 'wudu', 'out', 'mosque', 'food', 'travel'];
+const CUS_MODES = ['morning', 'evening', 'prayer', 'sleep', 'wake', 'wudu', 'out', 'mosque', 'food', 'fast', 'travel'];
 function custEmpty(){ const o = { h:{}, c:{} }; CUS_MODES.forEach(m => { o.h[m] = {}; o.c[m] = {}; }); return o; }
 function custClean(r){
   const o = custEmpty(); if(!r || typeof r !== 'object') return o;
@@ -6203,8 +6288,8 @@ function pkey(item, i){ return item.cid ? item.cid : i; }
 try{ custClampAll(); }catch(e){}
 // ترتيب الأذكار المخصّص: مصفوفة مفاتيح (pkey كنص) لكل قسم، منفصلة عن الأذكار والتقدّم (ما بتغيّرش أي مفتاح تخزين قديم)
 const ORD_KEY = 'tooba-order';
-let ORDER = { morning:[], evening:[], prayer:[], sleep:[], wake:[], wudu:[], out:[], mosque:[], food:[], travel:[] };
-try{ const r = JSON.parse(localStorage.getItem(ORD_KEY)); if(r) ['morning', 'evening', 'prayer', 'sleep', 'wake', 'wudu', 'out', 'mosque', 'food', 'travel'].forEach(m => { if(Array.isArray(r[m])) ORDER[m] = r[m].map(String).slice(0, 80); }); }catch(e){}
+let ORDER = { morning:[], evening:[], prayer:[], sleep:[], wake:[], wudu:[], out:[], mosque:[], food:[], fast:[], travel:[] };
+try{ const r = JSON.parse(localStorage.getItem(ORD_KEY)); if(r) ['morning', 'evening', 'prayer', 'sleep', 'wake', 'wudu', 'out', 'mosque', 'food', 'fast', 'travel'].forEach(m => { if(Array.isArray(r[m])) ORDER[m] = r[m].map(String).slice(0, 80); }); }catch(e){}
 function saveOrder(){ syncTouch(); try{ localStorage.setItem(ORD_KEY, JSON.stringify(ORDER)); }catch(e){} }
 // الأذكار بالترتيب المعروض: المرتّب أولًا، وأي ذكر جديد (مثلًا ذكر خاص أضفته) يتضاف في الآخر
 function orderedOf(m){
@@ -6219,6 +6304,7 @@ function orderedOf(m){
 const WD_TIP = '<div class="wd-tip"><div class="wd-tip-t"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="4.5" width="12" height="15" rx="1.5"/><path d="M9 17v-4.5l3-3.5 3 3.5V17"/></svg><span>ثمّ صلِّ ركعتي الوضوء</span></div><div class="wd-tip-h">«من توضّأ نحو وضوئي هذا، ثمّ صلّى ركعتين لا يحدّث فيهما نفسه، غُفر له ما تقدّم من ذنبه»</div><div class="wd-tip-s">رواه البخاري ومسلم</div></div>';
 const MQ_TIP = '<div class="wd-tip"><div class="wd-tip-t"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="4.5" width="12" height="15" rx="1.5"/><path d="M9 17v-4.5l3-3.5 3 3.5V17"/></svg><span>صلِّ ركعتين قبل أن تجلس</span></div><div class="wd-tip-h">«إذا دخل أحدكم المسجد فلا يجلس حتّى يصلّي ركعتين»</div><div class="wd-tip-s">رواه البخاري ومسلم</div></div>';
 const FD_TIP = '<div class="wd-tip"><div class="wd-tip-t"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span>من آداب الطعام</span></div><div class="wd-tip-h">«سمِّ اللّه، وكُل بيمينك، وكُل ممّا يليك»</div><div class="wd-tip-s">رواه البخاري ومسلم</div></div>';
+const FS_TIP = '<div class="wd-tip"><div class="wd-tip-t"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span>السحور بركة</span></div><div class="wd-tip-h">«تسحّروا فإنّ في السّحور بركةً»</div><div class="wd-tip-s">رواه البخاري ومسلم</div></div>';
 const TR_TIP = '<div class="wd-tip"><div class="wd-tip-t"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span>كبّر إذا صعدت، وسبّح إذا نزلت</span></div><div class="wd-tip-h">«كنّا إذا صعدنا كبّرنا، وإذا نزلنا سبّحنا»</div><div class="wd-tip-s">رواه البخاري</div></div>';
 // (2.4.475) بطاقة يوم الجمعة: تظهر يوم الجمعة فقط (بتوقيت الجهاز) أعلى قائمة الصباح والمساء، ويمكن إخفاؤها لباقي اليوم
 // (2.4.476) وفيها زر لقراءة سورة الكهف داخل طوبى («أكمل القراءة» لو فيه موضع محفوظ)
@@ -6398,6 +6484,8 @@ function render(){
   document.getElementById('wselSlot').innerHTML = '';
 
   const items = itemsOf(mode);
+  // (2.4.524) نثبّت ارتفاع القائمة أثناء إعادة البناء، علشان قياس drawRing وسط البناء ما يقصّر الصفحة فتقفز القائمة لفوق لما تضغط على ذكر في آخرها
+  listEl.style.minHeight = listEl.offsetHeight + 'px';
   listEl.innerHTML = '';
   orderedOf(mode).forEach(({ item, i }) => {
     const k = pkey(item, i);
@@ -6547,9 +6635,11 @@ function render(){
   if(mode === 'wudu') listEl.insertAdjacentHTML('beforeend', WD_TIP);
   if(mode === 'mosque') listEl.insertAdjacentHTML('beforeend', MQ_TIP);
   if(mode === 'food') listEl.insertAdjacentHTML('beforeend', FD_TIP);
+  if(mode === 'fast') listEl.insertAdjacentHTML('beforeend', FS_TIP);
   if(mode === 'travel') listEl.insertAdjacentHTML('beforeend', TR_TIP);
   listEl.insertAdjacentHTML('beforeend', '<div class="zrow' + (mode === 'prayer' || mode === 'sleep' || mode === 'wake' || GAP_FRESH[mode] ? ' solo' : '') + '">' + (mode === 'prayer' || mode === 'sleep' || mode === 'wake' || GAP_FRESH[mode] ? '' : ADD_BTN) + '<button class="ord-link" id="ordBtn" aria-label="تخصيص الأذكار"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h9"/><path d="M17 7h3"/><circle cx="15" cy="7" r="2"/><path d="M4 17h3"/><path d="M11 17h9"/><circle cx="9" cy="17" r="2"/></svg><span>تخصيص</span></button></div>');
   if(window.paintFootCards) window.paintFootCards(listEl);
+  listEl.style.minHeight = '';
   updateProgress();
 }
 
@@ -6567,12 +6657,12 @@ function render(){
   const ORD_NOTE = 'اسحب لتغيير الترتيب، واضغط العين لإخفاء ذكر، واضغط العدد لتعديله.';
   let noteT = 0;
   const noteMsg = (t) => { const n = document.getElementById('ordNote'); n.textContent = t; n.classList.add('warn'); clearTimeout(noteT); noteT = setTimeout(() => { n.classList.remove('warn'); n.textContent = ORD_NOTE; }, 2600); };
-  const paintReset = () => { resetBtn.hidden = om === 'secs' ? !secOrder.length : om === 'wirds' ? !(wirdOrder.length || Object.keys(wirdHid).length || Object.keys(wirdTxt).length) : !(ORDER[om].length || Object.keys(CUST.h[om] || {}).length || Object.keys(CUST.c[om] || {}).length); };
+  const paintReset = () => { resetBtn.hidden = om === 'secs' ? !(secOrder.length || secPin) : om === 'wirds' ? !(wirdOrder.length || Object.keys(wirdHid).length || Object.keys(wirdTxt).length) : !(ORDER[om].length || Object.keys(CUST.h[om] || {}).length || Object.keys(CUST.c[om] || {}).length); };
   const disarm = () => { armed = false; clearTimeout(armT); resetLbl.textContent = adk() ? 'استرجاع الأصل (الترتيب والمخفي والأعداد)' : om === 'wirds' ? 'استرجاع الأصل (الترتيب والمخفي والنصوص)' : 'استرجاع الترتيب الأصلي'; };
   function build(){
     list.innerHTML = '';
     if(om === 'secs'){
-      secIds().forEach((k) => {
+      secHome().forEach((k) => {
         const chip = document.querySelector('#adhkarSel .achip[data-m="' + k + '"] span');
         const row = document.createElement('div');
         row.className = 'ord-row';
@@ -6620,7 +6710,7 @@ function render(){
   }
   const persist = () => {
     const ks = Array.from(list.children).map(r => r.dataset.k);
-    if(om === 'secs'){ secOrder = secClean(ks); saveSecOrder(); } else if(om === 'wirds'){ wirdOrder = ks; saveWirdOrder(); } else { ORDER[om] = ks; saveOrder(); }
+    if(om === 'secs'){ secPin = secClean(ks).slice(0, SEC_MAX); saveSecOrder(); } else if(om === 'wirds'){ wirdOrder = ks; saveWirdOrder(); } else { ORDER[om] = ks; saveOrder(); }
     dirty = true; paintReset();
   };
   // (2.4.260) إخفاء ذكر وتعديل عدده
@@ -6748,7 +6838,7 @@ function render(){
     if(!(e.target.closest && e.target.closest('#ordBtn')) || mode === 'tasbeeh') return;
     om = mode; dirty = false; disarm();
     { const nn = document.getElementById('ordNote'); clearTimeout(noteT); nn.classList.remove('warn'); nn.textContent = ORD_NOTE; }
-    document.getElementById('ordTitle').textContent = 'تخصيص أذكار ' + ({ prayer:'بعد الصلاة', sleep:'النوم', wake:'الاستيقاظ', wudu:'الوضوء', out:'الخروج', mosque:'المسجد', food:'الطعام', travel:'السفر', evening:'المساء', morning:'الصباح' })[om];
+    document.getElementById('ordTitle').textContent = 'تخصيص أذكار ' + ({ prayer:'بعد الصلاة', sleep:'النوم', wake:'الاستيقاظ', wudu:'الوضوء', out:'الخروج', mosque:'المسجد', food:'الطعام', fast:'الصيام', travel:'السفر', evening:'المساء', morning:'الصباح' })[om];
     build(); list.scrollTop = 0;
     ov.classList.add('open');
   });
@@ -6756,7 +6846,7 @@ function render(){
   window.openSecOrder = function(){
     om = 'secs'; dirty = false; disarm();
     document.getElementById('ordTitle').textContent = 'ترتيب الأقسام';
-    document.getElementById('ordNote').textContent = 'اسحب المقبض لتغيير مكان القسم، ويُحفظ الترتيب تلقائيًا.';
+    document.getElementById('ordNote').textContent = 'اسحب المقبض لتغيير مكان القسم. لإضافة أقسام أو إخفائها استخدم «المزيد».';
     build(); list.scrollTop = 0;
     ov.classList.add('open');
   };
@@ -6772,7 +6862,7 @@ function render(){
   ov.addEventListener('click', (e) => { if(e.target === ov && !drag && Date.now() - dragEndAt > 350) ov.classList.remove('open'); });
   resetBtn.addEventListener('click', () => {
     if(!armed){ armed = true; resetLbl.textContent = 'اضغط مرة أخرى للتأكيد'; clearTimeout(armT); armT = setTimeout(disarm, 4000); return; }
-    disarm(); if(om === 'secs'){ secOrder = []; saveSecOrder(); } else if(om === 'wirds'){ wirdOrder = []; wirdHid = {}; wirdTxt = {}; applyWirdTxt(); saveWirdOrder(); saveWcust(); } else { ORDER[om] = []; saveOrder(); Object.keys(CUST.c[om] || {}).forEach(z => { const ix = zidsOf(om).indexOf(z); if(ix >= 0){ delete progress[om][ix]; if(ringPrev[om]) delete ringPrev[om][ix]; } }); CUST.h[om] = {}; CUST.c[om] = {}; saveProgress(); saveCust(); }
+    disarm(); if(om === 'secs'){ secOrder = []; secPin = null; saveSecOrder(); } else if(om === 'wirds'){ wirdOrder = []; wirdHid = {}; wirdTxt = {}; applyWirdTxt(); saveWirdOrder(); saveWcust(); } else { ORDER[om] = []; saveOrder(); Object.keys(CUST.c[om] || {}).forEach(z => { const ix = zidsOf(om).indexOf(z); if(ix >= 0){ delete progress[om][ix]; if(ringPrev[om]) delete ringPrev[om][ix]; } }); CUST.h[om] = {}; CUST.c[om] = {}; saveProgress(); saveCust(); }
     dirty = true; build(); haptic('done');
   });
   // لما تتقفل النافذة بأي طريقة (تم، الرجوع، السحب، الخلفية) نعيد رسم القائمة لو اتغيّر الترتيب
@@ -6985,7 +7075,7 @@ undoBtn.addEventListener('click', () => {
 const barWrap = document.getElementById('barWrap');
 const barEl = barWrap.querySelector('.bar');
 const cheerEl = document.getElementById('cheer');
-const lastDone = { morning:null, evening:null, prayer:null, sleep:null, wake:null, wudu:null, out:null, mosque:null, food:null, travel:null };
+const lastDone = { morning:null, evening:null, prayer:null, sleep:null, wake:null, wudu:null, out:null, mosque:null, food:null, fast:null, travel:null };
 // (2.4.149) أذكار بعد الصلاة: تتصفّر تلقائيًا بعد 40 دقيقة من آخر عدّة (جاهزة للصلاة التالية)، وعدّاد الصلوات المكتملة اليوم
 const PR_KEY = 'tooba-prayer-meta', PR_GAP = 40 * 60 * 1000;
 function prMeta(){
@@ -7213,7 +7303,7 @@ function closeZikrSheet(){ zOverlay.classList.remove('open'); zTextEl.blur(); zC
   function fillPick(){
     const keep = pickEl.value, o = (v, t) => { const e = document.createElement('option'); e.value = v; e.textContent = t; return e; };
     pickEl.innerHTML = ''; pickEl.appendChild(o('', 'غير محدد'));
-    [['morning', 'أذكار الصباح'], ['evening', 'أذكار المساء'], ['prayer', 'أذكار بعد الصلاة'], ['sleep', 'أذكار النوم'], ['wake', 'أذكار الاستيقاظ'], ['wudu', 'أذكار الوضوء'], ['out', 'أذكار الخروج من المنزل'], ['mosque', 'أذكار المسجد'], ['food', 'أذكار الطعام'], ['travel', 'أذكار السفر']].forEach(([m, title]) => {
+    [['morning', 'أذكار الصباح'], ['evening', 'أذكار المساء'], ['prayer', 'أذكار بعد الصلاة'], ['sleep', 'أذكار النوم'], ['wake', 'أذكار الاستيقاظ'], ['wudu', 'أذكار الوضوء'], ['out', 'أذكار الخروج من المنزل'], ['mosque', 'أذكار المسجد'], ['food', 'أذكار الطعام'], ['fast', 'أذكار الصيام'], ['travel', 'أذكار السفر']].forEach(([m, title]) => {
       const g = document.createElement('optgroup'); g.label = title;
       itemsOf(m).forEach((item, i) => { if(!item.cid) g.appendChild(o(title + ' · ' + (i + 1) + ' · ' + zName(item), (i + 1) + '. ' + zName(item))); });
       pickEl.appendChild(g);
@@ -7394,23 +7484,46 @@ zDelBtn.addEventListener('click', () => {
 });
 
 // التنقل بين الأقسام: الشاشة الجديدة تدخل من اتجاه زرها (صباح ← مساء ← سبحة من اليسار، والرجوع من اليمين)
-const MODE_ORDER = ['morning','evening','wudu','out','mosque','prayer','food','travel','sleep','wake','tasbeeh'];
+const MODE_ORDER = ['morning','evening','wudu','out','mosque','prayer','food','travel','sleep','wake','fast','tasbeeh'];
 // (2.4.243) ترتيب أقسام الأذكار (الشريط فوق): مصفوفة مفاتيح منفصلة، والأقسام الجديدة تروح للآخر. بيتحفظ ويتزامن.
-const SEC_DEF = ['morning','evening','wudu','out','mosque','prayer','food','travel','sleep','wake'];
+const SEC_DEF = ['morning','evening','wudu','out','mosque','prayer','food','travel','sleep','wake','fast'];   // (2.4.512) الصيام في الآخر: فيدخل المزيد مع الاستيقاظ، والمستخدمون الحاليون يختفي عندهم قسم واحد فقط
 const SEC_KEY = 'tooba-sec-order';
 let secOrder = [];
 const secClean = (a) => Array.isArray(a) ? a.map(String).filter((k, i, r) => SEC_DEF.includes(k) && r.indexOf(k) === i) : [];
 try{ secOrder = secClean(JSON.parse(localStorage.getItem(SEC_KEY))); }catch(e){}
-function secIds(){ const o = secClean(secOrder); return o.length ? o.concat(SEC_DEF.filter(k => !o.includes(k))) : SEC_DEF.slice(); }
+// (2.4.511) الرئيسية فيها حتى 9 أقسام يختارها المستخدم (secPin بترتيبها)، والباقي في «المزيد». لو لم يختر بعد: أول 9 من ترتيبه.
+const SEC_MAX = 9, SEC_PIN_KEY = 'tooba-sec-pin', MORE_SEEN_KEY = 'tooba-more-seen';
+let secPin = null;
+try{ const a = JSON.parse(localStorage.getItem(SEC_PIN_KEY)); if(Array.isArray(a)) secPin = secClean(a).slice(0, SEC_MAX); }catch(e){}
+function secBase(){ const o = secClean(secOrder); return o.length ? o.concat(SEC_DEF.filter(k => !o.includes(k))) : SEC_DEF.slice(); }
+function secHome(){ return secPin && secPin.length ? secPin.slice() : secBase().slice(0, SEC_MAX); }
+function secIds(){ const h = secHome(); return h.concat(secBase().filter(k => !h.includes(k))); }
+// أقسام قادمة (تظهر في المزيد فقط، والضغط عليها يعرض «قريبًا»)
+const SEC_SOON = [
+  { k:'distress', n:'الكرب والهمّ', ic:'<path d="M7 18a4 4 0 0 1-.4-7.98A5.5 5.5 0 0 1 17.2 9 3.8 3.8 0 0 1 17 18H7Z"/>' },
+  { k:'sick', n:'المريض', ic:'<path d="M14 14.8V5a2 2 0 0 0-4 0v9.8a4 4 0 1 0 4 0z"/><path d="M12 10v6.5"/>' },
+  { k:'rain', n:'المطر والرياح', ic:'<path d="M7 15a4 4 0 0 1-.4-7.98A5.5 5.5 0 0 1 17.2 6.5 3.7 3.7 0 0 1 17 15H7Z"/><path d="M8 18l-1 2.2M12 18l-1 2.2M16 18l-1 2.2"/>' },
+  { k:'dress', n:'اللباس', ic:'<path d="M9 4a3 3 0 0 0 6 0l5 3-2 4-3-1.5V20H9V9.5L6 11 4 7l5-3Z"/>' },
+  { k:'hajj', n:'الحج والعمرة', ic:'<path d="M4 8.5l8-4 8 4v8l-8 4-8-4v-8Z"/><path d="M4 8.5l8 4 8-4M12 12.5v8"/>' },
+  { k:'baby', n:'المولود', ic:'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/>' },
+  { k:'wedding', n:'الزواج', ic:'<circle cx="9" cy="14" r="5"/><circle cx="15" cy="14" r="5"/>' }
+];
+function moreSeen(){ try{ const a = JSON.parse(localStorage.getItem(MORE_SEEN_KEY)); return Array.isArray(a) ? a : []; }catch(e){ return []; } }
+function moreNew(){ const h = secHome(), seen = moreSeen(); return SEC_DEF.some(k => !h.includes(k) && !seen.includes(k)); }
+function secMoreDot(){ document.querySelectorAll('#secMore, #svMore').forEach(b => b.classList.toggle('has-new', moreNew())); }
+function moreMarkSeen(){ const h = secHome(), seen = moreSeen(); const n = seen.concat(SEC_DEF.filter(k => !h.includes(k) && !seen.includes(k))); try{ localStorage.setItem(MORE_SEEN_KEY, JSON.stringify(n)); }catch(e){} secMoreDot(); }
+function secChipVis(){ const h = secHome(), sel = document.getElementById('adhkarSel'); if(!sel) return; sel.querySelectorAll('.achip[data-m]').forEach(c => c.classList.toggle('nohome', !h.includes(c.dataset.m) && c.dataset.m !== mode)); }
 function applySecOrder(){
   const ids = secIds(), sel = document.getElementById('adhkarSel'); if(!sel) return;
   MODE_ORDER.splice(0, SEC_DEF.length, ...ids);
-  const ob = document.getElementById('secOrd');
+  const ob = document.getElementById('secMore');
   ids.forEach(k => { const c = sel.querySelector('.achip[data-m="' + k + '"]'); if(c) sel.insertBefore(c, ob); });
+  secChipVis(); secMoreDot();
   try{ recenterWirdStrip('adhkarSel', '.achip.on'); }catch(e){}
 }
-function saveSecOrder(){ syncTouch(); try{ if(secOrder.length) localStorage.setItem(SEC_KEY, JSON.stringify(secOrder)); else localStorage.removeItem(SEC_KEY); }catch(e){} applySecOrder(); if(window.svBuild) window.svBuild(); }
+function saveSecOrder(){ syncTouch(); try{ if(secOrder.length) localStorage.setItem(SEC_KEY, JSON.stringify(secOrder)); else localStorage.removeItem(SEC_KEY); if(secPin && secPin.length) localStorage.setItem(SEC_PIN_KEY, JSON.stringify(secPin)); else localStorage.removeItem(SEC_PIN_KEY); }catch(e){} applySecOrder(); if(window.svBuild) window.svBuild(); }
 applySecOrder();
+try{ new MutationObserver(secChipVis).observe(document.body, { attributes:true, attributeFilter:['data-mode'] }); }catch(e){}
 // (2.4.245) طريقة عرض الأقسام: شريط (الافتراضي) أو كروت في نفس مكان الشريط. الاختيار بيتحفظ ويتزامن.
 const SV_KEY = 'tooba-sec-view';
 let secView = 'strip';
@@ -7432,15 +7545,39 @@ function svProg(m){
   const done = items.filter((it, i) => !itemOff(it) && (pr[pkey(it, i)] ?? it.count) <= 0).length;
   return { d:done, t:live.length };
 }
+// (2.4.518/519) توزيع الأقسام حسب عددها: باقي 2 = أول صف نصفان؛ 4 = 2×2؛ باقي 1 (1 أو 7) = آخر قسم بعرض كامل؛ وآخر صف دائمًا المزيد/ترتيب/شريط بثلاثة متساوية
+function svSecs(g){ return [...g.querySelectorAll('.sv-card[data-m]')].sort((a, b) => (+a.style.order) - (+b.style.order)); }
+function svSpans(g){
+  const sc = svSecs(g), ac = [...g.querySelectorAll('.sv-card.act')], rm = sc.length % 3;
+  g.style.gridTemplateColumns = '';
+  sc.concat(ac).forEach((c) => { c.style.gridColumn = ''; });
+  if(rm === 1 && sc.length === 4){
+    g.style.gridTemplateColumns = 'repeat(6, 1fr)';
+    sc.forEach((c) => { c.style.gridColumn = 'span 3'; }); ac.forEach((c) => { c.style.gridColumn = 'span 2'; });
+  } else if(rm === 1) sc[sc.length - 1].style.gridColumn = 'span 3';
+  else if(rm === 2){
+    g.style.gridTemplateColumns = 'repeat(6, 1fr)';
+    sc.forEach((c, i) => { c.style.gridColumn = i < 2 ? 'span 3' : 'span 2'; }); ac.forEach((c) => { c.style.gridColumn = 'span 2'; });
+  }
+}
+const SV_ORD_IC = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4v16"/><path d="M4.5 7.5L8 4l3.5 3.5"/><path d="M16 20V4"/><path d="M12.5 16.5L16 20l3.5-3.5"/></svg>';
+const SV_DONE_IC = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+let svEdit = false;
+function svEditSet(on){
+  svEdit = !!on;
+  const g = document.getElementById('svGrid'); if(g) g.classList.toggle('edit', svEdit);
+  const b = document.getElementById('svOrd');
+  if(b){ b.classList.toggle('editing', svEdit); b.innerHTML = (svEdit ? SV_DONE_IC : SV_ORD_IC) + '<span class="sv-n"></span>'; b.querySelector('.sv-n').textContent = svEdit ? 'تم' : 'ترتيب'; }
+}
 function svBuild(){
   const g = document.getElementById('svGrid'); if(!g) return;
   g.innerHTML = '';
-  secIds().forEach((k) => {
+  secHome().forEach((k) => {
     const chip = document.querySelector('#adhkarSel .achip[data-m="' + k + '"]'); if(!chip) return;
     const ic = chip.querySelector('.aic'), nm = chip.querySelector('span');
     const b = document.createElement('button');
     b.type = 'button'; b.className = 'sv-card'; b.dataset.m = k;
-    b.innerHTML = '<span class="sv-n"></span><i class="sv-bar"><u></u></i>';
+    b.innerHTML = '<span class="sv-n"></span><i class="sv-bar"><u></u></i><i class="sv-mv" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="6" r="1.5"/><circle cx="15" cy="6" r="1.5"/><circle cx="9" cy="12" r="1.5"/><circle cx="15" cy="12" r="1.5"/><circle cx="9" cy="18" r="1.5"/><circle cx="15" cy="18" r="1.5"/></svg></i>';
     if(ic) b.insertBefore(ic.cloneNode(true), b.firstChild);
     b.querySelector('.sv-n').textContent = nm ? nm.textContent : k;
     g.appendChild(b);
@@ -7448,12 +7585,20 @@ function svBuild(){
   const act = (id, label, icon) => {
     const b = document.createElement('button');
     b.type = 'button'; b.className = 'sv-card act'; b.id = id;
-    b.innerHTML = icon + '<span class="sv-n"></span>';
+    b.innerHTML = icon + '<span class="sv-n"></span>' + (id === 'svMore' ? '<i class="mdot"></i>' : '');
     b.querySelector('.sv-n').textContent = label;
     g.appendChild(b);
   };
-  act('svOrd', 'ترتيب', '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4v16"/><path d="M4.5 7.5L8 4l3.5 3.5"/><path d="M16 20V4"/><path d="M12.5 16.5L16 20l3.5-3.5"/></svg>');
+  act('svMore', 'المزيد', '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.6"/><path d="M16.8 13.8v6M13.8 16.8h6"/></svg>');
+  act('svOrd', svEdit ? 'تم' : 'ترتيب', svEdit ? SV_DONE_IC : SV_ORD_IC);
   act('svStrip', 'شريط', '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="9" width="5.5" height="6" rx="3"/><rect x="9.2" y="9" width="5.5" height="6" rx="3"/><rect x="16.4" y="9" width="5.5" height="6" rx="3"/></svg>');
+  { const h = document.createElement('div'); h.className = 'sv-hint'; h.textContent = 'اسحب المربعات لترتيبها، ثم اضغط تم'; g.appendChild(h);
+    const r = document.createElement('button'); r.type = 'button'; r.className = 'sv-reset' + ((secPin && secPin.length) || secOrder.length ? ' show' : ''); r.textContent = 'استرجاع الترتيب الأصلي'; g.appendChild(r); }
+  [...g.children].forEach((c, k) => { c.style.order = k; });
+  g.classList.toggle('edit', svEdit);
+  { const ob = document.getElementById('svOrd'); if(ob) ob.classList.toggle('editing', svEdit); }
+  svSpans(g);
+  secMoreDot();
   svUpdate();
 }
 function svUpdate(){
@@ -7468,15 +7613,146 @@ function svUpdate(){
   });
 }
 window.svBuild = svBuild; window.svUpdate = svUpdate;
+// ---------- (2.4.520) سحب المربعات في وضع الترتيب (بدون ضغط مطوّل): الترتيب بخاصية order فلا تُنقل عقد الصفحة أثناء اللمس ----------
+(function(){
+  const g = document.getElementById('svGrid'); if(!g) return;
+  let drag = null, lastSwap = 0;
+  const flip = (moved) => {
+    const before = new Map(); svSecs(g).forEach((c) => { if(c !== drag.c) before.set(c, c.getBoundingClientRect()); });
+    moved();
+    before.forEach((r, c) => {
+      const n = c.getBoundingClientRect(), dx = r.left - n.left, dy = r.top - n.top;
+      if((dx || dy) && c.animate) c.animate([{ transform:'translate(' + dx + 'px,' + dy + 'px)' }, { transform:'none' }], { duration:200, easing:'cubic-bezier(.2,.8,.3,1)' });
+    });
+  };
+  const startDrag = () => {
+    const c = drag.c, r = c.getBoundingClientRect(); drag.r0 = r;
+    const gh = c.cloneNode(true); gh.removeAttribute('id'); gh.classList.add('sv-ghost');
+    gh.style.cssText = 'left:' + r.left + 'px;top:' + r.top + 'px;width:' + r.width + 'px;height:' + r.height + 'px;';
+    document.body.appendChild(gh); drag.gh = gh; drag.started = true; c.classList.add('sv-ph'); haptic('tap');
+  };
+  g.addEventListener('pointerdown', (e) => {
+    if(!svEdit || drag || (e.pointerType === 'mouse' && e.button !== 0)) return;
+    const c = e.target.closest && e.target.closest('.sv-card[data-m]'); if(!c) return;
+    drag = { c, id:e.pointerId, x0:e.clientX, y0:e.clientY, started:false };
+    if(e.pointerType !== 'mouse'){ try{ e.preventDefault(); }catch(_){} }
+  });
+  document.addEventListener('pointermove', (e) => {
+    if(!drag || e.pointerId !== drag.id) return;
+    const dx = e.clientX - drag.x0, dy = e.clientY - drag.y0;
+    if(!drag.started){ if(Math.hypot(dx, dy) < 6) return; startDrag(); }
+    if(e.cancelable) e.preventDefault();
+    drag.gh.style.transform = 'translate(' + dx + 'px,' + dy + 'px) scale(1.06)';
+    const now = Date.now(); if(now - lastSwap < 220) return;
+    const over = svSecs(g).find((o) => { if(o === drag.c) return false; const r = o.getBoundingClientRect(); return e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom; });
+    if(!over) return;
+    lastSwap = now;
+    flip(() => {
+      const L = svSecs(g), i = L.indexOf(drag.c), j = L.indexOf(over);
+      L.splice(i, 1); L.splice(j, 0, drag.c);
+      L.forEach((c, k) => { c.style.order = k; });
+      svSpans(g);
+    });
+    haptic('tap');
+  }, { passive:false });
+  const end = (e) => {
+    if(!drag || e.pointerId !== drag.id) return;
+    const d = drag; drag = null;
+    if(!d.started) return;
+    const r = d.c.getBoundingClientRect();
+    d.gh.style.transition = 'transform .16s cubic-bezier(.2,.8,.3,1)';
+    d.gh.style.transform = 'translate(' + (r.left - d.r0.left) + 'px,' + (r.top - d.r0.top) + 'px) scale(1)';
+    setTimeout(() => {
+      d.gh.remove(); d.c.classList.remove('sv-ph');
+      const keys = svSecs(g).map((c) => c.dataset.m);
+      if(keys.join() !== secHome().join()){ secPin = keys.slice(0, SEC_MAX); saveSecOrder(); }
+    }, 170);
+  };
+  document.addEventListener('pointerup', end);
+  document.addEventListener('pointercancel', end);
+  // يخرج وضع الترتيب عند الذهاب للإعدادات أو السبحة
+  try{ new MutationObserver(() => { if(svEdit && (document.body.classList.contains('settings-open') || document.body.dataset.mode === 'tasbeeh')) svEditSet(false); }).observe(document.body, { attributes:true, attributeFilter:['class', 'data-mode'] }); }catch(e){}
+})();
+// ---------- (2.4.511) المزيد: كل الأقسام + دبوس لإظهار القسم في الرئيسية (حتى 9) + أقسام قادمة ----------
+const MORE_PIN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17v5"/><path d="M9 3h6l-1 6 3 3v2H7v-2l3-3-1-6Z"/></svg>';
+let moreNoteT = 0;
+function moreDeny(tile, t){
+  haptic('tap'); moreMsg(t);
+  if(reduceMotion) return;
+  const n = document.getElementById('moreNote');
+  [tile, n].forEach((el) => { if(!el) return; el.classList.remove('shake'); void el.offsetWidth; el.classList.add('shake'); setTimeout(() => el.classList.remove('shake'), 520); });
+}
+function moreMsg(t){ const n = document.getElementById('moreNote'); if(!n) return; n.textContent = t; n.classList.add('warn'); clearTimeout(moreNoteT); moreNoteT = setTimeout(() => { n.classList.remove('warn'); n.textContent = 'اضغط القسم لفتحه، والدبوس لإظهاره في الرئيسية.'; }, 2600); }
+function moreBuild(){
+  const g = document.getElementById('moreGrid'); if(!g) return;
+  const keep = g.scrollTop; g.innerHTML = '';
+  const home = secHome(), rest = SEC_DEF.filter(k => !home.includes(k));
+  const nm = (k) => { const c = document.querySelector('#adhkarSel .achip[data-m="' + k + '"] span'); return c ? c.textContent : k; };
+  const ic = (k) => { const c = document.querySelector('#adhkarSel .achip[data-m="' + k + '"] .aic'); return c ? c.outerHTML : ''; };
+  const head = (t, c) => { const h = document.createElement('div'); h.className = 'mr-h'; const a = document.createElement('span'); a.textContent = t; h.appendChild(a); if(c){ const b = document.createElement('span'); b.className = 'mr-hc'; b.textContent = c; h.appendChild(b); } g.appendChild(h); };
+  const tile = (k, pinned) => {
+    const d = document.createElement('div'); d.className = 'mr-t' + (pinned ? ' home' : ''); d.dataset.k = k; d.setAttribute('role', 'button'); d.tabIndex = 0;
+    d.innerHTML = ic(k) + '<span class="mr-n"></span><button type="button" class="mr-pin">' + MORE_PIN + '</button>';
+    d.querySelector('.mr-n').textContent = nm(k);
+    d.querySelector('.mr-pin').setAttribute('aria-label', pinned ? 'إزالة من الرئيسية' : 'إظهار في الرئيسية');
+    g.appendChild(d);
+  };
+  head('في الرئيسية', home.length + '/' + SEC_MAX);
+  { const hs = g.querySelector('.mr-h .mr-hc'); if(hs){ const ob = document.createElement('button'); ob.type = 'button'; ob.className = 'mr-ord'; ob.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4v16"/><path d="M4.5 7.5L8 4l3.5 3.5"/><path d="M16 20V4"/><path d="M12.5 16.5L16 20l3.5-3.5"/></svg><span>ترتيب</span>'; const w = document.createElement('span'); w.className = 'mr-end'; hs.parentNode.insertBefore(w, hs); w.appendChild(ob); w.appendChild(hs); } }
+  home.forEach(k => tile(k, true));
+  if(rest.length){ head('باقي الأقسام'); rest.forEach(k => tile(k, false)); }
+  head('قريبًا إن شاء الله');
+  SEC_SOON.forEach((x) => {
+    const d = document.createElement('div'); d.className = 'mr-t soon'; d.dataset.k = x.k; d.dataset.soon = '1'; d.setAttribute('role', 'button'); d.tabIndex = 0;
+    d.innerHTML = '<svg class="aic" viewBox="0 0 24 24" aria-hidden="true">' + x.ic + '</svg><span class="mr-n"></span>';
+    d.querySelector('.mr-n').textContent = x.n;
+    g.appendChild(d);
+  });
+  g.scrollTop = keep;
+}
+function openMore(){ moreBuild(); moreMarkSeen(); const g = document.getElementById('moreGrid'); if(g) g.scrollTop = 0; document.getElementById('moreOverlay').classList.add('open'); }
+(function(){
+  const ov = document.getElementById('moreOverlay'), g = document.getElementById('moreGrid'); if(!ov || !g) return;
+  const close = () => ov.classList.remove('open');
+  document.getElementById('moreDone').addEventListener('click', close);
+  ov.addEventListener('click', (e) => { if(e.target === ov) close(); });
+  g.addEventListener('click', (e) => {
+    if(e.target.closest('.mr-ord')){ haptic('tap'); ov.classList.remove('open'); if(secView === 'cards'){ window.scrollTo({ top:0 }); svEditSet(true); } else if(window.openSecOrder) window.openSecOrder(); return; }
+    const t = e.target.closest('.mr-t'); if(!t) return;
+    const k = t.dataset.k;
+    if(t.dataset.soon){
+      if(t._t) return;
+      const sp = t.querySelector('.mr-n'), o = sp.textContent; sp.textContent = window.LANG === 'en' ? 'Coming soon, in sha Allah' : 'قريبًا إن شاء الله'; haptic('tap');
+      t._t = setTimeout(() => { sp.textContent = o; t._t = 0; }, 1300);
+      return;
+    }
+    if(e.target.closest('.mr-pin')){
+      const home = secHome(), at = home.indexOf(k);
+      if(at > -1){ if(home.length <= 1){ moreDeny(t, 'لازم يبقى قسم واحد على الأقل في الرئيسية'); return; } home.splice(at, 1); }
+      else { if(home.length >= SEC_MAX){ moreDeny(t, 'الحد الأقصى 9 أقسام في الرئيسية، ألغِ تثبيت قسم أولًا'); return; } home.push(k); }
+      secPin = home; haptic('tap'); saveSecOrder(); moreBuild(); moreMarkSeen();
+      return;
+    }
+    haptic('tap'); close();
+    if(k !== mode) switchMode(k);
+    window.scrollTo({ top:0 });
+  });
+})();
 applySecView();
 if(secView === 'cards') svBuild();
 document.addEventListener('click', (e) => {
   const t = e.target; if(!t.closest) return;
   if(t.closest('#svBtn')){ haptic('tap'); setSecView('cards'); return; }
-  if(t.closest('#svStrip')){ haptic('tap'); setSecView('strip'); return; }
-  if(t.closest('#svOrd')){ haptic('tap'); if(window.openSecOrder) window.openSecOrder(); return; }
+  if(t.closest('#svStrip')){ haptic('tap'); svEditSet(false); setSecView('strip'); return; }
+  if(t.closest('.sv-reset')){
+    const rb = t.closest('.sv-reset');
+    if(!rb.classList.contains('armed')){ haptic('tap'); rb.classList.add('armed'); rb.textContent = 'اضغط مرة تانية للتأكيد'; clearTimeout(rb._t); rb._t = setTimeout(() => { rb.classList.remove('armed'); rb.textContent = 'استرجاع الترتيب الأصلي'; }, 3000); return; }
+    clearTimeout(rb._t); haptic('done'); secOrder = []; secPin = null; saveSecOrder(); return;
+  }
+  if(t.closest('#svOrd')){ haptic('tap'); svEditSet(!svEdit); return; }
+  if(t.closest('#svMore') || t.closest('#secMore')){ haptic('tap'); svEditSet(false); openMore(); return; }
   const c = t.closest('#svGrid .sv-card[data-m]');
-  if(c){ const m = c.dataset.m; if(m && m !== mode){ haptic('tap'); switchMode(m); } }
+  if(c){ if(svEdit) return; const m = c.dataset.m; if(m && m !== mode){ haptic('tap'); switchMode(m); } }
 });
 function switchMode(m){
   const dir = (MODE_ORDER.indexOf(m) > MODE_ORDER.indexOf(mode) ? -1 : 1) * SGN;
@@ -7536,7 +7812,7 @@ document.addEventListener('click', (e) => {
 });
 document.addEventListener('contextmenu', (e) => { if(e.target.closest && e.target.closest('#tReset')) e.preventDefault(); });
 
-{ const qm = new URLSearchParams(location.search).get('m'); if(qm === 'morning' || qm === 'evening' || qm === 'prayer' || qm === 'sleep' || qm === 'wake' || qm === 'wudu' || qm === 'out' || qm === 'mosque' || qm === 'food' || qm === 'travel') mode = qm; }
+{ const qm = new URLSearchParams(location.search).get('m'); if(qm === 'morning' || qm === 'evening' || qm === 'prayer' || qm === 'sleep' || qm === 'wake' || qm === 'wudu' || qm === 'out' || qm === 'mosque' || qm === 'food' || qm === 'fast' || qm === 'travel') mode = qm; }
 render();
 
 // ---------- (2.4.135) تلميح أول مرة: إيد شفافة تنقر مرتين على عدّاد أول ذكر، للمستخدم الجديد بس ----------
@@ -7608,7 +7884,8 @@ document.addEventListener('click', (e) => {
       haptic('tap'); selectWird(ids[j], true, false);
       return;
     }
-    const AD = secIds();   // السحب بين شرائح الأذكار فقط؛ السبحة والإعدادات من البار السفلي
+    const AD = secHome();   // السحب بين أقسام الرئيسية فقط؛ السبحة والإعدادات من البار السفلي
+    if(!AD.includes(mode)) return;
     const j = AD.indexOf(mode) + (dir > 0 ? 1 : -1);
     if(j < 0 || j >= AD.length) return;
     haptic('tap'); switchMode(AD[j]);
@@ -7636,7 +7913,7 @@ document.addEventListener('click', (e) => {
   document.addEventListener('touchcancel', () => { ok = false; }, { passive:true });
   // الماوس (الويب على الكمبيوتر): اسحب بالضغط المستمر يمينًا أو شمالًا، نفس شروط اللمس
   let mx = 0, my = 0, mt = 0, mok = false, swipedAt = 0;
-  const NOSWIPE = 'input, textarea, .wsel, .asel, .ft-sl, .promo, .undo-toast, #tReset';   // (2.4.336) .asel: شريط الأذكار زي شريط الأوراد
+  const NOSWIPE = 'input, textarea, .wsel, .asel, .ft-sl, .svgrid, .promo, .undo-toast, #tReset';   // (2.4.336) .asel: شريط الأذكار زي شريط الأوراد
   document.addEventListener('pointerdown', (e) => {
     if(e.pointerType !== 'mouse' || e.button !== 0 || ovStack.length || (e.target.closest && e.target.closest(NOSWIPE))){ mok = false; return; }
     mx = e.clientX; my = e.clientY; mt = Date.now(); mok = true;
@@ -8775,6 +9052,7 @@ function syncSnapshot(){
   Object.keys(wirdHid).forEach(k => { o['wh:' + k] = 1; });
   Object.keys(wirdTxt).forEach(k => { o['wz:' + k] = wirdTxt[k]; });
   if(secOrder.length) o.so = secOrder;
+  if(secPin && secPin.length) o.sp = secPin;
   if(secView === 'cards') o.sv = 'cards';
   customAdhkar.forEach(z => { o['cz:' + z.id] = z.src ? { text:z.text, count:z.count, modes:z.modes, src:z.src } : { text:z.text, count:z.count, modes:z.modes }; });
   (window.myDuasGet ? window.myDuasGet() : []).forEach(m => { o['md:' + m.id] = { text:m.text }; });
@@ -8823,7 +9101,7 @@ function syncApply(st){
   syncApplying = true;
   try{
     const d = ymd(new Date()), cw = [], cz = [], md = [], ord = { morning:[], evening:[] }, cust = custEmpty(), byId = (p, q) => p.id < q.id ? -1 : 1;
-    progress = { morning:{}, evening:{}, prayer:progress.prayer || {}, sleep:progress.sleep || {}, wake:progress.wake || {}, wudu:progress.wudu || {}, out:progress.out || {}, mosque:progress.mosque || {}, food:progress.food || {}, travel:progress.travel || {} }; wirdCounts = {}; tasbihCount = 0; wirdTargets = {}; wirdHid = {}; wirdTxt = {};
+    progress = { morning:{}, evening:{}, prayer:progress.prayer || {}, sleep:progress.sleep || {}, wake:progress.wake || {}, wudu:progress.wudu || {}, out:progress.out || {}, mosque:progress.mosque || {}, food:progress.food || {}, fast:progress.fast || {}, travel:progress.travel || {} }; wirdCounts = {}; tasbihCount = 0; wirdTargets = {}; wirdHid = {}; wirdTxt = {};
     Object.keys(st).forEach(k => {
       const v = st[k].v; if(v === null || v === undefined) return;
       const a = k.split(':');
@@ -8841,10 +9119,12 @@ function syncApply(st){
       else if(a[0] === 'cc'){ const n = Math.round(+v); if(cust.c[a[1]] && n >= 1 && n <= 1000000) cust.c[a[1]][a.slice(2).join(':')] = n; }
       else if(k === 'wo'){ if(Array.isArray(v)) wirdOrder = v.map(String).slice(0, 30); }
       else if(k === 'so'){ if(Array.isArray(v)) secOrder = secClean(v); }
+      else if(k === 'sp'){ if(Array.isArray(v)) secPin = secClean(v).slice(0, SEC_MAX); }
       else if(k === 'sv'){ secView = v === 'cards' ? 'cards' : 'strip'; }
       else if(k === 'st'){ try{ localStorage.setItem(STREAK_KEY, JSON.stringify(v)); }catch(e){} }
     });
     if(st.so && st.so.v === null) secOrder = [];
+    if(st.sp && st.sp.v === null) secPin = null;
     if(st.sv && st.sv.v === null) secView = 'strip';
     ORDER = ord;
     CUST = cust; custClampAll();
@@ -9475,7 +9755,7 @@ if('serviceWorker' in navigator && /(^|\.)toobaapp\.com$/.test(location.hostname
   const nav = $('bnav'), sp = $('settingsPage'), sel = $('adhkarSel');
   if(!nav || !sp || !sel) return;
   const tabs = nav.querySelectorAll('[data-tab]'), chips = sel.querySelectorAll('[data-m]');
-  let lastAd = (mode === 'evening' || mode === 'prayer' || mode === 'sleep' || mode === 'wake' || mode === 'wudu' || mode === 'out' || mode === 'mosque' || mode === 'food' || mode === 'travel') ? mode : 'morning', rt = 0;
+  let lastAd = (mode === 'evening' || mode === 'prayer' || mode === 'sleep' || mode === 'wake' || mode === 'wudu' || mode === 'out' || mode === 'mosque' || mode === 'food' || mode === 'fast' || mode === 'travel') ? mode : 'morning', rt = 0;
   const isSet = () => body.classList.contains('settings-open');
   const pill = $('bpill');
   new MutationObserver(() => body.classList.toggle('nav-hidden', nav.classList.contains('hide'))).observe(nav, { attributes:true, attributeFilter:['class'] });
@@ -9851,6 +10131,22 @@ if('serviceWorker' in navigator && /(^|\.)toobaapp\.com$/.test(location.hostname
     "رواه ابن ماجه، وصحّحه الألباني": "Narrated by Ibn Majah; graded sahih by al-Albani",
     "صلِّ ركعتين قبل أن تجلس": "Pray two rak‘ahs before you sit",
     "«إذا دخل أحدكم المسجد فلا يجلس حتّى يصلّي ركعتين»": "“When one of you enters the mosque, let him not sit until he prays two rak‘ahs.”" });
+  Object.assign(D, { "الصيام": "Fasting", "أذكار الصيام": "Fasting Adhkar", "تخصيص أذكار الصيام": "Customize fasting adhkar",
+    "أتممت أذكار الصيام": "You completed the fasting adhkar", "ذكّر أحبابك بأذكار الصيام": "Remind your loved ones of the fasting adhkar",
+    "لا تنسَ أذكار الصيام 🤍 ذكّرتك بها هنا:": "Don’t forget the fasting adhkar 🤍 I reminded you of them here:", "ترتيب أذكار الصيام": "Reorder fasting adhkar",
+    "عند الفطر": "When breaking the fast", "إذا أفطر عند أحد": "When breaking the fast at someone’s home", "إذا شاتمه أحد أو قاتله": "If someone insults or fights him",
+    "عند رؤية هلال رمضان": "On sighting the Ramadan crescent",
+    "رواه أبو داود، وحسّنه الألباني": "Narrated by Abu Dawud; graded hasan by al-Albani",
+    "رواه أبو داود وابن ماجه، وصحّحه الألباني": "Narrated by Abu Dawud and Ibn Majah; graded sahih by al-Albani",
+    "رواه الترمذي، وصحّحه الألباني": "Narrated by al-Tirmidhi; graded sahih by al-Albani",
+    "السحور بركة": "Suhur is a blessing", "«تسحّروا فإنّ في السّحور بركةً»": "“Eat suhur, for in suhur there is a blessing.”" });
+  Object.assign(D, { "استرجاع الترتيب الأصلي": "Restore original order", "اضغط مرة تانية للتأكيد": "Tap again to confirm", "اسحب المربعات لترتيبها، ثم اضغط تم": "Drag the squares to reorder them, then tap Done", "المزيد": "More", "المزيد من الأقسام": "More sections", "في الرئيسية": "On the home screen", "باقي الأقسام": "Other sections",
+    "اضغط القسم لفتحه، والدبوس لإظهاره في الرئيسية.": "Tap a section to open it, and the pin to show it on the home screen.",
+    "إزالة من الرئيسية": "Remove from home", "إظهار في الرئيسية": "Show on home",
+    "لازم يبقى قسم واحد على الأقل في الرئيسية": "At least one section must stay on the home screen",
+    "الحد الأقصى 9 أقسام في الرئيسية، ألغِ تثبيت قسم أولًا": "Maximum 9 sections on the home screen, unpin one first",
+    "اسحب المقبض لتغيير مكان القسم. لإضافة أقسام أو إخفائها استخدم «المزيد».": "Drag the handle to move a section. To add or hide sections, use “More”.",
+    "الكرب والهمّ": "Distress & Worry", "المريض": "The Sick", "المطر والرياح": "Rain & Wind", "اللباس": "Clothing", "الحج والعمرة": "Hajj & Umrah", "المولود": "Newborn", "الزواج": "Marriage" });
   Object.assign(D, { "لا تفقد عادتك": "Don't lose your habit", "ابدأ من جديد، والعود أحمد": "Start again — coming back is always good",
     "«أحبّ الأعمال إلى الله أدومها وإن قلّ»": "“The deeds most beloved to Allah are the most consistent, even if small.”",
     "ابدأ الآن": "Start now", "لاحقًا": "Later", "أتمّ الأذكار أو وردًا اليوم لترجع شعلتك": "Complete the adhkar or a wird today to bring your flame back" });
@@ -9921,12 +10217,15 @@ if('serviceWorker' in navigator && /(^|\.)toobaapp\.com$/.test(location.hostname
   const MQ_EM = ["O Allah, place light in my heart and light on my tongue, place light in my hearing and light in my sight, place light behind me and before me, place light above me and below me. O Allah, grant me light.", "I seek refuge in Allah the Almighty, in His noble Face and His eternal authority, from Shaytan the accursed.", "In the name of Allah, and peace be upon the Messenger of Allah.", "O Allah, open for me the gates of Your mercy.", "O Allah, I ask You of Your bounty.", "O Allah, protect me from Shaytan the accursed."];
   const FD_TL = ["Bismillah.", "Bismillahi awwalahu wa akhirah.", "Alhamdu lillahi hamdan kathiran tayyiban mubarakan fih, ghayra makfiyyin wa la muwadda‘in wa la mustaghnan ‘anhu Rabbana.", "Alhamdu lillahil-ladhi at‘amani hadha wa razaqanihi min ghayri hawlin minni wa la quwwah.", "Allahumma barik lahum fima razaqtahum, waghfir lahum warhamhum.", "Allahumma at‘im man at‘amani, wasqi man saqani."];
   const FD_EM = ["In the name of Allah.", "In the name of Allah at its beginning and at its end.", "Praise is to Allah, abundant, good and blessed praise, not sufficient, not bid farewell to, and not dispensed with, our Lord.", "Praise is to Allah who fed me this and provided it for me without any might or power on my part.", "O Allah, bless them in what You have provided them, forgive them and have mercy on them.", "O Allah, feed whoever fed me, and give drink to whoever gave me drink."];
+  const FS_TL = ["Dhahaba az-zama’u wabtallatil-‘uruq, wa thabatal-ajru in sha’ Allah.", "Aftara ‘indakumus-sa’imun, wa akala ta‘amakumul-abrar, wa sallat ‘alaykumul-mala’ikah.", "Inni sa’im.", "Allahumma ahillahu ‘alayna bil-yumni wal-iman, was-salamati wal-islam, Rabbi wa Rabbukallah."];
+  const FS_EM = ["The thirst has gone, the veins are moistened, and the reward is confirmed, if Allah wills.", "The fasting have broken their fast with you, the righteous have eaten your food, and the angels have sent blessings upon you.", "I am fasting.", "O Allah, bring it over us with blessing and faith, with safety and Islam. My Lord and your Lord is Allah."];
   const TR_TL = ["Bismillah, alhamdulillah, subhanal-ladhi sakhkhara lana hadha wa ma kunna lahu muqrinin, wa inna ila Rabbina lamunqalibun. Alhamdulillah, alhamdulillah, alhamdulillah, Allahu akbar, Allahu akbar, Allahu akbar. Subhanaka inni zalamtu nafsi faghfir li, fa innahu la yaghfirudh-dhunuba illa ant.", "Allahu akbar, Allahu akbar, Allahu akbar. Subhanal-ladhi sakhkhara lana hadha wa ma kunna lahu muqrinin, wa inna ila Rabbina lamunqalibun. Allahumma inna nas’aluka fi safarina hadhal-birra wat-taqwa, wa minal-‘amali ma tarda. Allahumma hawwin ‘alayna safarana hadha watwi ‘anna bu‘dah. Allahumma antas-sahibu fis-safar, wal-khalifatu fil-ahl. Allahumma inni a‘udhu bika min wa‘tha’is-safar, wa ka’abatil-manzar, wa su’il-munqalabi fil-mali wal-ahl.", "A‘udhu bikalimatillahit-tammati min sharri ma khalaq.", "Allahumma Rabbas-samawatis-sab‘i wa ma azlalna, wa Rabbal-aradinas-sab‘i wa ma aqlalna, wa Rabbash-shayatini wa ma adlalna, wa Rabbar-riyahi wa ma dharayna, fa inna nas’aluka khayra hadhihil-qaryati wa khayra ahliha wa khayra ma fiha, wa na‘udhu bika min sharriha wa sharri ahliha wa sharri ma fiha.", "Ayibuna, ta’ibuna, ‘abiduna, li Rabbina hamidun.", "Astawdi‘ukumullahal-ladhi la tadi‘u wada’i‘uh.", "Astawdi‘ullaha dinaka, wa amanataka, wa khawatima ‘amalik."];
   const TR_EM = ["In the name of Allah. Praise is to Allah. Glory be to the One who has subjected this to us, and we could never have done it by ourselves, and to our Lord we will surely return. Praise is to Allah (three times), Allah is the Greatest (three times). Glory be to You; I have wronged myself, so forgive me, for none forgives sins but You.", "Allah is the Greatest (three times). Glory be to the One who has subjected this to us, and we could never have done it by ourselves, and to our Lord we will surely return. O Allah, we ask You on this journey of ours for righteousness and piety, and for deeds that please You. O Allah, make this journey easy for us and shorten its distance for us. O Allah, You are the Companion on the journey and the Guardian of the family. O Allah, I seek refuge in You from the hardships of travel, from distressing sights, and from an evil return to wealth and family.", "I seek refuge in the perfect words of Allah from the evil of what He has created.", "O Allah, Lord of the seven heavens and all they shade, Lord of the seven earths and all they carry, Lord of the devils and all they misguide, Lord of the winds and all they scatter: we ask You for the good of this town, the good of its people and the good of what is in it, and we seek refuge in You from its evil, the evil of its people and the evil of what is in it.", "Returning, repenting, worshipping, and praising our Lord.", "I entrust you to Allah, whose trusts are never lost.", "I entrust to Allah your religion, your trustworthiness, and the last of your deeds."];
   const pick = (mode, i, own, own_map, base) => {
     if(mode === 'wudu') return (base === EM ? WD_EM : WD_TL)[i] || null;
     if(mode === 'out') return (base === EM ? OUT_EM : OUT_TL)[i] || null;
     if(mode === 'food') return (base === EM ? FD_EM : FD_TL)[i] || null;
+    if(mode === 'fast') return (base === EM ? FS_EM : FS_TL)[i] || null;
     if(mode === 'travel') return (base === EM ? TR_EM : TR_TL)[i] || null;
     if(mode === 'mosque') return (base === EM ? MQ_EM : MQ_TL)[i] || null;
     if(mode === 'wake') return (base === EM ? WK_EM : WK_TL)[i] || null;
