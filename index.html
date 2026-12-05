@@ -3138,7 +3138,7 @@
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4"/><path d="M8.5 7.5L12 4l3.5 3.5"/><path d="M5 12v5a3 3 0 0 0 3 3h8a3 3 0 0 0 3-3v-5"/></svg>
       <span id="aboutShareLabel">شارك الأجر واجعلها صدقة جارية عنك</span>
     </button>
-    <div class="about-ver">الإصدار 2.4.556</div>
+    <div class="about-ver">الإصدار 2.4.557</div>
     <button class="sheet-close" id="aboutClose">إغلاق</button>
   </div>
 </div>
@@ -4568,6 +4568,22 @@ const ovObserver = new MutationObserver((list) => {
   });
 });
 OV_IDS.forEach(id => ovObserver.observe(document.getElementById(id), { attributes:true, attributeFilter:['class'] }));
+// (2.4.557) تسليم مدخل التاريخ من نافذة لنافذة: قفل «المزيد» وفتح الأسماء/الأدعية في نفس اللحظة كان يطلب history.back() (غير متزامن) بعد pushState الجديد،
+// فيضيع مدخل ويخرج المستخدم من الموقع عند الضغط على تاب. هنا ننقل المدخل نفسه (replaceState) بدل back + push.
+window.ovHandoff = function(fromEl, toEl, openFn){
+  let keep = false;
+  if(fromEl && fromEl._hist){ keep = !!fromEl._hpush; fromEl._hist = false; fromEl._hpush = false; const i = ovStack.indexOf(fromEl); if(i > -1) ovStack.splice(i, 1); }
+  if(fromEl) fromEl.classList.remove('open');
+  if(toEl && !toEl._hist){
+    toEl._hist = true; ovStack.push(toEl); toEl._hpush = false;
+    if(keep){ try{ history.replaceState({ toobaOv:toEl.id }, ''); toEl._hpush = true; }catch(e){} }
+  }
+  try{ if(openFn) openFn(); }catch(e){}
+  if(toEl && !toEl.classList.contains('open')){   // لو ما انفتحتش لأي سبب: نرجّع الحالة ونقفل مدخل التاريخ اللي حجزناه
+    toEl._hist = false; const i = ovStack.indexOf(toEl); if(i > -1) ovStack.splice(i, 1);
+    if(toEl._hpush){ toEl._hpush = false; ovIgnore++; try{ history.back(); }catch(e){ ovIgnore--; } }
+  }
+};
 // سحب النافذة المنبثقة لتحت لقفلها: نفس مسار زر الرجوع (ovClose) فيتظبط التاريخ وحالات «تم»
 OV_IDS.forEach(id => {
   if(id === 'nmOverlay' || id === 'duOverlay' || id === 'kfOverlay') return;   // (2.4.412) شاشتان كاملتان: الرجوع بالزر أو زر الهاتف، والسحب لتحت للسكرول
@@ -7909,8 +7925,8 @@ function openMore(){ try{ clearTimeout(moreNoteT); clearTimeout(moreNoteT2); mor
   const ov = document.getElementById('moreOverlay'), g = document.getElementById('moreGrid'); if(!ov || !g) return;
   const close = () => ov.classList.remove('open');
   document.getElementById('moreDone').addEventListener('click', close);
-  document.getElementById('moreNm').addEventListener('click', () => { haptic('tap'); close(); if(window.openNames) window.openNames(); });
-  document.getElementById('moreDu').addEventListener('click', () => { haptic('tap'); close(); if(window.openDuas) window.openDuas(); });
+  document.getElementById('moreNm').addEventListener('click', () => { haptic('tap'); if(window.ovHandoff) window.ovHandoff(ov, document.getElementById('nmOverlay'), () => { if(window.openNames) window.openNames(); }); else { close(); if(window.openNames) window.openNames(); } });
+  document.getElementById('moreDu').addEventListener('click', () => { haptic('tap'); if(window.ovHandoff) window.ovHandoff(ov, document.getElementById('duOverlay'), () => { if(window.openDuas) window.openDuas(); }); else { close(); if(window.openDuas) window.openDuas(); } });
   ov.addEventListener('click', (e) => { if(e.target === ov) close(); });
   g.addEventListener('click', (e) => {
     if(e.target.closest('.mr-ord')){ haptic('tap'); ov.classList.remove('open'); if(secView === 'cards'){ window.scrollTo({ top:0 }); svEditSet(true); } else if(window.openSecOrder) window.openSecOrder(); return; }
