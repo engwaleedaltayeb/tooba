@@ -1424,9 +1424,9 @@
   .wird-remind{ width:100%; max-width:300px; height:44px; font-size:14.5px; color:var(--accent-text); }
   .wird-remind[hidden]{ display:none; }
   body.focus[data-mode="tasbeeh"] .wird-remind{ display:none; }
-  .wird-info{ max-width:340px; margin:0 auto; text-align:center; }
+  .wird-info{ width:100%; max-width:340px; margin:0 auto; text-align:center; box-sizing:border-box; padding:0 4px; }   /* (2.4.684) النص الطويل ينزل سطورًا تحت بعضها ولا يخرج من الشاشة */
   .wird-info[hidden]{ display:none; }
-  .wi-z{ font-family:var(--zf); font-size:16px; line-height:1.9; color:var(--text); }
+  .wi-z{ font-family:var(--zf); font-size:16px; line-height:1.9; color:var(--text); white-space:normal; overflow-wrap:anywhere; word-break:break-word; }
   .wi-f{ margin-top:6px; font-size:13px; line-height:1.8; color:var(--text-dim); }
   .wird-del{ width:100%; margin-top:10px; color:#d8453a; }
   .wird-del[hidden]{ display:none; }
@@ -2125,7 +2125,7 @@
   .ord-rs[hidden]{ display:none; }
   .zsheet-note.warn{ color:#e0564a; }
   /* (2.4.546) «الحد الأقصى 1,000,000» مخفية، وتظهر فقط لو حاول المستخدم يكتب أكتر منه */
-  #wirdTargetNote:not(.warn), #zCountNote:not(.warn){ display:none; }
+  #wirdTargetNote:not(.warn), #zCountNote:not(.warn), #wirdNameNote:not(.warn){ display:none; }
   body.intro-go header .kicker, body.intro-go header .sec-ic, body.intro-go header h1, body.intro-go .toggle, body.intro-go .font-ctrl,
   body.intro-go .progress, body.intro-go .wstrip, body.intro-go #list > *, body.intro-go .hint, body.intro-go .about-wrap,
   body.intro-go .my-tabs, body.intro-go #myHero > *, body.intro-go #myLib > *{
@@ -3368,7 +3368,7 @@
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4"/><path d="M8.5 7.5L12 4l3.5 3.5"/><path d="M5 12v5a3 3 0 0 0 3 3h8a3 3 0 0 0 3-3v-5"/></svg>
       <span id="aboutShareLabel">شارك الأجر واجعلها صدقة جارية عنك</span>
     </button>
-    <div class="about-ver">الإصدار 2.4.681</div>
+    <div class="about-ver">الإصدار 2.4.685</div>
     <button class="sheet-close" id="aboutClose">إغلاق</button>
   </div>
 </div>
@@ -3396,7 +3396,8 @@
     <label class="field" id="wirdTextField" hidden><span>نص الورد</span><textarea id="wirdText" data-clarity-mask="true" maxlength="300" rows="3"></textarea></label>
     <div class="zsheet-note" id="wirdTextNote" hidden>عند تعديل النص يختفي سطر الفضل، لأنه مرتبط بالصيغة الأصلية.</div>
     <button type="button" class="done-btn" id="wirdTextReset" style="width:100%;margin:2px 0 16px" hidden><span>استرجاع النص الأصلي</span></button>
-    <label class="field" id="wirdNameField"><span>اسم الورد</span><input id="wirdName" data-clarity-mask="true" type="text" maxlength="60" autocomplete="off" placeholder="مثال: لا إله إلا أنت سبحانك إني كنت من الظالمين"></label>
+    <label class="field" id="wirdNameField"><span>اسم الورد</span><textarea id="wirdName" data-clarity-mask="true" rows="3" autocomplete="off" placeholder="مثال: لا إله إلا أنت سبحانك إني كنت من الظالمين"></textarea></label>
+    <div class="zsheet-note" id="wirdNameNote">الحد الأقصى 300 حرف</div>
     <div class="qlabel">العدد المطلوب يوميًا</div>
     <div class="quick" id="quickCounts"><button type="button" data-v="100">100</button><button type="button" data-v="500">500</button><button type="button" data-v="1000">1000</button></div>
     <label class="field"><span>أو أدخل عددًا آخر</span><input id="wirdTarget" type="text" inputmode="numeric" autocomplete="off" maxlength="9" value="100"></label>
@@ -4666,7 +4667,14 @@ function drawTasbih(bump){
   }
   const info = document.getElementById('wirdInfo');
   if(info){
-    if(w && w.z){ info.hidden = false; info.querySelector('.wi-z').textContent = w.z; info.querySelector('.wi-f').textContent = w.f || ''; }
+    if(w && (w.z || w.custom)){
+      // (2.4.682) الورد الخاص: اسمه كاملًا تحت العدّاد (الزر في الشريط يقصّه بـ«…»)، بنفس بلوك نص الأوراد الأساسية
+      info.hidden = false;
+      const iz = info.querySelector('.wi-z');
+      iz.textContent = w.z || w.name;
+      if(w.custom) iz.setAttribute('data-clarity-mask', 'true'); else iz.removeAttribute('data-clarity-mask');
+      info.querySelector('.wi-f').textContent = w.f || '';
+    }
     else info.hidden = true;
   }
   const ed = document.getElementById('wedit');
@@ -4801,7 +4809,13 @@ let saverHintT = 0;
 function showSaverHint(){
   if(!saverHint) return;
   const w = selWirdObj();
-  saverHint.querySelector('b').textContent = TT(w ? (w.short || w.name) : 'عدّ حر');
+  const sb = saverHint.querySelector('b');
+  sb.textContent = TT(w ? (w.short || w.name) : 'عدّ حر');
+  // (2.4.685) الاسم الطويل (ورد خاص حتى 300 حرف): نصغّر الخط تدريجيًا لحد ما يدخل كله بين أعلى الشاشة وموضعه، بدل ما يكبر لفوق ويخرج منها
+  sb.style.fontSize = '';
+  { const bot = sb.getBoundingClientRect().bottom, room = bot - 56;
+    let fs = 32;
+    while(fs > 12 && sb.offsetHeight > room){ fs -= 1; sb.style.fontSize = fs + 'px'; } }
   const touch = window.matchMedia('(pointer: coarse)').matches || 'ontouchstart' in window;
   saverHint.querySelector('span').textContent = TT(touch ? 'اسحب للأعلى أو للأسفل للخروج' : 'اضغط Esc للخروج');
   clearTimeout(saverHintT);
@@ -6557,6 +6571,22 @@ document.addEventListener('click', (e) => {
 // ---------- ورد خاص: إضافة وتعديل وحذف ----------
 const wirdOverlay = document.getElementById('wirdOverlay');
 const wirdNameEl = document.getElementById('wirdName');
+// (2.4.683) حد اسم الورد الخاص: 300 حرف (بدون التشكيل) = نفس حد «نص الورد»، يتّسع لأطول الأوراد (سيد الاستغفار وآية الكرسي بتشكيلهما)
+const WIRD_NAME_MAX = 300;
+const wirdNameNote = document.getElementById('wirdNameNote');
+function wNameCut(t){
+  let n = 0;
+  for(let i = 0; i < t.length; i++){
+    if(/[\u064B-\u065F\u0670]/.test(t[i])) continue;   // التشكيل لا يُحسب حرفًا
+    if(++n > WIRD_NAME_MAX) return t.slice(0, i);
+  }
+  return t;
+}
+wirdNameEl.addEventListener('input', () => {
+  const v = wirdNameEl.value, c = wNameCut(v);
+  if(c !== v) wirdNameEl.value = c;
+  wirdNameNote.classList.toggle('warn', c !== v);
+});
 const MAX_COUNT = 1000000;   // (2.4.482) الحد الأقصى لعدد التكرار في كل التطبيق (كان 1000 للأذكار و10000 للأوراد)
 // يقصّ العدد المكتوب عند الحد الأقصى ويُظهر تنبيهًا بدل القصّ الصامت
 function capCount(el, note){
@@ -6613,6 +6643,7 @@ function openWirdSheet(id, noFocus){
   const nm = document.getElementById('wirdSheetName');
   nm.hidden = !core; nm.textContent = core ? w.name : '';
   wirdNameEl.value = w ? w.name : '';
+  wirdNameNote.classList.remove('warn');
   document.getElementById('wirdTextField').hidden = !core;
   if(core) document.getElementById('wirdText').value = w.z;
   paintWirdText();
@@ -6631,7 +6662,7 @@ window.hasWirdName = (t) => { const n = wNorm(t); return !!n && customWirds.some
 window.openWirdFromName = function(name){
   if(customWirds.length >= 30) return false;
   openWirdSheet(null, true);
-  wirdNameEl.value = wNorm(name).slice(0, 60);
+  wirdNameEl.value = wNameCut(wNorm(name));
   return true;
 };
 function paintWirdText(){
@@ -6668,7 +6699,7 @@ wirdOverlay.addEventListener('click', (e) => { if(e.target === wirdOverlay) clos
 document.getElementById('wirdSave').addEventListener('click', () => {
   const coreW = editingWird ? allWirds().find(x => x.id === editingWird) : null;
   const core = !!(coreW && !coreW.custom);
-  const name = wirdNameEl.value.trim().replace(/\s+/g, ' ');
+  const name = wNameCut(wirdNameEl.value.trim().replace(/\s+/g, ' '));
   if(!core && !name){ wirdNameEl.focus(); wirdNameEl.animate([{transform:'translateX(0)'},{transform:'translateX(-6px)'},{transform:'translateX(6px)'},{transform:'translateX(0)'}], {duration:220}); return; }
   let target = parseInt(toLatinDigits(wirdTargetEl.value), 10);
   if(!(target > 0)) target = 100;
@@ -10916,7 +10947,7 @@ if('serviceWorker' in navigator && /(^|\.)toobaapp\.com$/.test(location.hostname
     if((m = /^(\d+) (?:أيام|يومًا)$/.exec(x))) return m[1] + ' days';
     return x;
   };
-  Object.assign(D, { "الحد الأقصى 1,000,000": "Maximum 1,000,000", "أذكار الاستيقاظ": "Waking Up Adhkar", "أتممت أذكار الاستيقاظ": "You completed the waking up adhkar",
+  Object.assign(D, { "الحد الأقصى 1,000,000": "Maximum 1,000,000", "الحد الأقصى 300 حرف": "Maximum 300 characters", "أذكار الاستيقاظ": "Waking Up Adhkar", "أتممت أذكار الاستيقاظ": "You completed the waking up adhkar",
     "ذكّر أحبابك بأذكار الاستيقاظ": "Remind your loved ones of the waking up adhkar", "لا تنسَ أذكار الاستيقاظ 🤍 ذكّرتك بها هنا:": "Don’t forget the waking up adhkar 🤍 I reminded you of them here:",
     "ترتيب أذكار الاستيقاظ": "Reorder waking up adhkar", "خواتيم سورة آل عمران": "Last verses of Surah Al Imran (3:190–200)",
     "يمسح النّوم عن وجهه بيده، ثمّ يقرأ": "Wipe the sleep from your face with your hand, then recite",
