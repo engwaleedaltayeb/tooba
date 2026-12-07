@@ -189,7 +189,7 @@
   .sec-ic svg{ width:60px; height:60px; fill:none; stroke:currentColor; stroke-width:1.15; stroke-linecap:round; stroke-linejoin:round; }
   .sec-ic svg.ts{ fill:currentColor; stroke:none; }
   /* (2.4.599) أيقونة «أدعيتي» مرسومة في إطار أعرض (42×36) فتتصغّر خطوطها؛ نعوّض السماكة لتطابق باقي الأيقونات */
-  .sec-ic svg[viewBox="-3 0 42 36"]{ stroke-width:1.8; }
+  .sec-ic svg[viewBox="-3 0 42 36"]{ stroke-width:1.4; }   /* (2.4.681) أنحف (~2px بدل ~2.6px) */
   /* (2.4.600) نفس التعويض في الشريط والشبكة وشريط التنقل */
   .achip svg[viewBox="-3 0 42 36"]{ stroke-width:2; }
   .mr-t svg[viewBox="-3 0 42 36"], .sv-card svg[viewBox="-3 0 42 36"]{ stroke-width:2.15; }
@@ -1565,8 +1565,8 @@
   /* (2.4.612) المكتبة مدمجة داخل صفحة «الأدعية»: عنصر #duOverlay نفسه يُنقل إلى #myLib فتبقى كل وظائفه (البحث والفئات والإضافة والسوايب) */
   /* (2.4.655) في القرآن/السنة (وعندك أدعية) الآية/الحديث تأخذ مكان البروجريس فوق التبويبات فتبقى التبويبات في نفس موضعها */
   /* (2.4.655) المسافة بين التبويبات وأول كارد في «أدعيتي» = نفس المسافة بين التبويبات وحقل البحث في القرآن/السنة */
-  body[data-mode="mydua"]:not(.my-lib) #list:not(:has(.my-empty)){ padding-top:6px; }
-  .my-s{ margin:0 0 -5.5px; }
+  body[data-mode="mydua"]:not(.my-lib) #list:not(:has(.my-empty)){ padding-top:17px; }   /* (2.4.678) المسافة بين التبويبات وأول كارد = 21px مثل المسافة بين البحث والتصنيفات في القرآن/السنة */
+  .my-s{ margin:0 0 6.75px; }   /* (2.4.659) مساحة تنفس تحت بحث «أدعيتي» = المسافة بين بحث القرآن والتصنيفات (21px) */
   .my-none{ text-align:center; margin:0; }
   .my-none[hidden]{ display:none; }
   #list .card[hidden]{ display:none; }
@@ -1697,7 +1697,7 @@
   html[dir="ltr"] .pg-back svg{ transform:scaleX(-1); }
   .pg-ic{ flex:none; height:60px; display:flex; align-items:center; justify-content:center; margin:calc(var(--sa-top) + 56px) 0 10px; color:var(--brand); }   /* الهامش هنا مش padding للـsheet عشان الـsticky يثبت عند أعلى الشاشة */
   .pg-ic svg{ height:52px; width:auto; stroke-width:1.85; }
-  #nmOverlay .pg-ic svg{ stroke-width:1.28; }   /* (2.4.624) أيقونة الأسماء بسمكها الأصلي (نفس أيقونة الشريط)، لا 1.85 المخصّص لأيقونة الأدعية */
+  #nmOverlay .pg-ic svg{ stroke-width:.92; }   /* (2.4.681) أنحف (~2px بدل ~2.8px) */   /* (2.4.624) أيقونة الأسماء بسمكها الأصلي (نفس أيقونة الشريط)، لا 1.85 المخصّص لأيقونة الأدعية */
   #nmOverlay .nm-head, #duOverlay .nm-head{ flex:none; text-align:center; }
   #nmOverlay .nm-head h2, #duOverlay .nm-head h2{ font-family:'Amiri', serif; font-size:38px; font-weight:700; line-height:1.25; margin:0 0 6px; }
   #nmOverlay .nm-ayah, #duOverlay .nm-ayah{ margin:0 0 18px; }
@@ -2127,7 +2127,8 @@
   /* (2.4.546) «الحد الأقصى 1,000,000» مخفية، وتظهر فقط لو حاول المستخدم يكتب أكتر منه */
   #wirdTargetNote:not(.warn), #zCountNote:not(.warn){ display:none; }
   body.intro-go header .kicker, body.intro-go header .sec-ic, body.intro-go header h1, body.intro-go .toggle, body.intro-go .font-ctrl,
-  body.intro-go .progress, body.intro-go .wstrip, body.intro-go #list > *, body.intro-go .hint, body.intro-go .about-wrap{
+  body.intro-go .progress, body.intro-go .wstrip, body.intro-go #list > *, body.intro-go .hint, body.intro-go .about-wrap,
+  body.intro-go .my-tabs, body.intro-go #myHero > *, body.intro-go #myLib > *{
     animation:rvIn .85s cubic-bezier(.2,.8,.3,1) backwards; animation-delay:calc(var(--i, 0) * 80ms);
   }
   body.intro-go #syncBtn, body.intro-go .promo{ animation:rvFade 1s ease backwards; animation-delay:.45s; }
@@ -2141,6 +2142,7 @@
   body.intro-go #list > :nth-child(3){ --i:7; } body.intro-go #list > :nth-child(4){ --i:8; }
   body.intro-go #list > :nth-child(n+5){ --i:9; }
   body.intro-go .hint, body.intro-go .about-wrap{ --i:9; }
+  body.intro-go #myHero > *{ --i:3; } body.intro-go .my-tabs{ --i:4; } body.intro-go #myLib > *{ --i:5; }   /* (2.4.676) أول دخول لقسم الأدعية أثناء الانترو: الشريط والآية والمكتبة يطلعون من تحت مثل باقي الصفحة */
   @media (prefers-reduced-motion: reduce){ body.intro-go *{ animation:none !important; } }
   .fxlogo path{ fill:var(--c); }
   .fxconf{ position:absolute; left:0; top:0; will-change:transform, opacity; }
@@ -2173,6 +2175,9 @@
   .wd-tip-t{ display:flex; align-items:center; gap:8px; font-weight:600; font-size:15px; color:var(--accent-text); }
   .wd-tip-t svg{ flex:none; }
   .wd-tip-h{ margin-top:8px; font-family:var(--zf); font-size:calc(var(--zikr-size,22px) * .66); line-height:1.85; color:var(--text); }
+  .sd-tip{ margin:14px 0 0; padding:12px 16px; }
+  .all-done .sd-tip{ align-self:stretch; margin:12px -24px 4px; }
+  .sd-tip[hidden]{ display:none; }
   .wd-tip-s{ margin-top:6px; font-size:calc(var(--zikr-size,22px) * .56); color:var(--text-dim); }
   /* (2.4.475) بطاقة يوم الجمعة: نفس ستايل بطاقات الآداب (wd-tip) + زر إخفاء لليوم */
   .fri-tip{ position:relative; border-radius:20px; }   /* (2.4.489) نفس زاوية كروت الأذكار (.card) */
@@ -3363,7 +3368,7 @@
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4"/><path d="M8.5 7.5L12 4l3.5 3.5"/><path d="M5 12v5a3 3 0 0 0 3 3h8a3 3 0 0 0 3-3v-5"/></svg>
       <span id="aboutShareLabel">شارك الأجر واجعلها صدقة جارية عنك</span>
     </button>
-    <div class="about-ver">الإصدار 2.4.655</div>
+    <div class="about-ver">الإصدار 2.4.681</div>
     <button class="sheet-close" id="aboutClose">إغلاق</button>
   </div>
 </div>
@@ -5928,6 +5933,7 @@ flameOverlay.addEventListener('click', (e) => { if(e.target === flameOverlay) fl
     const on = document.getElementById('duCats').querySelector('.du-cat.on'); if(on) try{ on.scrollIntoView({ inline:'center', block:'nearest', behavior:'smooth' }); }catch(_){}
   });
   function render(){
+    { const ph = en() ? (tab === 's' ? 'Search Sunnah duas' : 'Search Quran duas') : (tab === 's' ? 'ابحث في أدعية السنة' : 'ابحث في أدعية القرآن'); if(q.placeholder !== ph){ q.placeholder = ph; q.setAttribute('aria-label', ph); } }   /* (2.4.680) نص البحث يوضّح القسم */
     const t = norm(q.value);
     plus.hidden = true; plus.classList.toggle('off', mine.length >= 50); plus.setAttribute('aria-disabled', mine.length >= 50 ? 'true' : 'false'); plus.setAttribute('aria-label', en() ? 'Add a dua' : 'إضافة دعاء');
     ov.classList.toggle('du-editing', !t && tab === 'm' && (adding || !!editId));
@@ -6158,6 +6164,8 @@ flameOverlay.addEventListener('click', (e) => { if(e.target === flameOverlay) fl
     const prog = document.querySelector('.progress'), pin = document.getElementById('prPin');
     if(!prog || !pin || !myBar) return;
     let on = !!above; try{ if(on && !window.czMine().length) on = false; }catch(_){}
+    /* (2.4.657) الترتيب فوق التبويبات خاص بقسم «الأدعية» فقط؛ في باقي الأقسام (ومنها أوراد السبحة) يبقى البروجريس في مكانه الأصلي */
+    if(document.body.dataset.mode !== 'mydua') on = false;
     if(on){ if(prog.nextElementSibling !== myBar){ myBar.before(pin, prog); } }
     else{ const ws = document.getElementById('wselSlot'); if(ws && ws.nextElementSibling !== pin) ws.after(pin, prog); }
   }
@@ -6173,6 +6181,8 @@ flameOverlay.addEventListener('click', (e) => { if(e.target === flameOverlay) fl
       setProgAbove(!pinned);
       document.body.classList.remove('my-lib'); ov.classList.remove('du-on'); syncHero(); syncMyTabs();
       keepTabsInView(); slideIn(document.getElementById('list'), dir);
+      /* (2.4.656) الرجوع إلى «أدعيتي» من القرآن/السنة يغيّر تخطيط الصفحة (التبويبات الملتصقة)، فيُعاد حساب موضع الحالة الفارغة */
+      if(window.__myPlace){ const pl = () => { if(window.__myPlace) window.__myPlace(); }; requestAnimationFrame(() => { pl(); requestAnimationFrame(pl); }); setTimeout(pl, 120); setTimeout(pl, 400); }
     }else{
       mine = window.czMine(); tab = t;
       const wasLib = libOn();
@@ -6863,7 +6873,7 @@ function zidsOf(m){
   });
   ZID[m] = { n:arr.length, ids }; return ids;
 }
-const MY_SEARCH_MIN = 5; let mySQ = '';
+const MY_SEARCH_MIN = 35; let mySQ = '';
 function itemsOf(m){
   const ids = zidsOf(m), H = CUST.h[m] || {}, C = CUST.c[m] || {};
   const base = (data[m] || []).map((it, i) => {
@@ -6907,6 +6917,7 @@ function orderedOf(m){
 // (2.4.195) تذكير بسنّة ركعتي الوضوء في آخر القسم (مش ذكر بيتعدّ)
 const WD_TIP = '<div class="wd-tip"><div class="wd-tip-t"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="4.5" width="12" height="15" rx="1.5"/><path d="M9 17v-4.5l3-3.5 3 3.5V17"/></svg><span>ثمّ صلِّ ركعتي الوضوء</span></div><div class="wd-tip-h">«من توضّأ نحو وضوئي هذا، ثمّ صلّى ركعتين لا يحدّث فيهما نفسه، غُفر له ما تقدّم من ذنبه»</div><div class="wd-tip-s">رواه البخاري ومسلم</div></div>';
 const MQ_TIP = '<div class="wd-tip"><div class="wd-tip-t"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="4.5" width="12" height="15" rx="1.5"/><path d="M9 17v-4.5l3-3.5 3 3.5V17"/></svg><span>صلِّ ركعتين قبل أن تجلس</span></div><div class="wd-tip-h">«إذا دخل أحدكم المسجد فلا يجلس حتّى يصلّي ركعتين»</div><div class="wd-tip-s">رواه البخاري ومسلم</div></div>';
+const SD_TIP = '<div class="wd-tip sd-tip"><div class="wd-tip-t"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><span>لا تنسَ الصدقة عنك وعمّن تحب</span></div><div class="wd-tip-h">«اتّقوا النّار ولو بشقّ تمرة»</div><div class="wd-tip-s">رواه البخاري ومسلم</div></div>';   // (2.4.664)
 const FD_TIP = '<div class="wd-tip"><div class="wd-tip-t"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span>من آداب الطعام</span></div><div class="wd-tip-h">«سمِّ اللّه، وكُل بيمينك، وكُل ممّا يليك»</div><div class="wd-tip-s">رواه البخاري ومسلم</div></div>';
 const FS_TIP = '<div class="wd-tip"><div class="wd-tip-t"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span>السحور بركة</span></div><div class="wd-tip-h">«تسحّروا فإنّ في السّحور بركةً»</div><div class="wd-tip-s">رواه البخاري ومسلم</div></div>';
 const RN_TIP = '<div class="wd-tip"><div class="wd-tip-t"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span>لا تسبّ الريح</span></div><div class="wd-tip-h">«الرّيح من رَوْح اللّه، تأتي بالرّحمة وتأتي بالعذاب، فإذا رأيتموها فلا تسبّوها، وسلوا اللّه خيرها، واستعيذوا باللّه من شرّها»</div><div class="wd-tip-s">رواه أبو داود وابن ماجه، وصحّحه الألباني</div></div>';
@@ -7276,18 +7287,20 @@ function render(){
     drawRing(card.querySelector('.count-chip'), f, ringPrev[mode][k] ?? f);
     ringPrev[mode][k] = f;
   });
-  // (2.4.655) بحث في «أدعيتي» يظهر لما يبقى عند المستخدم 5 أدعية أو أكثر (تحت التبويبات مثل القرآن والسنة)
+  // (2.4.655) بحث في «أدعيتي» يظهر لما يبقى عند المستخدم 35 دعاءً أو أكثر (2.4.677) (تحت التبويبات مثل القرآن والسنة)
   if(mode === 'mydua' && customAdhkar.filter(z => z.modes.includes('mydua')).length >= MY_SEARCH_MIN){
     const nq = (t) => String(t || '').replace(/[\u064B-\u0652\u0640]/g, '').replace(/[أإآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه').toLowerCase();
     const wrap = document.createElement('div');
     wrap.className = 'nm-search my-s';
-    wrap.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg><input id="myQ" type="search" enterkeyhint="search" autocomplete="off" placeholder="ابحث في أدعيتي" aria-label="ابحث في أدعيتي">';
+    wrap.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg><input id="myQ" type="search" enterkeyhint="search" autocomplete="off">';
+    { const ph = window.LANG === 'en' ? 'Search your personal duas' : 'ابحث في أدعيتك', mi = wrap.querySelector('input'); mi.placeholder = ph; mi.setAttribute('aria-label', ph); }   /* (2.4.680) نص البحث يوضّح القسم */
     const inp = wrap.querySelector('input'); inp.value = mySQ;
     const none = document.createElement('div'); none.className = 'nm-count my-none'; none.hidden = true; none.textContent = 'لا توجد نتائج';
     const apply = () => {
       const q = nq(mySQ.trim()); let n = 0;
       listEl.querySelectorAll('.card').forEach(c => { const t = nq(c.querySelector('.zikr-text') ? c.querySelector('.zikr-text').textContent : ''); const ok = !q || t.includes(q); c.hidden = !ok; if(ok) n++; });
       none.hidden = !(q && !n);
+      { const tp = listEl.querySelector('.sd-tip'); if(tp) tp.hidden = !!q; }
     };
     inp.addEventListener('input', () => { mySQ = inp.value; apply(); });
     listEl.insertBefore(wrap, listEl.firstChild); wrap.after(none); apply();
@@ -7313,13 +7326,16 @@ function render(){
       requestAnimationFrame(() => { place(); requestAnimationFrame(place); }); setTimeout(place, 400);
       if(!window.__myPlaceRs){ window.__myPlaceRs = 1; addEventListener('resize', () => { const ae = document.activeElement; if(ae && /^(INPUT|TEXTAREA)$/.test(ae.tagName)) return; if(window.__myPlace) window.__myPlace(); }); }
     }
-  } else if(!listEl.children.length){
+  } else if(!listEl.children.length || (mode === 'mydua' && !listEl.querySelector('.card'))){
+    /* (2.4.660) «أدعيتي» بعد الإتمام: حقل البحث (من 35 دعاءً فأكثر) كان يمنع ظهور شاشة الإتمام فتبقى مساحة فارغة؛ نزيله ونعرض شاشة الإتمام كما في الأذكار */
+    listEl.querySelectorAll('.my-s, .my-none').forEach(n => n.remove());
     const empty = document.createElement('div');
     empty.className = 'all-done';
     empty.innerHTML = `
       <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 12.5l2.7 2.7L16 9.5"/></svg>
       <div class="all-done-title">${MODE_DONE[mode]}</div>
       <div class="all-done-sub">تقبّل الله منك</div>
+      ${mode === 'mydua' ? SD_TIP : ''}
       ${mode === 'prayer' ? `<div class="pr-count"><b>${prCountText(prMeta().n || 1)}</b></div><div class="pr-count">تبدأ من جديد تلقائيًا مع الصلاة التالية</div>` : ''}
       <button class="replay-btn" id="replayBtn" aria-label="أعد الاحتفال">
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.8 20.2L8 8.8l7.2 7.2z" fill="currentColor" fill-opacity=".14"/><path d="M5.6 15.7l2.7 2.7"/><path d="M6.9 12.2l4.9 4.9"/><path d="M10.8 8.6c-.6-1.8.5-2.9.7-4.4"/><path d="M13.2 10.8c.4-2.1 2-2.9 3-4.7"/><path d="M15.2 13.2c2-.5 3.4.2 4.8-.9"/><circle cx="8.6" cy="5.4" r=".75" fill="currentColor" stroke="none"/><circle cx="14.2" cy="3.2" r=".75" fill="currentColor" stroke="none"/><circle cx="19.4" cy="7.4" r=".75" fill="currentColor" stroke="none"/><circle cx="20.2" cy="16.8" r=".75" fill="currentColor" stroke="none"/></svg>
@@ -7349,6 +7365,7 @@ function render(){
   if(mode === 'adhan'){ listEl.insertAdjacentHTML('afterbegin', AD_TIP_TOP); listEl.insertAdjacentHTML('beforeend', AD_TIP_BOT); }
   if(mode === 'travel') listEl.insertAdjacentHTML('beforeend', TR_TIP);
   if(!(mode === 'mydua' && !items.length)) listEl.insertAdjacentHTML('beforeend', '<div class="zrow' + (mode === 'prayer' || mode === 'sleep' || mode === 'wake' || GAP_FRESH[mode] ? ' solo' : '') + '">' + (mode === 'prayer' || mode === 'sleep' || mode === 'wake' || GAP_FRESH[mode] ? '' : (mode === 'mydua' ? ADD_BTN.replace('إضافة ذكر أو دعاء خاص', 'إضافة دعاء خاص') : ADD_BTN)) + '<button class="ord-link" id="ordBtn" aria-label="تخصيص الأذكار"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h9"/><path d="M17 7h3"/><circle cx="15" cy="7" r="2"/><path d="M4 17h3"/><path d="M11 17h9"/><circle cx="9" cy="17" r="2"/></svg><span>تخصيص</span></button></div>');
+  if(mode === 'mydua' && listEl.querySelector('.card')){ listEl.insertAdjacentHTML('beforeend', SD_TIP); const t = listEl.querySelector('.sd-tip'); if(t && mySQ.trim()) t.hidden = true; }   /* (2.4.665) تذكير بالصدقة أسفل كروت أدعيتي (وفي شاشة الإتمام) */
   if(window.paintFootCards) window.paintFootCards(listEl);
   listEl.style.minHeight = '';
   updateProgress();
@@ -8570,7 +8587,7 @@ function switchMode(m){
   const same = m === mode;
   hideUndo(); unlockScrollHeight(); mode = m; render();
   if(m === 'tasbeeh' && !same && window.lpHintMaybe) window.lpHintMaybe();
-  if(!same && !reduceMotion && listEl.animate){
+  if(!same && !reduceMotion && listEl.animate && !document.body.classList.contains('intro-go')){   /* (2.4.676) أثناء الانترو يتولى rvIn الظهور من تحت */
     listEl.animate([
       { transform:'translateX(' + (dir * 56) + 'px)', opacity:0 },
       { transform:'translateX(0)', opacity:1 }
@@ -8710,7 +8727,7 @@ document.addEventListener('click', (e) => {
   }
   document.addEventListener('touchstart', (e) => {
     const t = e.touches[0];
-    if(e.touches.length !== 1 || ovStack.length || (mode === 'tasbeeh' && body.classList.contains('focus')) || (e.target.closest && e.target.closest('input, textarea, .wsel, .asel, .ft-sl, .svgrid, .bnav, .spage, .promo, .undo-toast, .t-reset, .du-cats, .du-form')) ||
+    if(e.touches.length !== 1 || ovStack.length || (mode === 'tasbeeh' && body.classList.contains('focus')) || (e.target.closest && e.target.closest(((e.target.id === 'duQ' || e.target.id === 'myQ') && document.activeElement !== e.target ? 'textarea' : 'input, textarea') + ', .wsel, .asel, .ft-sl, .svgrid, .bnav, .spage, .promo, .undo-toast, .t-reset, .du-cats, .du-form')) ||   /* (2.4.658) السوايب فوق بحث «الأدعية» (أدعيتي/القرآن/السنة) ينقل بين الأقسام ما لم يكن البحث مفتوحًا للكتابة */
        t.clientX < 14 || t.clientX > window.innerWidth - 14){ ok = false; return; }
     sx = t.clientX; sy = t.clientY; st = Date.now(); ok = true;
   }, { passive:true });
@@ -10951,6 +10968,7 @@ if('serviceWorker' in navigator && /(^|\.)toobaapp\.com$/.test(location.hostname
     "رواه ابن ماجه، وصحّحه الألباني": "Narrated by Ibn Majah; graded sahih by al-Albani",
     "صلِّ ركعتين قبل أن تجلس": "Pray two rak‘ahs before you sit",
     "«إذا دخل أحدكم المسجد فلا يجلس حتّى يصلّي ركعتين»": "“When one of you enters the mosque, let him not sit until he prays two rak‘ahs.”" });
+  Object.assign(D, { "لا تنسَ الصدقة عنك وعمّن تحب": "Don't forget charity, for yourself and those you love", "«اتّقوا النّار ولو بشقّ تمرة»": "“Shield yourselves from the Fire, even with half a date.”" });
   Object.assign(D, { "تم إكمال الدعاء": "Dua completed", "تم إعادة تعيين الدعاء": "Dua reset", "ما شاء الله! أتممت أدعيتك": "Mashallah! You completed your duas", "أدعيتي": "My Duas", "أتممت أدعيتك": "You completed your duas", "ذكّر أحبابك بالدعاء": "Remind your loved ones to make dua",
     "لا تنسَ أن تدعو 🤍 ذكّرتك بذلك هنا:": "Don’t forget to make dua 🤍 I reminded you here:", "إدارة أدعيتي": "Manage my duas", "أضف دعاءً خاصًا": "Add a personal dua",
     "تظهر أدعيتك الخاصة هنا كبطاقات، وإتمامها يُحتسب في إنجازك اليومي.": "Your personal duas appear here as cards, and completing them counts toward your daily achievement." });
