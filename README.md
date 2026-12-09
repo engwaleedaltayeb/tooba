@@ -43,3 +43,9 @@
 - الباقة المجانية تسمح بحوالي 45 إشعارًا في الدقيقة الواحدة (حد Cloudflare لعدد الطلبات الخارجية). لو زاد المشتركون على الأوقات الشائعة (مثل 6:00)، انتقل لباقة Workers المدفوعة (حوالي 5$ شهريًا) وارفع `MAX_PER_RUN` في `src/index.js`.
 - لا تُحفظ أي بيانات شخصية: فقط رابط اشتراك الجهاز، ووقتا التذكير، والمنطقة الزمنية. ويُحذف الاشتراك عند إيقاف التذكير أو إذا ألغى المتصفح الاشتراك.
 - نص الإشعار ثابت ويُحدَّد من التطبيق نفسه: قبل الساعة 3 عصرًا بتوقيت الجهاز = أذكار الصباح، وبعدها = أذكار المساء.
+
+## الترخيص والهوية | License & Brand
+
+**العربية:** طوبى صدقة جارية؛ الكود متاح للجميع بترخيص [Apache-2.0](LICENSE). كل شيء مفتوح بما فيه الأيقونات والتصاميم، عدا أمرين محجوزين للتطبيق الرسمي: اسم «طوبى» وشعارها. فإن بنيت على الكود فضع اسمك وشعارك. التفاصيل في [BRAND.md](BRAND.md). المكونات الخارجية في [THIRD_PARTY.md](THIRD_PARTY.md).
+
+**English:** Tooba is a sadaqa jariyah. The code is open under [Apache-2.0](LICENSE). Everything, including icons and designs, is open; only two things are reserved for the official app: the name "Tooba" and its logo. If you build on the code, use your own name and logo. See [BRAND.md](BRAND.md) and [THIRD_PARTY.md](THIRD_PARTY.md).

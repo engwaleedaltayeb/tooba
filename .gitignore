@@ -1,0 +1,7 @@
+.DS_Store
+.wrangler/
+.dev.vars
+*.keystore
+*.jks
+.env
+node_modules/

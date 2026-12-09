@@ -1,0 +1,15 @@
+Tooba (طوبى)
+Copyright 2026 Tooba project owner
+
+This product is released as a sadaqa jariyah (ongoing charity).
+The source code is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+NOT covered by the Apache License:
+- The name "Tooba" / "طوبى" and the Tooba logo (including the app icon that
+  carries it), plus the application ID (com.toobaapp.tooba) and the domain
+  toobaapp.com. See BRAND.md. All other icons, designs and colors in this
+  repository ARE covered by the Apache License and are free to use.
+- Third-party fonts and other assets (the fonts/ folder). They remain the
+  property of their owners under their own terms. See THIRD_PARTY.md.
+  In particular, the Quran page fonts in fonts/kahf belong to the
+  King Fahd Glorious Quran Printing Complex (مجمع الملك فهد لطباعة المصحف الشريف).
