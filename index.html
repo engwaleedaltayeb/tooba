@@ -1490,6 +1490,10 @@
   /* (2.4.454) «عن طوبى» بنفس قيم شاشة «صدقة جارية»: شعار 52، عنوان 19، نص 14.5/1.85، مسافة 16 (النص بلون كامل لأنه طويل) */
   .about-head{ display:flex; flex-direction:column; align-items:center; gap:8px; margin-bottom:10px; }
   .about-head h2{ margin:0; font-size:19px; }
+  #creditsOverlay .sheet{ max-height:92vh; max-height:92dvh; overflow-y:auto; overscroll-behavior:contain; -webkit-overflow-scrolling:touch; }   /* (2.4.755) الشكر والتراخيص */
+  .cr-h{ margin:20px 0 6px; font-size:15.5px; font-weight:700; text-align:center; color:var(--text); }
+  .cr-h:first-child{ margin-top:6px; }
+  .cr-a{ display:inline-block; font-family:inherit; font-size:14.5px; font-weight:600; color:var(--accent-text); text-decoration:underline; text-underline-offset:4px; padding:4px 2px; }
   .about-logo{ width:52px; height:52px; }
   .about-text p{ font-size:14.5px; line-height:1.85; color:var(--text); text-align:center; margin:0 0 10px; }   /* (2.4.455) الفقرات أقرب: 16 → 10 */
   .about-mail{ direction:ltr; unicode-bidi:isolate; display:inline-block; margin-top:4px; font-family:system-ui, sans-serif; font-size:15px; font-weight:600; color:var(--accent-text); text-decoration:none; word-break:break-all; }
@@ -3197,6 +3201,7 @@
       <button type="button" class="sp-row" data-sp="rate" id="spRate" hidden><span class="sp-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2.8 14.8 8.9 21.4 9.6 16.4 14 17.9 20.5 12 17.1 6.1 20.5 7.6 14 2.6 9.6 9.2 8.9"/></svg></span><div class="sp-t"><b>قيّم طوبى</b><small>بتقييمك يصل طوبى إلى مسلمين أكثر، فيذكرون الله</small></div><svg class="sp-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg></button>
       <button type="button" class="sp-row" data-sp="qrapp"><span class="sp-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="6" height="6" rx="1.2"/><rect x="14.5" y="3.5" width="6" height="6" rx="1.2"/><rect x="3.5" y="14.5" width="6" height="6" rx="1.2"/><path d="M14.5 14.5h2.5v2.5h-2.5zM19 14.5h1.5M14.5 19.5h1.5M18 18.5v2M20.5 17.5v3"/></svg></span><div class="sp-t"><b>شارك طوبى بالـQR</b><small>يمسحه من بجانبك بكاميرته فيفتح طوبى</small></div><svg class="sp-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg></button>
       <button type="button" class="sp-row" data-sp="about"><span class="sp-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg></span><div class="sp-t"><b>عن طوبى</b></div><svg class="sp-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg></button>
+      <button type="button" class="sp-row" data-sp="credits"><span class="sp-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6"/><path d="M9 17h4"/></svg></span><div class="sp-t"><b>التراخيص</b><small>الخطوط والمصدر المفتوح</small></div><svg class="sp-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg></button>
       <a class="sp-row" href="https://toobaapp.com/privacy.html" target="_blank" rel="noopener"><span class="sp-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span><div class="sp-t"><b>سياسة الخصوصية</b></div><svg class="sp-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg></a>
     </div>
     <div class="sp-group"><button type="button" class="sp-row sp-danger" data-sp="wipe"><span class="sp-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12"/><path d="M9 7V4h6v3"/></svg></span><div class="sp-t"><b>حذف بياناتي</b></div></button></div>
@@ -3409,6 +3414,21 @@
   <button class="sheet-close" id="cbGo">ابدأ الآن</button>
   <button class="cb-later" id="cbLater">لاحقًا</button>
 </div></div>
+<div class="sheet-overlay" id="creditsOverlay">
+  <div class="sheet">
+    <div class="sheet-handle"></div>
+    <div class="about-head"><h2>التراخيص</h2></div>
+    <div class="about-text">
+      <h3 class="cr-h">الخطوط</h3>
+      <p>خطوط صفحات المصحف في قارئ سورة الكهف: مجمع الملك فهد لطباعة المصحف الشريف، جزاهم الله خيرًا.</p>
+      <p>خطوط أميري ونوتو نسخ وآي بي إم بلكس وشهرزاد: برخصة الخطوط المفتوحة (SIL OFL).</p>
+      <h3 class="cr-h">الكود المفتوح</h3>
+      <p>كود طوبى صدقة جارية، نسأل الله أن يتقبّلها عنّا وعن والدينا وأقاربنا وعن المسلمين. وهو مفتوح للجميع بترخيص <span style="white-space:nowrap">Apache-2.0</span>، يحق لكل أحد أن يستخدمه ويبني عليه. أما اسم «طوبى» وشعارها فمحفوظان للتطبيق الرسمي وحده.</p>
+      <p><a class="cr-a" href="https://github.com/engwaleedaltayeb/tooba" target="_blank" rel="noopener">مستودع طوبى على GitHub</a></p>
+    </div>
+    <button class="sheet-close" id="creditsClose">إغلاق</button>
+  </div>
+</div>
 <div class="sheet-overlay" id="aboutOverlay">
   <div class="sheet">
     <div class="sheet-handle"></div>
@@ -3425,7 +3445,7 @@
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4"/><path d="M8.5 7.5L12 4l3.5 3.5"/><path d="M5 12v5a3 3 0 0 0 3 3h8a3 3 0 0 0 3-3v-5"/></svg>
       <span id="aboutShareLabel">شارك الأجر واجعلها صدقة جارية عنك</span>
     </button>
-    <div class="about-ver">الإصدار 2.4.753</div>
+    <div class="about-ver">الإصدار 2.4.759</div>
     <button class="sheet-close" id="aboutClose">إغلاق</button>
   </div>
 </div>
@@ -4977,7 +4997,7 @@ function setFocus(on){
 }
 let focusPushed = false;
 // زر الرجوع يقفل النافذة المنبثقة المفتوحة فقط بدل ما يقفل التطبيق
-const OV_IDS = ['nmOverlay','dlOverlay','fbOverlay','wnOverlay','wcOverlay','wwOverlay','wdOverlay','wmOverlay','flameOverlay','cbOverlay','aboutOverlay','wirdOverlay','zOverlay','zqOverlay','kfOverlay','rOverlay','sheetOverlay','syncOverlay','pairOverlay','ordOverlay','moreOverlay','supOverlay'];
+const OV_IDS = ['nmOverlay','dlOverlay','fbOverlay','wnOverlay','wcOverlay','wwOverlay','wdOverlay','wmOverlay','flameOverlay','cbOverlay','aboutOverlay','creditsOverlay','wirdOverlay','zOverlay','zqOverlay','kfOverlay','rOverlay','sheetOverlay','syncOverlay','pairOverlay','ordOverlay','moreOverlay','supOverlay'];
 const ovStack = [];
 let ovIgnore = 0;
 let ovNativeBack = false;
@@ -9456,6 +9476,11 @@ const aboutOverlay = document.getElementById('aboutOverlay');
 document.getElementById('aboutBtn').addEventListener('click', () => aboutOverlay.classList.add('open'));
 document.getElementById('aboutClose').addEventListener('click', () => aboutOverlay.classList.remove('open'));
 aboutOverlay.addEventListener('click', (e) => { if(e.target === aboutOverlay) aboutOverlay.classList.remove('open'); });
+/* (2.4.755) الشكر والتراخيص */
+const creditsOverlay = document.getElementById('creditsOverlay');
+window.openCredits = () => creditsOverlay.classList.add('open');
+document.getElementById('creditsClose').addEventListener('click', () => creditsOverlay.classList.remove('open'));
+creditsOverlay.addEventListener('click', (e) => { if(e.target === creditsOverlay) creditsOverlay.classList.remove('open'); });
 
 document.getElementById('aboutShare').addEventListener('click', async () => {
   const url = 'https://toobaapp.com';
@@ -11175,6 +11200,7 @@ if('serviceWorker' in navigator && /(^|\.)toobaapp\.com$/.test(location.hostname
     else if(a.indexOf('ud-') === 0){ haptic('tap'); window.setUndoPref(a.slice(3)); showUdPrev(); }
     else if(a.indexOf('c-') === 0) window.setBrand(a.slice(2));
     else if(a === 'about') $('aboutBtn').click();
+    else if(a === 'credits'){ haptic('tap'); window.openCredits(); }
     else if(a === 'support'){ haptic('tap'); if(window.openSupport) window.openSupport(); }
     else if(a === 'whatsnew') window.openWhatsNew();
     else if(a === 'rate'){ haptic('tap'); window.openRate(); }
@@ -11472,6 +11498,7 @@ if('serviceWorker' in navigator && /(^|\.)toobaapp\.com$/.test(location.hostname
     [/^(.+) · (.+)$/, m => tr(m[1]) + ' · ' + tr(m[2])],
     [/^الإصدار (.+)$/, m => 'Version ' + m[1]],
   ];
+  Object.assign(D, {"التراخيص": "Licenses", "الخطوط والمصدر المفتوح": "Fonts and open source", "الخطوط": "Fonts", "الكود المفتوح": "Open source code", "خطوط صفحات المصحف في قارئ سورة الكهف: مجمع الملك فهد لطباعة المصحف الشريف، جزاهم الله خيرًا.": "Mushaf page fonts in the Surah al-Kahf reader: King Fahd Glorious Quran Printing Complex. May Allah reward them.", "خطوط أميري ونوتو نسخ وآي بي إم بلكس وشهرزاد: برخصة الخطوط المفتوحة (SIL OFL).": "Amiri, Noto Naskh Arabic, IBM Plex Sans Arabic and Scheherazade fonts: SIL Open Font License.", "كود طوبى صدقة جارية، نسأل الله أن يتقبّلها عنّا وعن والدينا وأقاربنا وعن المسلمين. وهو مفتوح للجميع بترخيص Apache-2.0، يحق لكل أحد أن يستخدمه ويبني عليه. أما اسم «طوبى» وشعارها فمحفوظان للتطبيق الرسمي وحده.": "Tooba's code is an ongoing charity (sadaqa jariyah); we ask Allah to accept it for us, our parents, our relatives and all Muslims. It is open to everyone under the Apache-2.0 license, and anyone may use it and build on it. Only the name \"Tooba\" and its logo are reserved for the official app.", "مستودع طوبى على GitHub": "Tooba on GitHub"});   /* (2.4.755) */
   // (2.4.738) ورد الحمد: ترجمة أسماء النعم الأصلية ونصوص الواجهة
   Object.assign(D, {"شارك طوبى بالـQR": "Share Tooba with a QR code", "طوبى بالـQR": "Tooba by QR", "شارك": "Share", "امسح الكود بكاميرا الجوال لفتح طوبى": "Scan the code with your phone camera to open Tooba", "يمسحه من بجانبك بكاميرته فيفتح طوبى": "Whoever is next to you scans it with their camera to open Tooba"});   // (2.4.742)
   Object.assign(D, {"الصحة والعافية": "Health and well-being", "سلامة الجسد": "A sound body", "السمع": "Hearing", "البصر": "Sight", "العقل": "The mind", "القلب": "The heart", "الهداية والإسلام": "Guidance and Islam", "العلم": "Knowledge", "الأهل والأحبة": "Family and loved ones", "الرزق والكفاية": "Provision and sufficiency", "المال": "Wealth", "الأمن والأمان": "Safety and security", "الطعام والشراب": "Food and drink", "النوم والراحة": "Sleep and rest", "الستر والإمهال": "Being shielded and given respite", "الحمد لله على نعمة": "Praise be to Allah for", "تعديل النعمة": "Edit blessing", "استرجاع الاسم الأصلي": "Restore original name", "اسم النعمة": "Blessing name", "مثال: الماء": "e.g. Water", "اكتب اسم النعمة فقط، وتظهر بعد «الحمد لله على نعمة…» في آخر القائمة.": "Write just the blessing’s name. It appears after “Praise be to Allah for…” at the end of the list.", "حذف النعمة": "Delete blessing", "تأكيد": "Confirm", "لازم تبقى نعمة واحدة ظاهرة على الأقل": "At least one blessing must stay visible", "اسحب المقبض لتغيير المكان، والعين للإخفاء، والقلم لتعديل الاسم، وللنعمة الخاصة سلة للحذف.": "Drag the handle to reorder, use the eye to hide, the pencil to edit the name, and the bin to delete a personal blessing.", "وصلت للحد الأقصى من النعم الخاصة (٨٥). احذف نعمة ثم أضف.": "You’ve reached the limit of personal blessings (85). Delete one, then add.", "تمت إضافة النعمة": "Blessing added"});
