@@ -2290,6 +2290,8 @@
   #zqOverlay.zq-full .qrbox{ width:min(100%, 560px, 62dvh); border-radius:32px; border:0; box-shadow:none; }
   #zqOverlay.zq-full .sheet-close{ margin-top:auto; max-width:520px; background:transparent; color:var(--text-dim); font-weight:500; }
   #zqOverlay.zq-full .sy .zq-note{ font-size:15px; }
+  #zqOverlay.zq-full .zq-big{ font-size:clamp(28px, 8.4vw, 38px); font-weight:700; line-height:1.4; color:var(--text); text-align:center; }   /* (2.4.761) عنوان كبير فوق الكود */
+  #zqOverlay.zq-full .zq-url{ font-size:13px; line-height:1.6; letter-spacing:.3px; color:var(--text-dim); opacity:.75; text-align:center; margin:-6px 0 0; user-select:text; }
   .zq-txt{ max-width:100%; font-size:15px; line-height:1.8; color:var(--text); text-align:center; white-space:pre-line; max-height:11em; overflow-y:auto; }
   @keyframes zkPop{ from{ transform:scale(.6); opacity:0; } to{ transform:scale(1); opacity:1; } }
   @keyframes zkDraw{ from{ stroke-dashoffset:100; } to{ stroke-dashoffset:0; } }
@@ -3446,7 +3448,7 @@
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4"/><path d="M8.5 7.5L12 4l3.5 3.5"/><path d="M5 12v5a3 3 0 0 0 3 3h8a3 3 0 0 0 3-3v-5"/></svg>
       <span id="aboutShareLabel">شارك الأجر واجعلها صدقة جارية عنك</span>
     </button>
-    <div class="about-ver">الإصدار 2.4.760</div>
+    <div class="about-ver">الإصدار 2.4.761</div>
     <button class="sheet-close" id="aboutClose">إغلاق</button>
   </div>
 </div>
@@ -10886,7 +10888,7 @@ function openZikrQr(cid, asDua){
 function openAppQr(){
   const ov = document.getElementById('zqOverlay'), body = document.getElementById('zqBody'), svg = qrSvg('https://toobaapp.com/?utm_source=qr');
   if(!svg) return;
-  body.innerHTML = '<h2 class="zq-h"><span>شارك</span><svg class="promo-logo zq-logo" viewBox="0 0 336.42 336.42" aria-hidden="true"><path fill="#15ce57" d="M20.38,192.52l-13.16-12.41,4.64-4.36c43.06-40.45,110.43-39.47,152.49.97l-11.89,11.98c-6.14,6.18-13.13,11.02-20.7,15.15-35.8,19.52-80.06,15.16-111.38-11.33Z"/><path fill="#15ce57" d="M102.23,20.61l7.74-16.35,5.58,3.07c51.78,28.45,71.66,92.82,46.2,145.32l-15.06-7.6c-7.78-3.93-14.54-9.08-20.81-15.01-29.63-28.02-39.16-71.46-23.64-109.43Z"/><path fill="#15ce57" d="M291.02,45.33l17.94,2.3-1.19,6.25c-11.06,58.04-66.14,96.84-123.93,88.84l2.58-16.68c1.33-8.61,4.14-16.64,7.84-24.43,17.49-36.84,55.86-59.33,96.77-56.3Z"/><path fill="#15ce57" d="M325.85,232.52l3.35,17.77-6.32.8c-58.62,7.42-112.54-32.97-122.79-90.41l16.66-2.7c8.6-1.39,17.1-1.2,25.65-.09,40.44,5.25,73.68,34.79,83.45,74.63Z"/><path fill="#15ce57" d="M158.59,323.49l-15.87,8.68-2.71-5.76c-25.17-53.45-3.42-117.22,48.04-144.72l7.72,15.01c3.98,7.75,6.43,15.9,8.01,24.37,7.5,40.08-10.32,80.83-45.19,102.43Z"/></svg><span>طوبى بالـQR</span></h2><p class="zq-note">امسح الكود بكاميرا الجوال لفتح طوبى</p><div class="qrbox">' + svg + '</div><button class="sheet-close" data-zq="close"><span>إغلاق</span></button>';
+  body.innerHTML = '<h2 class="zq-h"><svg class="promo-logo zq-logo" viewBox="0 0 336.42 336.42" aria-hidden="true"><path fill="#15ce57" d="M20.38,192.52l-13.16-12.41,4.64-4.36c43.06-40.45,110.43-39.47,152.49.97l-11.89,11.98c-6.14,6.18-13.13,11.02-20.7,15.15-35.8,19.52-80.06,15.16-111.38-11.33Z"/><path fill="#15ce57" d="M102.23,20.61l7.74-16.35,5.58,3.07c51.78,28.45,71.66,92.82,46.2,145.32l-15.06-7.6c-7.78-3.93-14.54-9.08-20.81-15.01-29.63-28.02-39.16-71.46-23.64-109.43Z"/><path fill="#15ce57" d="M291.02,45.33l17.94,2.3-1.19,6.25c-11.06,58.04-66.14,96.84-123.93,88.84l2.58-16.68c1.33-8.61,4.14-16.64,7.84-24.43,17.49-36.84,55.86-59.33,96.77-56.3Z"/><path fill="#15ce57" d="M325.85,232.52l3.35,17.77-6.32.8c-58.62,7.42-112.54-32.97-122.79-90.41l16.66-2.7c8.6-1.39,17.1-1.2,25.65-.09,40.44,5.25,73.68,34.79,83.45,74.63Z"/><path fill="#15ce57" d="M158.59,323.49l-15.87,8.68-2.71-5.76c-25.17-53.45-3.42-117.22,48.04-144.72l7.72,15.01c3.98,7.75,6.43,15.9,8.01,24.37,7.5,40.08-10.32,80.83-45.19,102.43Z"/></svg><span>طوبى</span></h2><div class="zq-big">أذكار الصباح والمساء</div><div class="qrbox">' + svg + '</div><p class="zq-note">امسح الكود بكاميرا الجوال لفتح طوبى</p><p class="zq-url" dir="ltr" translate="no">toobaapp.com</p><button class="sheet-close" data-zq="close"><span>إغلاق</span></button>';
   ov.classList.add('zq-full'); ov.classList.add('open');
 }
 document.getElementById('zqBody').addEventListener('click', (e) => { if(e.target.closest('[data-zq="close"]')) document.getElementById('zqOverlay').classList.remove('open'); });
