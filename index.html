@@ -104,6 +104,8 @@
     --accent-fast:var(--brand);
     --accent-rain:var(--brand);
     --accent-hajj:var(--brand);
+    --accent-dress:var(--brand);
+    --accent-wedding:var(--brand);
     --accent-adhan:var(--brand);
     --accent-mydua:var(--brand);
     --accent-travel:var(--brand);
@@ -305,6 +307,15 @@
   /* (2.4.558) الحج والعمرة: نقطة صغيرة تدور حول الكعبة */
   .sec-ic.play .tw{ animation:saTw 2.2s ease-in-out .1s; transform-box:view-box; transform-origin:12px 12px; }
   @keyframes saTw{ 0%{ transform:rotate(0deg); opacity:0; } 15%{ opacity:1; } 80%{ opacity:1; } 100%{ transform:rotate(-360deg); opacity:0; } }
+  /* (2.4.763) اللباس: القميص يتمايل كأنه معلّق ونجمة صغيرة تلمع؛ الزواج: الخاتمان يقتربان ويلتقيان ونجمة تلمع بينهما */
+  .sec-ic.play .shr{ animation:saShr 1.9s ease-in-out both; transform-box:view-box; transform-origin:12px 3px; }
+  @keyframes saShr{ 0%,100%{ transform:rotate(0deg); } 22%{ transform:rotate(-8deg); } 48%{ transform:rotate(6.5deg); } 74%{ transform:rotate(-3deg); } }
+  .sec-ic.play .gls{ animation:saSp 1.7s ease-out .45s both; }
+  @keyframes saSp{ 0%{ opacity:0; transform:scale(.3) rotate(0deg); } 35%{ opacity:1; transform:scale(1.15) rotate(45deg); } 100%{ opacity:0; transform:scale(.6) rotate(90deg); } }
+  .sec-ic.play .rg1{ animation:saRg1 1.9s cubic-bezier(.3,.1,.2,1) both; }
+  .sec-ic.play .rg2{ animation:saRg2 1.9s cubic-bezier(.3,.1,.2,1) both; }
+  @keyframes saRg1{ 0%{ transform:translateX(-5px); } 55%{ transform:translateX(.7px); } 100%{ transform:none; } }
+  @keyframes saRg2{ 0%{ transform:translateX(5px); } 55%{ transform:translateX(-.7px); } 100%{ transform:none; } }
   .sec-ic.play .pln{ animation:saPln 2.2s cubic-bezier(.5,0,.3,1) .2s; }
   @keyframes saPln{ 0%{ transform:none; opacity:1; } 40%{ transform:translateY(-14px) scale(.8); opacity:0; } 41%{ transform:translateY(14px) scale(.8); opacity:0; } 80%,100%{ transform:none; opacity:1; } }
   /* (2.4.710) ورد الحمد: نبضة قلب هادئة */
@@ -2646,7 +2657,7 @@
   .toggle{ display:none !important; }
   .about-wrap{ display:none !important; }
   #syncBtn{ display:none !important; }
-  body[data-mode="morning"] .font-ctrl, body[data-mode="evening"] .font-ctrl, body[data-mode="prayer"] .font-ctrl, body[data-mode="sleep"] .font-ctrl, body[data-mode="wake"] .font-ctrl, body[data-mode="wudu"] .font-ctrl, body[data-mode="out"] .font-ctrl, body[data-mode="mosque"] .font-ctrl, body[data-mode="food"] .font-ctrl, body[data-mode="fast"] .font-ctrl, body[data-mode="rain"] .font-ctrl, body[data-mode="hajj"] .font-ctrl, body[data-mode="adhan"] .font-ctrl, body[data-mode="mydua"] .font-ctrl, body[data-mode="travel"] .font-ctrl, body[data-mode="hamd"] .font-ctrl{ display:none; }
+  body[data-mode="morning"] .font-ctrl, body[data-mode="evening"] .font-ctrl, body[data-mode="prayer"] .font-ctrl, body[data-mode="sleep"] .font-ctrl, body[data-mode="wake"] .font-ctrl, body[data-mode="wudu"] .font-ctrl, body[data-mode="out"] .font-ctrl, body[data-mode="mosque"] .font-ctrl, body[data-mode="food"] .font-ctrl, body[data-mode="fast"] .font-ctrl, body[data-mode="rain"] .font-ctrl, body[data-mode="hajj"] .font-ctrl, body[data-mode="dress"] .font-ctrl, body[data-mode="wedding"] .font-ctrl, body[data-mode="adhan"] .font-ctrl, body[data-mode="mydua"] .font-ctrl, body[data-mode="travel"] .font-ctrl, body[data-mode="hamd"] .font-ctrl{ display:none; }
   .promo:not(.in-settings):not(.inline){ display:none !important; }   /* (2.4.153) النسخة الداخلية (حبّاية) رجعت تحت الأذكار؛ الثابت لسه مخفي */
   .wrap{ padding-bottom:calc(104px + var(--sa-bottom)) !important; }
   /* الشرائح */
@@ -3107,7 +3118,7 @@
     </button>
   </div>
 
-  <div class="asel" id="adhkarSel" role="group" aria-label="الأذكار"><button type="button" class="achip on" data-m="morning"><svg class="aic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/></svg><span>الصباح</span></button><button type="button" class="achip" data-m="evening"><svg class="aic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg><span>المساء</span></button><button type="button" class="achip" data-m="wudu"><svg class="aic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5c3.4 4.1 5.5 7 5.5 10a5.5 5.5 0 0 1-11 0c0-3 2.1-5.9 5.5-10Z"/></svg><span>الوضوء</span></button><button type="button" class="achip" data-m="out"><svg class="aic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4.5A1.5 1.5 0 0 1 6.5 3h11A1.5 1.5 0 0 1 19 4.5V21M3 21h18M8 21V6.5a.5.5 0 0 1 .5-.5h7a.5.5 0 0 1 .5.5V21M13.2 13.5h1.6"/></svg><span>الخروج</span></button><button type="button" class="achip" data-m="mosque"><svg class="aic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 21h20M7 21v-7a5 5 0 0 1 10 0v7M12 9V6.5M10.5 21v-2.5a1.5 1.5 0 0 1 3 0V21M2.5 21V11.5L3.5 9l1 2.5V21M19.5 21V11.5L20.5 9l1 2.5V21"/></svg><span>المسجد</span></button><button type="button" class="achip" data-m="prayer"><svg class="aic" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="4.5" width="12" height="15" rx="1.5"/><path d="M9 17v-4.5l3-3.5 3 3.5V17M8 2.5v2M12 2.5v2M16 2.5v2M8 19.5v2M12 19.5v2M16 19.5v2"/></svg><span>بعد الصلاة</span></button><button type="button" class="achip" data-m="food"><svg class="aic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5.5"/><path d="M3 4v4a1.5 1.5 0 0 0 3 0V4M4.5 4v16M20.5 20V4c-1.5 1-2.5 3-2.5 6v3h2.5"/></svg><span>الطعام</span></button><button type="button" class="achip" data-m="fast"><svg class="aic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 8h11l-1.4 12.2a1.4 1.4 0 0 1-1.4 1.3H9.3a1.4 1.4 0 0 1-1.4-1.3L6.5 8ZM7.3 14h9.4"/></svg><span>الصيام</span></button><button type="button" class="achip" data-m="rain"><svg class="aic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 15a4 4 0 0 1-.4-7.98A5.5 5.5 0 0 1 17.2 6.5 3.7 3.7 0 0 1 17 15H7ZM8 18l-1 2.2M12 18l-1 2.2M16 18l-1 2.2"/></svg><span>المطر والرياح</span></button><button type="button" class="achip" data-m="hajj"><svg class="aic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.5l8-4 8 4v8l-8 4-8-4v-8Z"/><path d="M4 8.5l8 4 8-4M12 12.5v8"/></svg><span>الحج والعمرة</span></button><button type="button" class="achip" data-m="adhan"><svg class="aic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 21V10.5h5V21"/><path d="M8 10.5h8"/><path d="M9.5 10.5c0-2.1 1-3.5 2.5-4.5 1.5 1 2.5 2.4 2.5 4.5"/><path d="M12 6V3.6"/><path d="M11 21v-2.6a1 1 0 0 1 2 0V21"/></svg><span>الأذان</span></button><button type="button" class="achip" data-m="mydua"><svg class="aic" viewBox="-3 0 42 36" aria-hidden="true"><path d="M16.5 26V12.5a1.7 1.7 0 0 0-3.4 0V15V9a1.7 1.7 0 0 0-3.4 0V16V6a1.7 1.7 0 0 0-3.4 0V15V9.5a1.7 1.7 0 0 0-3.4 0V19V17.5a2.1 2.1 0 0 0-4.2 0V22.4Q-1.3 24.4.4 26L2.9 28.5Q4.6 30.5 8 30.5H12Q16.5 30.5 16.5 26Z"/><use href="#ftH" transform="translate(36 0) scale(-1 1)"/></svg><span>الدعاء</span></button><button type="button" class="achip" data-m="hamd"><svg class="aic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.2C6.2 15.9 3.5 12.7 3.5 9.2a4.6 4.6 0 0 1 8.5-2.4 4.6 4.6 0 0 1 8.5 2.4c0 3.5-2.700 6.700-8.500 11Z"/></svg><span>الحمد</span></button><button type="button" class="achip" data-m="travel"><svg class="aic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5Z"/></svg><span>السفر</span></button><button type="button" class="achip" data-m="sleep"><svg class="aic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.4 10.1a4.2 4.2 0 0 0 6.3 6.3 6.3 6.3 0 1 1-6.3-6.3ZM13 3.5h5l-5 6h5"/></svg><span>النوم</span></button><button type="button" class="achip" data-m="wake"><svg class="aic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18h18M6.5 18a5.5 5.5 0 0 1 11 0M12 6.5V9M4.6 10.6l1.7 1.5M19.4 10.6l-1.7 1.5"/></svg><span>الاستيقاظ</span></button><button type="button" class="achip aord" id="secMore" aria-label="المزيد من الأقسام"><svg class="aic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.6"/><path d="M16.8 13.8v6M13.8 16.8h6"/></svg><span>المزيد</span><i class="mdot"></i></button><button type="button" class="achip aord" id="secOrd" aria-label="ترتيب الأقسام"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4v16"/><path d="M4.5 7.5L8 4l3.5 3.5"/><path d="M16 20V4"/><path d="M12.5 16.5L16 20l3.5-3.5"/></svg></button><button type="button" class="achip aord" id="svBtn" aria-label="عرض الأقسام ككروت"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.6"/></svg></button></div>
+  <div class="asel" id="adhkarSel" role="group" aria-label="الأذكار"><button type="button" class="achip on" data-m="morning"><svg class="aic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/></svg><span>الصباح</span></button><button type="button" class="achip" data-m="evening"><svg class="aic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg><span>المساء</span></button><button type="button" class="achip" data-m="wudu"><svg class="aic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5c3.4 4.1 5.5 7 5.5 10a5.5 5.5 0 0 1-11 0c0-3 2.1-5.9 5.5-10Z"/></svg><span>الوضوء</span></button><button type="button" class="achip" data-m="out"><svg class="aic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4.5A1.5 1.5 0 0 1 6.5 3h11A1.5 1.5 0 0 1 19 4.5V21M3 21h18M8 21V6.5a.5.5 0 0 1 .5-.5h7a.5.5 0 0 1 .5.5V21M13.2 13.5h1.6"/></svg><span>الخروج</span></button><button type="button" class="achip" data-m="mosque"><svg class="aic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 21h20M7 21v-7a5 5 0 0 1 10 0v7M12 9V6.5M10.5 21v-2.5a1.5 1.5 0 0 1 3 0V21M2.5 21V11.5L3.5 9l1 2.5V21M19.5 21V11.5L20.5 9l1 2.5V21"/></svg><span>المسجد</span></button><button type="button" class="achip" data-m="prayer"><svg class="aic" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="4.5" width="12" height="15" rx="1.5"/><path d="M9 17v-4.5l3-3.5 3 3.5V17M8 2.5v2M12 2.5v2M16 2.5v2M8 19.5v2M12 19.5v2M16 19.5v2"/></svg><span>بعد الصلاة</span></button><button type="button" class="achip" data-m="food"><svg class="aic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5.5"/><path d="M3 4v4a1.5 1.5 0 0 0 3 0V4M4.5 4v16M20.5 20V4c-1.5 1-2.5 3-2.5 6v3h2.5"/></svg><span>الطعام</span></button><button type="button" class="achip" data-m="fast"><svg class="aic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 8h11l-1.4 12.2a1.4 1.4 0 0 1-1.4 1.3H9.3a1.4 1.4 0 0 1-1.4-1.3L6.5 8ZM7.3 14h9.4"/></svg><span>الصيام</span></button><button type="button" class="achip" data-m="rain"><svg class="aic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 15a4 4 0 0 1-.4-7.98A5.5 5.5 0 0 1 17.2 6.5 3.7 3.7 0 0 1 17 15H7ZM8 18l-1 2.2M12 18l-1 2.2M16 18l-1 2.2"/></svg><span>المطر والرياح</span></button><button type="button" class="achip" data-m="hajj"><svg class="aic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.5l8-4 8 4v8l-8 4-8-4v-8Z"/><path d="M4 8.5l8 4 8-4M12 12.5v8"/></svg><span>الحج والعمرة</span></button><button type="button" class="achip" data-m="adhan"><svg class="aic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 21V10.5h5V21"/><path d="M8 10.5h8"/><path d="M9.5 10.5c0-2.1 1-3.5 2.5-4.5 1.5 1 2.5 2.4 2.5 4.5"/><path d="M12 6V3.6"/><path d="M11 21v-2.6a1 1 0 0 1 2 0V21"/></svg><span>الأذان</span></button><button type="button" class="achip" data-m="mydua"><svg class="aic" viewBox="-3 0 42 36" aria-hidden="true"><path d="M16.5 26V12.5a1.7 1.7 0 0 0-3.4 0V15V9a1.7 1.7 0 0 0-3.4 0V16V6a1.7 1.7 0 0 0-3.4 0V15V9.5a1.7 1.7 0 0 0-3.4 0V19V17.5a2.1 2.1 0 0 0-4.2 0V22.4Q-1.3 24.4.4 26L2.9 28.5Q4.6 30.5 8 30.5H12Q16.5 30.5 16.5 26Z"/><use href="#ftH" transform="translate(36 0) scale(-1 1)"/></svg><span>الدعاء</span></button><button type="button" class="achip" data-m="hamd"><svg class="aic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.2C6.2 15.9 3.5 12.7 3.5 9.2a4.6 4.6 0 0 1 8.5-2.4 4.6 4.6 0 0 1 8.5 2.4c0 3.5-2.700 6.700-8.500 11Z"/></svg><span>الحمد</span></button><button type="button" class="achip" data-m="dress"><svg class="aic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4a3 3 0 0 0 6 0l5 3-2 4-3-1.5V20H9V9.5L6 11 4 7l5-3Z"/></svg><span>اللباس</span></button><button type="button" class="achip" data-m="wedding"><svg class="aic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="14.2" r="6.2"/><circle cx="16" cy="14.2" r="6.2"/><g class="gm" stroke-width=".85" stroke-linejoin="round"><path d="M13.84 5.24 15.04 3.44h1.92l1.2 1.8L16 8Z" fill="none"/><path d="M13.84 5.24h4.32M15.52 5.24 16 8M16.48 5.24 16 8M15.04 3.44l.48 1.8M16.96 3.44l-.48 1.8" fill="none" stroke-width=".38"/></g></svg><span>الزواج</span></button><button type="button" class="achip" data-m="travel"><svg class="aic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5Z"/></svg><span>السفر</span></button><button type="button" class="achip" data-m="sleep"><svg class="aic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.4 10.1a4.2 4.2 0 0 0 6.3 6.3 6.3 6.3 0 1 1-6.3-6.3ZM13 3.5h5l-5 6h5"/></svg><span>النوم</span></button><button type="button" class="achip" data-m="wake"><svg class="aic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18h18M6.5 18a5.5 5.5 0 0 1 11 0M12 6.5V9M4.6 10.6l1.7 1.5M19.4 10.6l-1.7 1.5"/></svg><span>الاستيقاظ</span></button><button type="button" class="achip aord" id="secMore" aria-label="المزيد من الأقسام"><svg class="aic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.6"/><path d="M16.8 13.8v6M13.8 16.8h6"/></svg><span>المزيد</span><i class="mdot"></i></button><button type="button" class="achip aord" id="secOrd" aria-label="ترتيب الأقسام"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4v16"/><path d="M4.5 7.5L8 4l3.5 3.5"/><path d="M16 20V4"/><path d="M12.5 16.5L16 20l3.5-3.5"/></svg></button><button type="button" class="achip aord" id="svBtn" aria-label="عرض الأقسام ككروت"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.6"/></svg></button></div>
   <div class="svgrid" id="svGrid" role="group" aria-label="الأقسام"></div>
 
   <div class="font-ctrl" aria-label="حجم الخط">
@@ -3448,7 +3459,7 @@
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4"/><path d="M8.5 7.5L12 4l3.5 3.5"/><path d="M5 12v5a3 3 0 0 0 3 3h8a3 3 0 0 0 3-3v-5"/></svg>
       <span id="aboutShareLabel">شارك الأجر واجعلها صدقة جارية عنك</span>
     </button>
-    <div class="about-ver">الإصدار 2.4.761</div>
+    <div class="about-ver">الإصدار 2.4.771</div>
     <button class="sheet-close" id="aboutClose">إغلاق</button>
   </div>
 </div>
@@ -3824,6 +3835,16 @@ data.hajj = [
   {text:"اللّه أكبر", count:7, when:"مع كلّ حصاة في رمي الجمرات"},
   {text:"اللّه أكبر اللّه أكبر، لا إله إلّا اللّه، واللّه أكبر اللّه أكبر، وللّه الحمد", count:3, when:"في أيام التشريق"}
 ];
+// (2.4.762) اللباس والزواج
+data.dress = [
+  {text:"الحمد للّه الذي كساني هذا (الثوب) ورزقنيه من غير حولٍ منّي ولا قوّة", count:1, when:"عند لبس ثوب"},
+  {text:"اللّهمّ لك الحمد أنت كسوتنيه، أسألك خيره وخير ما صُنع له، وأعوذ بك من شرّه وشرّ ما صُنع له", count:1, when:"عند لبس ثوب جديد"}
+];
+data.wedding = [
+  {text:"بارك اللّه لك، وبارك عليك، وجمع بينكما في خير", count:1, when:"تهنئةً للمتزوّج"},
+  {text:"اللّهمّ إنّي أسألك خيرها وخير ما جبلتها عليه، وأعوذ بك من شرّها وشرّ ما جبلتها عليه", count:1, when:"عند الدخول على الزوجة"},
+  {text:"بسم اللّه، اللّهمّ جنّبنا الشيطان، وجنّب الشيطان ما رزقتنا", count:1, when:"قبل أن يأتي الرجل أهله"}
+];
 data.adhan = [
   {text:"لا حول ولا قوّة إلّا باللّه", count:2, when:"عند «حيّ على الصلاة» و«حيّ على الفلاح»"},
   {text:"وأنا أشهد أن لا إله إلّا اللّه وحده لا شريك له، وأنّ محمّدًا عبده ورسوله، رضيت باللّه ربًّا، وبمحمّدٍ رسولًا، وبالإسلام دينًا", count:1, when:"حين تسمع المؤذن"},
@@ -3857,10 +3878,10 @@ data.travel = [
   {text:"أستودعكم اللّه الّذي لا تضيع ودائعه", count:1, when:"المسافر لمن يودّعه"},
   {text:"أستودع اللّه دينك، وأمانتك، وخواتيم عملك", count:1, when:"لمن تودّعه"}
 ];
-const GAP_FRESH = { wudu:30 * 60 * 1000, out:30 * 60 * 1000, mosque:120 * 60 * 1000, food:60 * 60 * 1000, fast:120 * 60 * 1000, rain:120 * 60 * 1000, hajj:120 * 60 * 1000, adhan:30 * 60 * 1000, travel:360 * 60 * 1000 };
+const GAP_FRESH = { wudu:30 * 60 * 1000, out:30 * 60 * 1000, mosque:120 * 60 * 1000, food:60 * 60 * 1000, fast:120 * 60 * 1000, rain:120 * 60 * 1000, hajj:120 * 60 * 1000, dress:60 * 60 * 1000, wedding:60 * 60 * 1000, adhan:30 * 60 * 1000, travel:360 * 60 * 1000 };
 let mode = "morning";
 let bannerLockUntil = 0;
-let progress = { morning:{}, evening:{}, prayer:{}, sleep:{}, wake:{}, wudu:{}, out:{}, mosque:{}, food:{}, fast:{}, rain:{}, hajj:{}, adhan:{}, mydua:{}, travel:{}, hamd:{} };
+let progress = { morning:{}, evening:{}, prayer:{}, sleep:{}, wake:{}, wudu:{}, out:{}, mosque:{}, food:{}, fast:{}, rain:{}, hajj:{}, dress:{}, wedding:{}, adhan:{}, mydua:{}, travel:{}, hamd:{} };
 
 // يوم تحميل الصفحة: كل ما يتحفظ يُوسَم بيه (مش بتاريخ لحظة الحفظ)، عشان لو الصفحة فضلت مفتوحة بعد منتصف الليل ما يتحسبش تقدّم أمس كأنه تقدّم اليوم
 const BOOT_DAY = new Date().toDateString();
@@ -3877,7 +3898,7 @@ const STORAGE_KEY = 'tooba-progress-v1';
   }catch(e){ /* تجاهل أي خطأ في القراءة، الصفحة تشتغل عادي بدون حفظ */ }
 })();
 
-['morning','evening','prayer','sleep','wake','wudu','out','mosque','food','fast','rain','hajj','adhan','mydua','travel','hamd'].forEach(k => { if(!progress[k]) progress[k] = {}; });
+['morning','evening','prayer','sleep','wake','wudu','out','mosque','food','fast','rain','hajj','adhan','mydua','travel','hamd','dress','wedding'].forEach(k => { if(!progress[k]) progress[k] = {}; });
 // (2.4.173) أرقام أذكار الاستيقاظ اتغيّرت بعد شيل أول ذكر: نصفّر تقدّمها مرة واحدة
 try{ if(localStorage.getItem('tooba-wake-v') !== '2'){ progress.wake = {}; const o = JSON.parse(localStorage.getItem('tooba-order') || 'null'); if(o && o.wake){ delete o.wake; localStorage.setItem('tooba-order', JSON.stringify(o)); } localStorage.setItem('tooba-wake-v', '2'); } }catch(e){}
 // أذكار النوم محفوظة لوحدها بمفتاح «الليلة» (من 12 الظهر لـ12 الظهر)
@@ -3910,10 +3931,10 @@ const listEl = document.getElementById('list');
 const body = document.body;
 const btnMorning = document.getElementById('btnMorning');
 const btnEvening = document.getElementById('btnEvening');
-const MODE_TITLES = { morning:'أذكار الصباح', evening:'أذكار المساء', prayer:'أذكار بعد الصلاة', sleep:'أذكار النوم', wake:'أذكار الاستيقاظ', wudu:'أذكار الوضوء', out:'أذكار الخروج من المنزل', mosque:'أذكار المسجد', food:'أذكار الطعام', fast:'أذكار الصيام', rain:'أذكار المطر والرياح', hajj:'أذكار الحج والعمرة', adhan:'أذكار الأذان', mydua:'الدعاء', travel:'أذكار السفر', hamd:'الحمد', tasbeeh:'السبحة' };
-const MODE_DONE = { morning:'أتممت أذكار الصباح', evening:'أتممت أذكار المساء', prayer:'أتممت أذكار بعد الصلاة', sleep:'أتممت أذكار النوم', wake:'أتممت أذكار الاستيقاظ', wudu:'أتممت أذكار الوضوء', out:'أتممت أذكار الخروج من المنزل', mosque:'أتممت أذكار المسجد', food:'أتممت أذكار الطعام', fast:'أتممت أذكار الصيام', rain:'أتممت أذكار المطر والرياح', hajj:'أتممت أذكار الحج والعمرة', adhan:'أتممت أذكار الأذان', mydua:'أتممت أدعيتك', travel:'أتممت أذكار السفر', hamd:'أتممت ورد الحمد' };
-const MODE_REMIND_BTN = { morning:'ذكّر أحبابك بأذكار الصباح', evening:'ذكّر أحبابك بأذكار المساء', prayer:'ذكّر أحبابك بأذكار بعد الصلاة', sleep:'ذكّر أحبابك بأذكار النوم', wake:'ذكّر أحبابك بأذكار الاستيقاظ', wudu:'ذكّر أحبابك بأذكار الوضوء', out:'ذكّر أحبابك بأذكار الخروج', mosque:'ذكّر أحبابك بأذكار المسجد', food:'ذكّر أحبابك بأذكار الطعام', fast:'ذكّر أحبابك بأذكار الصيام', rain:'ذكّر أحبابك بأذكار المطر والرياح', hajj:'ذكّر أحبابك بأذكار الحج والعمرة', adhan:'ذكّر أحبابك بأذكار الأذان', mydua:'ذكّر أحبابك بالدعاء', travel:'ذكّر أحبابك بأذكار السفر', hamd:'ذكّر أحبابك بورد الحمد' };
-const MODE_REMIND = { morning:'لا تنسَ أذكار الصباح 🤍 ذكّرتك بها هنا:', evening:'لا تنسَ أذكار المساء 🤍 ذكّرتك بها هنا:', prayer:'لا تنسَ أذكار بعد الصلاة 🤍 ذكّرتك بها هنا:', sleep:'لا تنسَ أذكار النوم 🤍 ذكّرتك بها هنا:', wake:'لا تنسَ أذكار الاستيقاظ 🤍 ذكّرتك بها هنا:', wudu:'لا تنسَ أذكار الوضوء 🤍 ذكّرتك بها هنا:', out:'لا تنسَ أذكار الخروج من المنزل 🤍 ذكّرتك بها هنا:', mosque:'لا تنسَ أذكار المسجد 🤍 ذكّرتك بها هنا:', food:'لا تنسَ أذكار الطعام 🤍 ذكّرتك بها هنا:', fast:'لا تنسَ أذكار الصيام 🤍 ذكّرتك بها هنا:', rain:'لا تنسَ أذكار المطر والرياح 🤍 ذكّرتك بها هنا:', hajj:'لا تنسَ أذكار الحج والعمرة 🤍 ذكّرتك بها هنا:', adhan:'لا تنسَ أذكار الأذان 🤍 ذكّرتك بها هنا:', mydua:'لا تنسَ أن تدعو 🤍 ذكّرتك بذلك هنا:', travel:'لا تنسَ أذكار السفر 🤍 ذكّرتك بها هنا:', hamd:'لا تنسَ ورد الحمد 🤍 ذكّرتك به هنا:' };
+const MODE_TITLES = { morning:'أذكار الصباح', evening:'أذكار المساء', prayer:'أذكار بعد الصلاة', sleep:'أذكار النوم', wake:'أذكار الاستيقاظ', wudu:'أذكار الوضوء', out:'أذكار الخروج من المنزل', mosque:'أذكار المسجد', food:'أذكار الطعام', fast:'أذكار الصيام', rain:'أذكار المطر والرياح', hajj:'أذكار الحج والعمرة', dress:'أذكار اللباس', wedding:'أذكار الزواج', adhan:'أذكار الأذان', mydua:'الدعاء', travel:'أذكار السفر', hamd:'الحمد', tasbeeh:'السبحة' };
+const MODE_DONE = { morning:'أتممت أذكار الصباح', evening:'أتممت أذكار المساء', prayer:'أتممت أذكار بعد الصلاة', sleep:'أتممت أذكار النوم', wake:'أتممت أذكار الاستيقاظ', wudu:'أتممت أذكار الوضوء', out:'أتممت أذكار الخروج من المنزل', mosque:'أتممت أذكار المسجد', food:'أتممت أذكار الطعام', fast:'أتممت أذكار الصيام', rain:'أتممت أذكار المطر والرياح', hajj:'أتممت أذكار الحج والعمرة', dress:'أتممت أذكار اللباس', wedding:'أتممت أذكار الزواج', adhan:'أتممت أذكار الأذان', mydua:'أتممت أدعيتك', travel:'أتممت أذكار السفر', hamd:'أتممت ورد الحمد' };
+const MODE_REMIND_BTN = { morning:'ذكّر أحبابك بأذكار الصباح', evening:'ذكّر أحبابك بأذكار المساء', prayer:'ذكّر أحبابك بأذكار بعد الصلاة', sleep:'ذكّر أحبابك بأذكار النوم', wake:'ذكّر أحبابك بأذكار الاستيقاظ', wudu:'ذكّر أحبابك بأذكار الوضوء', out:'ذكّر أحبابك بأذكار الخروج', mosque:'ذكّر أحبابك بأذكار المسجد', food:'ذكّر أحبابك بأذكار الطعام', fast:'ذكّر أحبابك بأذكار الصيام', rain:'ذكّر أحبابك بأذكار المطر والرياح', hajj:'ذكّر أحبابك بأذكار الحج والعمرة', dress:'ذكّر أحبابك بأذكار اللباس', wedding:'ذكّر أحبابك بأذكار الزواج', adhan:'ذكّر أحبابك بأذكار الأذان', mydua:'ذكّر أحبابك بالدعاء', travel:'ذكّر أحبابك بأذكار السفر', hamd:'ذكّر أحبابك بورد الحمد' };
+const MODE_REMIND = { morning:'لا تنسَ أذكار الصباح 🤍 ذكّرتك بها هنا:', evening:'لا تنسَ أذكار المساء 🤍 ذكّرتك بها هنا:', prayer:'لا تنسَ أذكار بعد الصلاة 🤍 ذكّرتك بها هنا:', sleep:'لا تنسَ أذكار النوم 🤍 ذكّرتك بها هنا:', wake:'لا تنسَ أذكار الاستيقاظ 🤍 ذكّرتك بها هنا:', wudu:'لا تنسَ أذكار الوضوء 🤍 ذكّرتك بها هنا:', out:'لا تنسَ أذكار الخروج من المنزل 🤍 ذكّرتك بها هنا:', mosque:'لا تنسَ أذكار المسجد 🤍 ذكّرتك بها هنا:', food:'لا تنسَ أذكار الطعام 🤍 ذكّرتك بها هنا:', fast:'لا تنسَ أذكار الصيام 🤍 ذكّرتك بها هنا:', rain:'لا تنسَ أذكار المطر والرياح 🤍 ذكّرتك بها هنا:', hajj:'لا تنسَ أذكار الحج والعمرة 🤍 ذكّرتك بها هنا:', dress:'لا تنسَ أذكار اللباس 🤍 ذكّرتك بها هنا:', wedding:'لا تنسَ أذكار الزواج 🤍 ذكّرتك بها هنا:', adhan:'لا تنسَ أذكار الأذان 🤍 ذكّرتك بها هنا:', mydua:'لا تنسَ أن تدعو 🤍 ذكّرتك بذلك هنا:', travel:'لا تنسَ أذكار السفر 🤍 ذكّرتك بها هنا:', hamd:'لا تنسَ ورد الحمد 🤍 ذكّرتك به هنا:' };
 const title = document.getElementById('pageTitle');
 // (2.4.180) أيقونة القسم الكبيرة فوق العنوان: نفس أيقونة شريحة القسم، والسبحة بأيقونة الحبّات
 const secIcon = document.getElementById('secIcon');
@@ -3934,6 +3955,8 @@ const SEC_ANIM = {
   fast:'<svg viewBox="0 0 24 24"><path d="M6.5 8h11l-1.4 12.2a1.4 1.4 0 0 1-1.4 1.3H9.3a1.4 1.4 0 0 1-1.4-1.3L6.5 8Z"/><path class="wtr" d="M7.3 14h9.4"/><g transform="translate(15 -1) scale(.4)" stroke-width="2.2"><path class="xa hil" d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></g></svg>',
   rain:'<svg viewBox="0 0 24 24"><path d="M7 15a4 4 0 0 1-.4-7.98A5.5 5.5 0 0 1 17.2 6.5 3.7 3.7 0 0 1 17 15H7Z"/><path class="rd rd1" d="M8 18l-1 2.2"/><path class="rd rd2" d="M12 18l-1 2.2"/><path class="rd rd3" d="M16 18l-1 2.2"/></svg>',
   hajj:'<svg viewBox="0 0 24 24"><path d="M4 8.5l8-4 8 4v8l-8 4-8-4v-8Z"/><path d="M4 8.5l8 4 8-4M12 12.5v8"/><circle class="xa tw" cx="12" cy="1.9" r=".95" style="fill:currentColor;stroke:none"/></svg>',
+  dress:'<svg viewBox="0 0 24 24"><g class="shr"><path d="M9 4a3 3 0 0 0 6 0l5 3-2 4-3-1.5V20H9V9.5L6 11 4 7l5-3Z"/></g><path class="xa gls" d="M20 1.4v3.2M18.4 3h3.2"/></svg>',
+  wedding:'<svg viewBox="0 0 24 24"><circle class="rg1" cx="8" cy="14.2" r="6.2"/><g class="rg2"><circle cx="16" cy="14.2" r="6.2"/><g class="gm" stroke-width=".85" stroke-linejoin="round"><path d="M13.84 5.24 15.04 3.44h1.92l1.2 1.8L16 8Z" fill="none"/><path d="M13.84 5.24h4.32M15.52 5.24 16 8M16.48 5.24 16 8M15.04 3.44l.48 1.8M16.96 3.44l-.48 1.8" fill="none" stroke-width=".38"/></g></g></svg>',
   adhan:'<svg viewBox="0 0 24 24"><path d="M9.5 21V10.5h5V21"/><path d="M8 10.5h8"/><path d="M9.5 10.5c0-2.1 1-3.5 2.5-4.5 1.5 1 2.5 2.4 2.5 4.5"/><path d="M12 6V3.6"/><path d="M11 21v-2.6a1 1 0 0 1 2 0V21"/><path class="xa ad ad1" d="M16.6 7.2a3 3 0 0 1 0 3"/><path class="xa ad ad2" d="M18.8 5.6a5.6 5.6 0 0 1 0 6.2"/><path class="xa ad ad1" d="M7.4 7.2a3 3 0 0 0 0 3"/><path class="xa ad ad2" d="M5.2 5.6a5.6 5.6 0 0 0 0 6.2"/></svg>',
   mydua:'<svg viewBox="-3 0 42 36"><g class="hh"><path d="M16.5 26V12.5a1.7 1.7 0 0 0-3.4 0V15V9a1.7 1.7 0 0 0-3.4 0V16V6a1.7 1.7 0 0 0-3.4 0V15V9.5a1.7 1.7 0 0 0-3.4 0V19V17.5a2.1 2.1 0 0 0-4.2 0V22.4Q-1.3 24.4.4 26L2.9 28.5Q4.6 30.5 8 30.5H12Q16.5 30.5 16.5 26Z"/><path d="M19.5 26V12.5a1.7 1.7 0 0 1 3.4 0V15V9a1.7 1.7 0 0 1 3.4 0V16V6a1.7 1.7 0 0 1 3.4 0V15V9.5a1.7 1.7 0 0 1 3.4 0V19V17.5a2.1 2.1 0 0 1 4.2 0V22.4Q37.3 24.4 35.6 26L33.1 28.5Q31.4 30.5 28 30.5H24Q19.5 30.5 19.5 26Z"/></g><circle class="xa md md1" cx="-2" cy="5" r="1.5" fill="currentColor" stroke="none"/><circle class="xa md md2" cx="17.8" cy="-1" r="1.5" fill="currentColor" stroke="none"/><circle class="xa md md3" cx="37.6" cy="5" r="1.5" fill="currentColor" stroke="none"/></svg>',
   travel:'<svg viewBox="0 0 24 24"><g class="pln"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5Z"/></g></svg>',
@@ -3963,7 +3986,7 @@ setInterval(() => {
 document.addEventListener('visibilitychange', () => { if(!document.hidden) secShownAt = Date.now(); });
 window.addEventListener('scroll', () => { if(window.scrollY > 160 && secIcon.classList.contains('play')) secIcon.classList.remove('play'); }, { passive:true });
 // (2.4.199) مشهد كبير على الشاشة كلها لما المستخدم يضغط الأيقونة (الصباح والمساء بس لحد دلوقتي)
-const SX_MODES = ['morning', 'evening', 'wudu', 'out', 'mosque', 'prayer', 'food', 'fast', 'rain', 'hajj', 'adhan', 'mydua', 'hamd', 'travel', 'sleep', 'wake'];
+const SX_MODES = ['morning', 'evening', 'wudu', 'out', 'mosque', 'prayer', 'food', 'fast', 'rain', 'hajj', 'adhan', 'mydua', 'hamd', 'travel', 'sleep', 'wake', 'dress', 'wedding'];
 function secBig(){
   const m = secIcon.dataset.m;
   if(m === 'tasbeeh' || body.classList.contains('focus')) return;
@@ -4164,6 +4187,46 @@ function secBig(){
         dt.animate(kf, { duration:T - 200, delay:dl, easing:'ease-in-out', fill:'both' });
       }
     });
+  }
+  if(m === 'dress'){
+    // (2.4.763) اللباس: توهّج ناعم من أعلى الشاشة ونجوم رباعية صغيرة تلمع كأنها زينة على قماش، وشريطان ناعمان يعبران ببطء (من غير القميص الكبير)
+    wash.style.background = 'radial-gradient(100% 48% at 50% 16%, color-mix(in srgb, var(--accent) 18%, transparent), transparent 74%)';
+    wash.animate([{ opacity:0 }, { opacity:1, offset:.28 }, { opacity:1, offset:.75 }, { opacity:0 }], { duration:T, easing:'ease-in-out' });
+    const STAR = '<path d="M12 2.5l2 7.5 7.5 2-7.5 2-2 7.5-2-7.5-7.5-2 7.5-2Z"/>';
+    for(let i = 0; i < 16; i++){
+      const sz = rnd(10, 26), x = rnd(.06, .94) * W - sz / 2, y = rnd(.05, .62) * H - sz / 2, dl = rnd(0, 1300), r0 = rnd(-25, 25);
+      const st = mk('0 0 24 24', STAR, 'width:' + sz + 'px;height:' + sz + 'px;left:' + x.toFixed(1) + 'px;top:' + y.toFixed(1) + 'px;stroke-width:1;opacity:0;');
+      st.querySelector('path').style.fill = 'color-mix(in srgb, var(--accent) 34%, transparent)';
+      st.animate([{ opacity:0, transform:'scale(.2) rotate(' + r0 + 'deg)' }, { opacity:.95, transform:'scale(1) rotate(' + (r0 + 20) + 'deg)', offset:.35 }, { opacity:0, transform:'scale(.5) rotate(' + (r0 + 50) + 'deg)' }], { duration:rnd(1100, 1600), delay:dl, easing:'ease-out', fill:'both' });
+    }
+    [[.3, 1, 0], [.48, -1, 260]].forEach(([yy, dir, dl]) => {
+      const bw = W * .9, bh = bw * .22;
+      const br = mk('0 0 100 22', '<path d="M2 14C20 4 34 4 46 12s28 8 40-2c4-3 8-4 12-3"/>', 'width:' + bw + 'px;height:' + bh + 'px;left:0;top:' + (H * yy - bh / 2) + 'px;stroke-width:.9;opacity:0;');
+      br.querySelector('path').setAttribute('pathLength', '1'); br.querySelector('path').style.strokeDasharray = '1';
+      const a0 = dir > 0 ? -bw * .6 : W - bw * .4, a1 = dir > 0 ? W - bw * .5 : -bw * .5;
+      br.animate([{ transform:'translateX(' + a0 + 'px)' + (dir < 0 ? ' scaleX(-1)' : ''), opacity:0, strokeDashoffset:1 }, { opacity:.6, strokeDashoffset:0, offset:.4 }, { transform:'translateX(' + a1 + 'px)' + (dir < 0 ? ' scaleX(-1)' : ''), opacity:0, strokeDashoffset:-1 }], { duration:T - 300, delay:dl, easing:'ease-in-out', fill:'both' });
+    });
+  }
+  if(m === 'wedding'){
+    // (2.4.763) الزواج: خاتمان كبيران يقتربان من الجانبين ويلتقيان عند أعلى الشاشة (مكان الأيقونة) وتهتزّ التقاءتهما نبضة خفيفة، ثم نقاط ناعمة تنزل كالبتلات (من غير الأيقونة الكبيرة)
+    wash.style.background = 'radial-gradient(100% 50% at 50% 18%, color-mix(in srgb, var(--accent) 18%, transparent), transparent 74%)';
+    wash.animate([{ opacity:0 }, { opacity:1, offset:.28 }, { opacity:1, offset:.75 }, { opacity:0 }], { duration:T, easing:'ease-in-out' });
+    const cx = W / 2, cy = H * .18, r = Math.min(W * .15, 62);
+    [-1, 1].forEach((s) => {
+      const rg = mk('0 0 100 100', '<circle cx="50" cy="50" r="48"/>', 'width:' + (r * 2) + 'px;height:' + (r * 2) + 'px;left:' + (cx - r) + 'px;top:' + (cy - r) + 'px;stroke-width:1.6;opacity:0;');
+      rg.animate([{ opacity:0, transform:'translateX(' + (s * r * 2.3) + 'px) scale(.9)' }, { opacity:.9, transform:'translateX(' + (s * r * 1.5) + 'px) scale(1)', offset:.18 }, { opacity:.9, transform:'translateX(' + (s * r * .55) + 'px) scale(1)', offset:.5 }, { opacity:.9, transform:'translateX(' + (s * r * .64) + 'px) scale(1.04)', offset:.6 }, { opacity:.8, transform:'translateX(' + (s * r * .55) + 'px) scale(1)', offset:.78 }, { opacity:0, transform:'translateX(' + (s * r * .55) + 'px) scale(1)' }], { duration:T - 200, easing:'ease-in-out', fill:'both' });
+    });
+    for(let i = 0; i < 16; i++){
+      const sz = rnd(5, 10), x = cx + rnd(-r * 1.3, r * 1.3) - sz / 2, y0 = cy - r * .4, dy = H * rnd(.3, .55), dx = rnd(-36, 36);
+      const dt = mk('0 0 10 10', '<circle cx="5" cy="5" r="4.2"/>', 'width:' + sz + 'px;height:' + sz + 'px;left:0;top:0;stroke-width:0;opacity:0;');
+      dt.querySelector('circle').style.fill = 'color-mix(in srgb, var(--accent) 55%, transparent)';
+      dt.animate([
+        { transform:'translate(' + x.toFixed(1) + 'px,' + y0.toFixed(1) + 'px)', opacity:0 },
+        { transform:'translate(' + (x + dx * .3).toFixed(1) + 'px,' + (y0 + dy * .25).toFixed(1) + 'px)', opacity:.9, offset:.2 },
+        { transform:'translate(' + (x + dx * .7).toFixed(1) + 'px,' + (y0 + dy * .65).toFixed(1) + 'px)', opacity:.6, offset:.7 },
+        { transform:'translate(' + (x + dx).toFixed(1) + 'px,' + (y0 + dy).toFixed(1) + 'px)', opacity:0 }
+      ], { duration:T - 700 - rnd(0, 400), delay:700 + i * 90, easing:'ease-out', fill:'both' });
+    }
   }
   if(m === 'mydua'){
     // (2.4.567) أدعيتي: توهّج ناعم من أسفل الشاشة ونقاط ضوء صغيرة تصعد ببطء لأعلى (الدعاء يصعد إلى السماء) — من غير أيقونة كبيرة ولا أي قدم
@@ -4467,9 +4530,20 @@ const AD_META = [
 ["من قالها صلّى اللّه عليه بها عشرًا","الأمر بالصلاة عليه صلى الله عليه وسلم عقب الأذان رواه مسلم، والصيغة الإبراهيمية رواها البخاري ومسلم"],
 ["من قالها حلّت له شفاعة النبي صلى الله عليه وسلم يوم القيامة","رواه البخاري"]
 ];
+const DRS_META = [
+["من قالها غُفر له ما تقدّم من ذنبه","رواه أبو داود وحسّنه الألباني"],
+[null,"رواه أبو داود وصحّحه الألباني"]
+];
+const WDG_META = [
+[null,"رواه أبو داود وصحّحه الألباني"],
+[null,"رواه أبو داود وحسّنه الألباني"],
+["من قالها فإن قُضي بينهما ولد لم يضرّه الشيطان أبدًا","رواه البخاري ومسلم"]
+];
 function metaFor(i){
   if(mode === 'rain') return RN_META[i];
   if(mode === 'hajj') return HJ_META[i];
+  if(mode === 'dress') return DRS_META[i];
+  if(mode === 'wedding') return WDG_META[i];
   if(mode === 'adhan') return AD_META[i];
   if(mode === 'mydua' || mode === 'hamd') return null;
   if(mode === 'fast') return FS_META[i];
@@ -4534,7 +4608,7 @@ async function shareOrCopy(btn, text, title){
   }catch(err){ /* المستخدم لغى المشاركة */ }
 }
 
-const ringPrev = { morning:{}, evening:{}, prayer:{}, sleep:{}, wake:{}, wudu:{}, out:{}, mosque:{}, food:{}, fast:{}, rain:{}, hajj:{}, adhan:{}, mydua:{}, travel:{}, hamd:{} };
+const ringPrev = { morning:{}, evening:{}, prayer:{}, sleep:{}, wake:{}, wudu:{}, out:{}, mosque:{}, food:{}, fast:{}, rain:{}, hajj:{}, dress:{}, wedding:{}, adhan:{}, mydua:{}, travel:{}, hamd:{} };
 function drawRing(chip, f, prev){
   if(!chip || f <= 0) return;
   const r = chip.getBoundingClientRect();
@@ -7038,7 +7112,7 @@ function wdFresh(){ return gapFresh('wudu'); }
 // ---------- (2.4.260) تخصيص الأذكار: إخفاء ذكر وتعديل عدده ----------
 // المعرّف ثابت لكل ذكر (من نصه بدون التشكيل، مش من رقم مكانه)، فلو اتغيّر الترتيب أو اتضاف ذكر في تحديث جاي ما يتلخبطش المخفي ولا العدد
 const CUS_KEY = 'tooba-cust';
-const CUS_MODES = ['morning', 'evening', 'prayer', 'sleep', 'wake', 'wudu', 'out', 'mosque', 'food', 'fast', 'rain', 'hajj', 'adhan', 'mydua', 'travel', 'hamd'];
+const CUS_MODES = ['morning', 'evening', 'prayer', 'sleep', 'wake', 'wudu', 'out', 'mosque', 'food', 'fast', 'rain', 'hajj', 'adhan', 'mydua', 'travel', 'hamd', 'dress', 'wedding'];
 function custEmpty(){ const o = { h:{}, c:{}, t:{} }; CUS_MODES.forEach(m => { o.h[m] = {}; o.c[m] = {}; o.t[m] = {}; }); return o; }
 function custClean(r){
   const o = custEmpty(); if(!r || typeof r !== 'object') return o;
@@ -7096,8 +7170,8 @@ try{ if(CUST.c.hamd && Object.keys(CUST.c.hamd).length){ CUST.c.hamd = {}; saveC
 try{ custClampAll(); }catch(e){}
 // ترتيب الأذكار المخصّص: مصفوفة مفاتيح (pkey كنص) لكل قسم، منفصلة عن الأذكار والتقدّم (ما بتغيّرش أي مفتاح تخزين قديم)
 const ORD_KEY = 'tooba-order';
-let ORDER = { morning:[], evening:[], prayer:[], sleep:[], wake:[], wudu:[], out:[], mosque:[], food:[], fast:[], rain:[], hajj:[], adhan:[], mydua:[], travel:[], hamd:[] };
-try{ const r = JSON.parse(localStorage.getItem(ORD_KEY)); if(r) ['morning', 'evening', 'prayer', 'sleep', 'wake', 'wudu', 'out', 'mosque', 'food', 'fast', 'rain', 'hajj', 'adhan', 'mydua', 'travel', 'hamd'].forEach(m => { if(Array.isArray(r[m])) ORDER[m] = r[m].map(String).slice(0, 120); }); }catch(e){}
+let ORDER = { morning:[], evening:[], prayer:[], sleep:[], wake:[], wudu:[], out:[], mosque:[], food:[], fast:[], rain:[], hajj:[], dress:[], wedding:[], adhan:[], mydua:[], travel:[], hamd:[] };
+try{ const r = JSON.parse(localStorage.getItem(ORD_KEY)); if(r) ['morning', 'evening', 'prayer', 'sleep', 'wake', 'wudu', 'out', 'mosque', 'food', 'fast', 'rain', 'hajj', 'adhan', 'mydua', 'travel', 'hamd', 'dress', 'wedding'].forEach(m => { if(Array.isArray(r[m])) ORDER[m] = r[m].map(String).slice(0, 120); }); }catch(e){}
 function saveOrder(){ syncTouch(); try{ localStorage.setItem(ORD_KEY, JSON.stringify(ORDER)); }catch(e){} }
 // الأذكار بالترتيب المعروض: المرتّب أولًا، وأي ذكر جديد (مثلًا ذكر خاص أضفته) يتضاف في الآخر
 function orderedOf(m){
@@ -7786,7 +7860,7 @@ function render(){
     if(!(e.target.closest && e.target.closest('#ordBtn')) || mode === 'tasbeeh') return;
     om = mode; dirty = false; disarm();
     { const nn = document.getElementById('ordNote'); clearTimeout(noteT); nn.classList.remove('warn'); nn.textContent = ORD_NOTE; }
-    document.getElementById('ordTitle').textContent = (om === 'mydua' || om === 'hamd' ? 'تخصيص ' : 'تخصيص أذكار ') + ({ prayer:'بعد الصلاة', sleep:'النوم', wake:'الاستيقاظ', wudu:'الوضوء', out:'الخروج', mosque:'المسجد', food:'الطعام', fast:'الصيام', rain:'المطر والرياح', hajj:'الحج والعمرة', adhan:'الأذان', travel:'السفر', evening:'المساء', morning:'الصباح', mydua:'أدعيتي', hamd:'ورد الحمد' })[om];
+    document.getElementById('ordTitle').textContent = (om === 'mydua' || om === 'hamd' ? 'تخصيص ' : 'تخصيص أذكار ') + ({ prayer:'بعد الصلاة', sleep:'النوم', wake:'الاستيقاظ', wudu:'الوضوء', out:'الخروج', mosque:'المسجد', food:'الطعام', fast:'الصيام', rain:'المطر والرياح', hajj:'الحج والعمرة', dress:'اللباس', wedding:'الزواج', adhan:'الأذان', travel:'السفر', evening:'المساء', morning:'الصباح', mydua:'أدعيتي', hamd:'ورد الحمد' })[om];
     document.getElementById('ordNote').textContent = om === 'mydua' ? 'اسحب المقبض لتغيير مكان الدعاء، ويُحفظ الترتيب تلقائيًا.' : om === 'hamd' ? 'اسحب المقبض لتغيير المكان، والعين للإخفاء، والقلم لتعديل الاسم، وللنعمة الخاصة سلة للحذف.' : 'اسحب المقبض لتغيير مكان الذكر، ويُحفظ الترتيب تلقائيًا.';
     build(); list.scrollTop = 0;
     ov.classList.add('open');
@@ -8082,7 +8156,7 @@ undoBtn.addEventListener('click', () => {
 const barWrap = document.getElementById('barWrap');
 const barEl = barWrap.querySelector('.bar');
 const cheerEl = document.getElementById('cheer');
-const lastDone = { morning:null, evening:null, prayer:null, sleep:null, wake:null, wudu:null, out:null, mosque:null, food:null, fast:null, rain:null, hajj:null, adhan:null, mydua:null, travel:null, hamd:null };
+const lastDone = { morning:null, evening:null, prayer:null, sleep:null, wake:null, wudu:null, out:null, mosque:null, food:null, fast:null, rain:null, hajj:null, dress:null, wedding:null, adhan:null, mydua:null, travel:null, hamd:null };
 // (2.4.149) أذكار بعد الصلاة: تتصفّر تلقائيًا بعد 40 دقيقة من آخر عدّة (جاهزة للصلاة التالية)، وعدّاد الصلوات المكتملة اليوم
 const PR_KEY = 'tooba-prayer-meta', PR_GAP = 40 * 60 * 1000;
 function prMeta(){
@@ -8423,7 +8497,7 @@ function closeZikrSheet(){ zOverlay.classList.remove('open'); zTextEl.blur(); zC
   function fillPick(){
     const keep = pickEl.value, o = (v, t) => { const e = document.createElement('option'); e.value = v; e.textContent = t; return e; };
     pickEl.innerHTML = ''; pickEl.appendChild(o('', 'غير محدد'));
-    [['morning', 'أذكار الصباح'], ['evening', 'أذكار المساء'], ['prayer', 'أذكار بعد الصلاة'], ['sleep', 'أذكار النوم'], ['wake', 'أذكار الاستيقاظ'], ['wudu', 'أذكار الوضوء'], ['out', 'أذكار الخروج من المنزل'], ['mosque', 'أذكار المسجد'], ['food', 'أذكار الطعام'], ['fast', 'أذكار الصيام'], ['rain', 'أذكار المطر والرياح'], ['hajj', 'أذكار الحج والعمرة'], ['adhan', 'أذكار الأذان'], ['travel', 'أذكار السفر']].forEach(([m, title]) => {
+    [['morning', 'أذكار الصباح'], ['evening', 'أذكار المساء'], ['prayer', 'أذكار بعد الصلاة'], ['sleep', 'أذكار النوم'], ['wake', 'أذكار الاستيقاظ'], ['wudu', 'أذكار الوضوء'], ['out', 'أذكار الخروج من المنزل'], ['mosque', 'أذكار المسجد'], ['food', 'أذكار الطعام'], ['fast', 'أذكار الصيام'], ['rain', 'أذكار المطر والرياح'], ['hajj', 'أذكار الحج والعمرة'], ['dress', 'أذكار اللباس'], ['wedding', 'أذكار الزواج'], ['adhan', 'أذكار الأذان'], ['travel', 'أذكار السفر']].forEach(([m, title]) => {
       const g = document.createElement('optgroup'); g.label = title;
       itemsOf(m).forEach((item, i) => { if(!item.cid) g.appendChild(o(title + ' · ' + (i + 1) + ' · ' + zName(item), (i + 1) + '. ' + zName(item))); });
       pickEl.appendChild(g);
@@ -8628,9 +8702,9 @@ zDelBtn.addEventListener('click', () => {
 });
 
 // التنقل بين الأقسام: الشاشة الجديدة تدخل من اتجاه زرها (صباح ← مساء ← سبحة من اليسار، والرجوع من اليمين)
-const MODE_ORDER = ['morning','evening','wudu','out','mosque','prayer','food','travel','sleep','wake','fast','rain','hajj','adhan','mydua','hamd','tasbeeh'];
+const MODE_ORDER = ['morning','evening','wudu','out','mosque','prayer','food','travel','sleep','wake','fast','rain','hajj','adhan','mydua','hamd','dress','wedding','tasbeeh'];
 // (2.4.243) ترتيب أقسام الأذكار (الشريط فوق): مصفوفة مفاتيح منفصلة، والأقسام الجديدة تروح للآخر. بيتحفظ ويتزامن.
-const SEC_DEF = ['morning','evening','wudu','out','mosque','prayer','food','travel','sleep','wake','fast','rain','hajj','adhan','mydua','hamd'];   // (2.4.512) الصيام في الآخر: فيدخل المزيد مع الاستيقاظ، والمستخدمون الحاليون يختفي عندهم قسم واحد فقط
+const SEC_DEF = ['morning','evening','wudu','out','mosque','prayer','food','travel','sleep','wake','fast','rain','hajj','adhan','mydua','hamd','dress','wedding'];   // (2.4.512) الصيام في الآخر: فيدخل المزيد مع الاستيقاظ، والمستخدمون الحاليون يختفي عندهم قسم واحد فقط
 const SEC_KEY = 'tooba-sec-order';
 let secOrder = [];
 const secClean = (a) => Array.isArray(a) ? a.map(String).filter((k, i, r) => SEC_DEF.includes(k) && r.indexOf(k) === i) : [];
@@ -8654,10 +8728,7 @@ function secSyncOrder(){
 }
 // أقسام قادمة (تظهر في المزيد فقط، والضغط عليها يعرض «قريبًا»)
 // (2.4.555) مخفية عن المستخدمين: لما يجهز قسم منها يتحوّل لقسم حقيقي في SEC_DEF ويتشال من هنا. لإظهارها كلها مؤقتًا: SEC_SOON = SEC_SOON_HIDDEN
-const SEC_SOON_HIDDEN = [
-  { k:'dress', n:'اللباس', ic:'<path d="M9 4a3 3 0 0 0 6 0l5 3-2 4-3-1.5V20H9V9.5L6 11 4 7l5-3Z"/>' },
-  { k:'wedding', n:'الزواج', ic:'<circle cx="9" cy="14" r="5"/><circle cx="15" cy="14" r="5"/>' }
-];
+const SEC_SOON_HIDDEN = [];
 let SEC_SOON = [];
 function moreSeen(){ try{ const a = JSON.parse(localStorage.getItem(MORE_SEEN_KEY)); return Array.isArray(a) ? a : []; }catch(e){ return []; } }
 function moreNew(){ const h = secHome(), seen = moreSeen(); return SEC_DEF.some(k => !h.includes(k) && !seen.includes(k)); }
@@ -9046,7 +9117,7 @@ document.addEventListener('click', (e) => {
 });
 document.addEventListener('contextmenu', (e) => { if(e.target.closest && e.target.closest('#tReset')) e.preventDefault(); });
 
-{ const qm = new URLSearchParams(location.search).get('m'); if(qm === 'morning' || qm === 'evening' || qm === 'prayer' || qm === 'sleep' || qm === 'wake' || qm === 'wudu' || qm === 'out' || qm === 'mosque' || qm === 'food' || qm === 'fast' || qm === 'rain' || qm === 'hajj' || qm === 'adhan' || qm === 'mydua' || qm === 'travel' || qm === 'hamd') mode = qm; }
+{ const qm = new URLSearchParams(location.search).get('m'); if(qm === 'morning' || qm === 'evening' || qm === 'prayer' || qm === 'sleep' || qm === 'wake' || qm === 'wudu' || qm === 'out' || qm === 'mosque' || qm === 'food' || qm === 'fast' || qm === 'rain' || qm === 'hajj' || qm === 'adhan' || qm === 'mydua' || qm === 'travel' || qm === 'hamd' || qm === 'dress' || qm === 'wedding') mode = qm; }
 render();
 
 // ---------- (2.4.135) تلميح أول مرة: إيد شفافة تنقر مرتين على عدّاد أول ذكر، للمستخدم الجديد بس ----------
@@ -10341,7 +10412,7 @@ function syncApply(st){
   syncApplying = true;
   try{
     const d = ymd(new Date()), cw = [], cz = [], md = [], ord = { morning:[], evening:[], mydua:[], hamd:[] }, cust = custEmpty(), byId = (p, q) => p.id < q.id ? -1 : 1;
-    progress = { morning:{}, evening:{}, prayer:progress.prayer || {}, sleep:progress.sleep || {}, wake:progress.wake || {}, wudu:progress.wudu || {}, out:progress.out || {}, mosque:progress.mosque || {}, food:progress.food || {}, fast:progress.fast || {}, rain:progress.rain || {}, hajj:progress.hajj || {}, adhan:progress.adhan || {}, mydua:progress.mydua || {}, travel:progress.travel || {}, hamd:progress.hamd || {} }; wirdCounts = {}; tasbihCount = 0; wirdTargets = {}; wirdHid = {}; wirdTxt = {};
+    progress = { morning:{}, evening:{}, prayer:progress.prayer || {}, sleep:progress.sleep || {}, wake:progress.wake || {}, wudu:progress.wudu || {}, out:progress.out || {}, mosque:progress.mosque || {}, food:progress.food || {}, fast:progress.fast || {}, rain:progress.rain || {}, hajj:progress.hajj || {}, dress:progress.dress || {}, wedding:progress.wedding || {}, adhan:progress.adhan || {}, mydua:progress.mydua || {}, travel:progress.travel || {}, hamd:progress.hamd || {} }; wirdCounts = {}; tasbihCount = 0; wirdTargets = {}; wirdHid = {}; wirdTxt = {};
     Object.keys(st).forEach(k => {
       const v = st[k].v; if(v === null || v === undefined) return;
       const a = k.split(':');
@@ -11015,7 +11086,7 @@ if('serviceWorker' in navigator && /(^|\.)toobaapp\.com$/.test(location.hostname
   const nav = $('bnav'), sp = $('settingsPage'), sel = $('adhkarSel');
   if(!nav || !sp || !sel) return;
   const tabs = nav.querySelectorAll('[data-tab]'), chips = sel.querySelectorAll('[data-m]');
-  let lastAd = (mode === 'evening' || mode === 'prayer' || mode === 'sleep' || mode === 'wake' || mode === 'wudu' || mode === 'out' || mode === 'mosque' || mode === 'food' || mode === 'fast' || mode === 'rain' || mode === 'hajj' || mode === 'adhan' || mode === 'mydua' || mode === 'travel' || mode === 'hamd') ? mode : 'morning', rt = 0;
+  let lastAd = (mode === 'evening' || mode === 'prayer' || mode === 'sleep' || mode === 'wake' || mode === 'wudu' || mode === 'out' || mode === 'mosque' || mode === 'food' || mode === 'fast' || mode === 'rain' || mode === 'hajj' || mode === 'adhan' || mode === 'mydua' || mode === 'travel' || mode === 'hamd' || mode === 'dress' || mode === 'wedding') ? mode : 'morning', rt = 0;
   const isSet = () => body.classList.contains('settings-open');
   const pill = $('bpill');
   new MutationObserver(() => body.classList.toggle('nav-hidden', nav.classList.contains('hide'))).observe(nav, { attributes:true, attributeFilter:['class'] });
@@ -11506,6 +11577,11 @@ if('serviceWorker' in navigator && /(^|\.)toobaapp\.com$/.test(location.hostname
   // (2.4.738) ورد الحمد: ترجمة أسماء النعم الأصلية ونصوص الواجهة
   Object.assign(D, {"شارك طوبى بالـQR": "Share Tooba with a QR code", "طوبى بالـQR": "Tooba by QR", "شارك": "Share", "امسح الكود بكاميرا الجوال لفتح طوبى": "Scan the code with your phone camera to open Tooba", "يمسحه من بجانبك بكاميرته فيفتح طوبى": "Whoever is next to you scans it with their camera to open Tooba"});   // (2.4.742)
   Object.assign(D, {"الصحة والعافية": "Health and well-being", "سلامة الجسد": "A sound body", "السمع": "Hearing", "البصر": "Sight", "العقل": "The mind", "القلب": "The heart", "الهداية والإسلام": "Guidance and Islam", "العلم": "Knowledge", "الأهل والأحبة": "Family and loved ones", "الرزق والكفاية": "Provision and sufficiency", "المال": "Wealth", "الأمن والأمان": "Safety and security", "الطعام والشراب": "Food and drink", "النوم والراحة": "Sleep and rest", "الستر والإمهال": "Being shielded and given respite", "الحمد لله على نعمة": "Praise be to Allah for", "تعديل النعمة": "Edit blessing", "استرجاع الاسم الأصلي": "Restore original name", "اسم النعمة": "Blessing name", "مثال: الماء": "e.g. Water", "اكتب اسم النعمة فقط، وتظهر بعد «الحمد لله على نعمة…» في آخر القائمة.": "Write just the blessing’s name. It appears after “Praise be to Allah for…” at the end of the list.", "حذف النعمة": "Delete blessing", "تأكيد": "Confirm", "لازم تبقى نعمة واحدة ظاهرة على الأقل": "At least one blessing must stay visible", "اسحب المقبض لتغيير المكان، والعين للإخفاء، والقلم لتعديل الاسم، وللنعمة الخاصة سلة للحذف.": "Drag the handle to reorder, use the eye to hide, the pencil to edit the name, and the bin to delete a personal blessing.", "وصلت للحد الأقصى من النعم الخاصة (٨٥). احذف نعمة ثم أضف.": "You’ve reached the limit of personal blessings (85). Delete one, then add.", "تمت إضافة النعمة": "Blessing added"});
+  Object.assign(D, { "أذكار اللباس": "Clothing Adhkar", "تخصيص أذكار اللباس": "Customize clothing adhkar", "أتممت أذكار اللباس": "You completed the clothing adhkar", "ذكّر أحبابك بأذكار اللباس": "Remind your loved ones of the clothing adhkar", "لا تنسَ أذكار اللباس 🤍 ذكّرتك بها هنا:": "Don’t forget the clothing adhkar 🤍 I reminded you of them here:", "ترتيب أذكار اللباس": "Reorder clothing adhkar",
+    "أذكار الزواج": "Marriage Adhkar", "تخصيص أذكار الزواج": "Customize marriage adhkar", "أتممت أذكار الزواج": "You completed the marriage adhkar", "ذكّر أحبابك بأذكار الزواج": "Remind your loved ones of the marriage adhkar", "لا تنسَ أذكار الزواج 🤍 ذكّرتك بها هنا:": "Don’t forget the marriage adhkar 🤍 I reminded you of them here:", "ترتيب أذكار الزواج": "Reorder marriage adhkar",
+    "عند لبس ثوب": "When putting on a garment", "عند لبس ثوب جديد": "When putting on a new garment", "تهنئةً للمتزوّج": "Congratulating the newlywed", "عند الدخول على الزوجة": "On entering upon one’s wife", "قبل أن يأتي الرجل أهله": "Before a husband is intimate with his wife",
+    "من قالها غُفر له ما تقدّم من ذنبه": "Whoever says it, his previous sins are forgiven", "من قالها فإن قُضي بينهما ولد لم يضرّه الشيطان أبدًا": "Whoever says it, and a child is decreed for them, Satan will never harm that child",
+    "رواه أبو داود وحسّنه الألباني": "Narrated by Abu Dawud; graded hasan by al-Albani", "رواه أبو داود وصحّحه الألباني": "Narrated by Abu Dawud; graded sahih by al-Albani" });
   function tr(raw){
     if(typeof raw !== 'string' || !AR.test(raw)) return raw;
     const w = /^(\s*)([\s\S]*?)(\s*)$/.exec(raw), core = w[2], key = core.replace(/\s+/g, ' ');
@@ -11541,6 +11617,10 @@ if('serviceWorker' in navigator && /(^|\.)toobaapp\.com$/.test(location.hostname
   const FS_EM = ["The thirst has gone, the veins are moistened, and the reward is confirmed, if Allah wills.", "The fasting have broken their fast with you, the righteous have eaten your food, and the angels have sent blessings upon you.", "I am fasting.", "O Allah, bring it over us with blessing and faith, with safety and Islam. My Lord and your Lord is Allah."];
   const AD_TL = ["La hawla wa la quwwata illa billah.", "Wa ana ashhadu an la ilaha illallahu wahdahu la sharika lah, wa anna Muhammadan ‘abduhu wa rasuluh, radhitu billahi Rabba, wa bi-Muhammadin rasula, wa bil-Islami dina.", "Allahumma salli ‘ala Muhammad wa ‘ala ali Muhammad, kama sallayta ‘ala Ibrahim wa ‘ala ali Ibrahim, innaka Hamidun Majid. Allahumma barik ‘ala Muhammad wa ‘ala ali Muhammad, kama barakta ‘ala Ibrahim wa ‘ala ali Ibrahim, innaka Hamidun Majid.", "Allahumma Rabba hadhihid-da‘watit-tammah, was-salatil-qa’imah, ati Muhammadanil-wasilata wal-fadilah, wab‘athhu maqaman mahmudanil-ladhi wa‘adtah."];
   const AD_EM = ["There is no might and no power except with Allah.", "And I bear witness that there is no god but Allah alone, with no partner, and that Muhammad is His servant and messenger. I am pleased with Allah as Lord, with Muhammad as messenger, and with Islam as religion.", "O Allah, send prayers upon Muhammad and the family of Muhammad, as You sent prayers upon Ibrahim and the family of Ibrahim; You are Praiseworthy, Glorious. O Allah, bless Muhammad and the family of Muhammad, as You blessed Ibrahim and the family of Ibrahim; You are Praiseworthy, Glorious.", "O Allah, Lord of this perfect call and of the prayer to be established, grant Muhammad the Wasilah and the Fadilah, and raise him to the praiseworthy station that You promised him."];
+  const DRS_TL = ["Alhamdu lillahil-ladhi kasani hadha (ath-thawba) wa razaqanihi min ghayri hawlin minni wa la quwwah.", "Allahumma laka-l-hamd, anta kasawtanih, as’aluka khayrahu wa khayra ma suni‘a lah, wa a‘udhu bika min sharrihi wa sharri ma suni‘a lah."];
+  const DRS_EM = ["Praise be to Allah who clothed me with this (garment) and provided it for me, with no power or might from me.", "O Allah, to You belongs all praise; You have clothed me with it. I ask You for its good and the good for which it was made, and I seek refuge in You from its evil and the evil for which it was made."];
+  const WDG_TL = ["Barakallahu lak, wa baraka ‘alayk, wa jama‘a baynakuma fi khayr.", "Allahumma inni as’aluka khayraha wa khayra ma jabaltaha ‘alayh, wa a‘udhu bika min sharriha wa sharri ma jabaltaha ‘alayh.", "Bismillah, Allahumma jannibna-sh-shaytan, wa jannibi-sh-shaytana ma razaqtana."];
+  const WDG_EM = ["May Allah bless you, shower His blessings upon you, and unite you both in goodness.", "O Allah, I ask You for her good and the good of the nature You have given her, and I seek refuge in You from her evil and the evil of the nature You have given her.", "In the name of Allah. O Allah, keep Satan away from us, and keep Satan away from what You provide us."];
   const HJ_TL = ["Labbayka Allahumma ‘umrah.", "Labbayka Allahumma hajja.", "Labbayk Allahumma labbayk, labbayka la sharika laka labbayk. Innal-hamda wan-ni‘mata laka wal-mulk, la sharika lak.", "Allahumma mahilli haythu habastani.", "Allahumma antas-salam, wa minkas-salam, fahayyina Rabbana bis-salam.", "Allahu akbar.", "Rabbana atina fid-dunya hasanah, wa fil-akhirati hasanah, wa qina ‘adhaban-nar.", "Rabbana taqabbal minna, innaka antas-Sami‘ul-‘Alim. Rabbana waj‘alna muslimayni laka wa min dhurriyyatina ummatan muslimatan lak, wa arina manasikana wa tub ‘alayna, innaka antat-Tawwabur-Rahim.", "Innas-Safa wal-Marwata min sha‘a’irillah. Abda’u bima bada’allahu bih.", "Allahu akbar, Allahu akbar, Allahu akbar. La ilaha illallahu wahdahu la sharika lah, lahul-mulku wa lahul-hamd, wa huwa ‘ala kulli shay’in qadir. La ilaha illallahu wahdah, anjaza wa‘dah, wa nasara ‘abdah, wa hazamal-ahzaba wahdah.", "La ilaha illallahu wahdahu la sharika lah, lahul-mulku wa lahul-hamd, wa huwa ‘ala kulli shay’in qadir.", "Allahu akbar.", "Allahu akbar, Allahu akbar, la ilaha illallah, wallahu akbar, Allahu akbar, wa lillahil-hamd."];
   const HJ_EM = ["Here I am, O Allah, for Umrah.", "Here I am, O Allah, for Hajj.", "Here I am, O Allah, here I am. Here I am, You have no partner, here I am. Indeed all praise and favor are Yours, and all dominion. You have no partner.", "O Allah, my place of release is wherever You hold me back.", "O Allah, You are Peace and from You comes peace. So greet us, our Lord, with peace.", "Allah is the Greatest.", "Our Lord, give us good in this world and good in the Hereafter, and protect us from the punishment of the Fire.", "Our Lord, accept this from us; indeed You are the All-Hearing, the All-Knowing. Our Lord, make us submissive to You, and from our descendants a nation submissive to You, and show us our rites, and accept our repentance; indeed You are the Accepting of repentance, the Merciful.", "Indeed, Safa and Marwa are among the symbols of Allah. I begin with what Allah began with.", "Allah is the Greatest (three times). There is no god but Allah alone, with no partner. His is the dominion and His is the praise, and He is over all things capable. There is no god but Allah alone; He fulfilled His promise, supported His servant, and defeated the confederates alone.", "There is no god but Allah alone, with no partner. His is the dominion and His is the praise, and He is over all things capable.", "Allah is the Greatest.", "Allah is the Greatest, Allah is the Greatest, there is no god but Allah, and Allah is the Greatest, Allah is the Greatest, and to Allah belongs all praise."];
   const RN_TL = ["Allahumma inni as’aluka khayraha, wa khayra ma fiha, wa khayra ma ursilat bih, wa a‘udhu bika min sharriha, wa sharri ma fiha, wa sharri ma ursilat bih.", "Allahumma inna na‘udhu bika min sharri ma ursila bih.", "Subhanal-ladhi yusabbihur-ra‘du bihamdihi wal-mala’ikatu min khifatih.", "Allahumma sayyiban nafi‘a.", "Allahumma hawalayna wa la ‘alayna. Allahumma ‘alal-akami waz-zirab, wa butunil-awdiyah, wa manabitish-shajar.", "Mutirna bifadlillahi wa rahmatih."];
@@ -11554,6 +11634,8 @@ if('serviceWorker' in navigator && /(^|\.)toobaapp\.com$/.test(location.hostname
     if(mode === 'fast') return (base === EM ? FS_EM : FS_TL)[i] || null;
     if(mode === 'rain') return (base === EM ? RN_EM : RN_TL)[i] || null;
     if(mode === 'hajj') return (base === EM ? HJ_EM : HJ_TL)[i] || null;
+    if(mode === 'dress') return (base === EM ? DRS_EM : DRS_TL)[i] || null;
+    if(mode === 'wedding') return (base === EM ? WDG_EM : WDG_TL)[i] || null;
     if(mode === 'mydua') return null;
     if(mode === 'adhan') return (base === EM ? AD_EM : AD_TL)[i] || null;
     if(mode === 'travel') return (base === EM ? TR_EM : TR_TL)[i] || null;
