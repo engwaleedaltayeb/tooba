@@ -1,15 +1,25 @@
-const VERSION = 'tooba-v2.4.837';
+const VERSION = 'tooba-v2.4.963';
 const CORE = [
   '/', '/index.html', '/manifest.webmanifest',
   '/icon-192.png', '/icon-512.png', '/icon-maskable-512.png', '/badge-96.png',
   '/apple-touch-icon.png', '/favicon.ico', '/favicon-32.png', '/favicon-64.png',
   '/fonts/plex-400.woff', '/fonts/plex-500.woff', '/fonts/plex-600.woff',
-  '/fonts/naskh-400.woff', '/fonts/naskh-700.woff', '/fonts/amiri-700.woff'
+  '/fonts/naskh-400.woff', '/fonts/naskh-700.woff', '/fonts/amiri-700.woff',
+  '/fonts/hafs.ttf'
 ];
+
+// ملفات البيانات الكبيرة (التفسير): مخزن مستقل لا يُعاد تنزيله مع كل إصدار. غيّر الاسم فقط إذا تغيّر الملف نفسه.
+const DATA = 'tooba-data-1';
+const DATA_FILES = ['/tafsir.js'];
+const keepData = () => caches.open(DATA).then((c) => Promise.allSettled(DATA_FILES.map(async (u) => {
+  if (await c.match(u)) return;
+  const r = await fetch(u, { cache: 'reload' });
+  if (r.ok && !r.redirected) await c.put(u, r);
+})));
 
 self.addEventListener('install', (e) => {
   e.waitUntil(
-    caches.open(VERSION).then((cache) =>
+    keepData().then(() => caches.open(VERSION)).then((cache) =>
       Promise.allSettled(CORE.map(async (url) => {
         // /index.html بيتحوّل (308) لـ/ على Cloudflare Pages؛ رد محوَّل لا يصلح لطلب تنقّل (ERR_FAILED)، فنخزّن نسخة نظيفة
         const res = await fetch(url, { cache: 'reload' });
@@ -23,7 +33,7 @@ self.addEventListener('install', (e) => {
 self.addEventListener('activate', (e) => {
   e.waitUntil(
     caches.keys()
-      .then((keys) => Promise.all(keys.filter((k) => k !== VERSION).map((k) => caches.delete(k))))
+      .then((keys) => Promise.all(keys.filter((k) => k !== VERSION && k !== DATA).map((k) => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });
@@ -36,6 +46,16 @@ self.addEventListener('fetch', (e) => {
   if (url.origin === location.origin && url.pathname.startsWith('/api/')) return;
 
   // الصفحة نفسها: الشبكة أولًا، ولو مفيش نت من الكاش
+  if (url.origin === location.origin && DATA_FILES.includes(url.pathname)) {
+    e.respondWith(
+      caches.open(DATA).then((c) => c.match(url.pathname).then((hit) => hit || fetch(req).then((res) => {
+        if (res && res.ok && !res.redirected) c.put(url.pathname, res.clone());
+        return res;
+      })))
+    );
+    return;
+  }
+
   if (req.mode === 'navigate') {
     // نخزّن الصفحة الرئيسية فقط كنسخة /index.html، فلا تحلّ صفحة الخصوصية مكانها في الكاش
     const isApp = url.origin === location.origin && (url.pathname === '/' || url.pathname === '/index.html');
