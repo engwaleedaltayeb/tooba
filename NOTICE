@@ -11,5 +11,6 @@ NOT covered by the Apache License:
   repository ARE covered by the Apache License and are free to use.
 - Third-party fonts and other assets (the fonts/ folder). They remain the
   property of their owners under their own terms. See THIRD_PARTY.md.
-  In particular, the Quran page fonts in fonts/kahf belong to the
+  In particular, the Quran fonts, text and tafsir (fonts/hafs.ttf, fonts/kahf,
+  tafsir.js) belong to the
   King Fahd Glorious Quran Printing Complex (مجمع الملك فهد لطباعة المصحف الشريف).
