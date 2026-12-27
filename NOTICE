@@ -11,6 +11,9 @@ NOT covered by the Apache License:
   repository ARE covered by the Apache License and are free to use.
 - Third-party fonts and other assets (the fonts/ folder). They remain the
   property of their owners under their own terms. See THIRD_PARTY.md.
-  In particular, the Quran fonts, text and tafsir (fonts/hafs.ttf, fonts/kahf,
-  tafsir.js) belong to the
-  King Fahd Glorious Quran Printing Complex (مجمع الملك فهد لطباعة المصحف الشريف).
+- The Quran fonts (fonts/hafs.ttf, fonts/kahf), the Quran text embedded in
+  index.html and Al-Tafsir al-Muyassar (tafsir.js) belong to the King Fahd
+  Glorious Quran Printing Complex (مجمع الملك فهد لطباعة المصحف الشريف).
+- The Mushaf line layout embedded in index.html comes from the Zad Almuslim
+  data project (https://github.com/Ah-Bassiouny/zad-quran-data), CC BY-NC 4.0,
+  converted to our format. It may not be used commercially.

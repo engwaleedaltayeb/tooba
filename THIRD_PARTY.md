@@ -8,20 +8,29 @@ These are NOT covered by this repository's Apache-2.0 license. Each keeps its ow
 | Amiri (`fonts/amiri-*`) | Adhkar text | SIL Open Font License 1.1 |
 | Noto Naskh Arabic (`fonts/naskh-*`) | Arabic text | SIL Open Font License 1.1 |
 | IBM Plex Sans Arabic (`fonts/plex-*`) | UI text | SIL Open Font License 1.1 |
-| KFGQPC Uthmanic Script HAFS v18 (`fonts/hafs.ttf`) and the Quran text | Quran section and Surah al-Kahf | King Fahd Glorious Quran Printing Complex (KFGQPC) — see below |
-| "QCF BSML" ornament font (`fonts/kahf/bsml.woff2`) | Surah frame and basmalah | KFGQPC — see below |
-| Al-Tafsir Al-Muyassar (`tafsir.js`) | Tafsir in the Quran section | Text: KFGQPC. Digital copy from github.com/spa5k/tafsir_api (its MIT license does not cover the text) |
-| Mushaf page/line layout (inside `index.html`) | Page layout | From github.com/zonetecde/mushaf-layout — no license stated |
+| KFGQPC HAFS Uthmanic Script, v0.18 (`fonts/hafs.ttf`) | Quran text display | King Fahd Glorious Quran Printing Complex (KFGQPC) — see below |
+| QCF BSML (`fonts/kahf/bsml.woff2`) | Surah title frame and basmala | KFGQPC — see below |
+| Quran text, Hafs narration (embedded in `index.html`) | Mushaf | KFGQPC — see below |
+| Al-Tafsir al-Muyassar (`tafsir.js`) | Tafsir of a verse | KFGQPC — see below |
+| Mushaf line layout (embedded in `index.html`, converted to our format) | Page and line breaks | [Zad Almuslim data](https://github.com/Ah-Bassiouny/zad-quran-data), [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/) |
 | Capacitor and its plugins (in the Android project) | Android shell | MIT |
 
 OFL fonts may be redistributed provided the OFL text and copyright notices are kept.
 
+## Mushaf line layout (Zad Almuslim)
+
+The page and line breaks come from `data/mushaf-lines.json` of the [Zad Almuslim data project](https://github.com/Ah-Bassiouny/zad-quran-data), licensed [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). We converted it to our own format. **It may not be used commercially**, and you must credit the source. The Apache license does not apply to it.
+
+توزيع صفحات المصحف وسطوره من بيانات «زاد المسلم» برخصة CC BY-NC 4.0 مع تعديل صيغتها: لا يُستعمل تجاريًا، وتجب نسبته.
+
 ## King Fahd Glorious Quran Printing Complex materials
 
-- **Owner and attribution:** مجمع الملك فهد لطباعة المصحف الشريف / King Fahd Glorious Quran Printing Complex, Madinah (https://qurancomplex.gov.sa). The fonts, Quran text and Al-Tafsir Al-Muyassar are credited to the Complex alone.
-- **Source:** our copies were obtained from public repositories, not directly from the Complex's site.
-- **Terms as published by the Complex** (https://dm.qurancomplex.gov.sa/copyright-2/): free use in software and websites. The notice inside the HAFS font forbids selling or modifying it and mentions written consent for reproduction or modification.
-- **These files are not licensed by this repository.** If you build your own app, download them yourself from the Complex's official site and check its current terms.
-- **Not confirmed by us in writing:** we have asked the Complex and are waiting for its answer. If the Complex objects, the files will be removed.
+- **Owner and attribution:** مجمع الملك فهد لطباعة المصحف الشريف / King Fahd Glorious Quran Printing Complex, Madinah (https://qurancomplex.gov.sa). These materials are credited to the Complex alone and must never be attributed to anyone else.
+- **What is included:** the Hafs font, the BSML frame font, the Quran text and Al-Tafsir al-Muyassar.
+- **License embedded in the Hafs font:** free of cost to use, copy and distribute; the font may not be sold, modified, altered, reverse engineered or reproduced. Its copyright line also states that it may not be reproduced or modified without the Complex's written approval. The file is kept here unmodified.
+- **BSML frame font:** packaged as WOFF2 from the original TTF, without changing the glyphs.
+- **Source:** we obtained these files from public mirrors, not directly from the Complex's website, and have not yet checked them against its official downloads.
+- **Not confirmed by us in writing:** permission to include these materials in the app, the website and this public repository. We have written to the Complex. If it objects, they will be removed.
+- **These materials are not licensed by this repository.** If you build your own app, get them from the Complex's official site and check its current terms.
 
-الخط ونص القرآن والتفسير الميسر ملك لمجمع الملك فهد وحده، ولا تُنسب لغيره، ولا تُباع ولا تُعدَّل، وليست مشمولة بترخيص Apache. من أراد البناء على الكود فليحمّلها بنفسه من موقع المجمع الرسمي ويراجع شروطه.
+هذه المواد ملك لمجمع الملك فهد وحده، ولا تُنسب لغيره، ولا تُباع ولا تُعدَّل، وليست مشمولة بترخيص Apache. من أراد البناء على الكود فليأخذها بنفسه من موقع المجمع الرسمي ويراجع شروطه.
