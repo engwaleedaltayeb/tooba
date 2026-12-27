@@ -3845,7 +3845,7 @@
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4"/><path d="M8.5 7.5L12 4l3.5 3.5"/><path d="M5 12v5a3 3 0 0 0 3 3h8a3 3 0 0 0 3-3v-5"/></svg>
       <span id="aboutShareLabel">شارك الأجر واجعلها صدقة جارية عنك</span>
     </button>
-    <div class="about-ver">الإصدار 2.5.26</div>
+    <div class="about-ver">الإصدار 2.5.29</div>
     <button class="sheet-close" id="aboutClose">إغلاق</button>
   </div>
 </div>
@@ -10955,14 +10955,18 @@ const rDone = document.getElementById('rDone');
 document.getElementById('rDoneIcon').innerHTML = remindToast.querySelector('.rt-icon').innerHTML;
 let rDoneT = null;
 // داخل نافذة التذكير: المحتوى يختفي وتظهر الأنيميشن بحجم كبير، ثم تُقفل النافذة
+/* (2.5.28) تثبيت لوحة «تم» على الجزء الظاهر من نافذة ممررة، وقفل التمرير أثناء ظهورها */
+window.pinDone = (p) => { const sh = p.parentElement; p.style.top = sh.scrollTop + 'px'; p.style.bottom = 'auto'; p.style.height = sh.clientHeight + 'px'; sh.style.overflowY = 'hidden'; };
+window.unpinDone = (p) => { p.style.top = p.style.bottom = p.style.height = ''; p.parentElement.style.overflowY = 'auto'; };
 function showRemindDone(text, off){
+  pinDone(rDone);
   rDone.classList.remove('show');
   rDone.classList.toggle('off', !!off);
   document.getElementById('rDoneText').textContent = text;
   void rDone.offsetWidth;
   rDone.classList.add('show');
   clearTimeout(rDoneT);
-  rDoneT = setTimeout(() => { rOverlay.classList.remove('open'); setTimeout(() => rDone.classList.remove('show'), 450); }, 1500);
+  rDoneT = setTimeout(() => { rOverlay.classList.remove('open'); setTimeout(() => { rDone.classList.remove('show'); unpinDone(rDone); }, 450); }, 1500);
 }
 let remindToastT = null;
 function showRemindToast(text, off){
@@ -11157,7 +11161,7 @@ rOff.addEventListener('click', async () => {
   function setText(t, animate){
     curText = t;
     const apply = () => {
-      [msgEl, inMsg].forEach(el => {
+      msgs.forEach(el => {
         const old = el.getBoundingClientRect().width;
         el.style.transition = 'none';
         el.textContent = t;
@@ -11169,11 +11173,13 @@ rOff.addEventListener('click', async () => {
       });
     };
     if(animate && !reduceMotion){
-      msgEl.classList.add('out'); inMsg.classList.add('out');
+      msgs.forEach(el => el.classList.add('out'));
       setTimeout(() => { if(curText === t) apply(); }, 260);
     } else apply();
   }
   function refit(){ setText(curText, false); }
+  const msgs = [msgEl, inMsg], logos = [logo, inLogo];
+  let refitIO = null;
   setText(MSGS[0], false);
   if(document.fonts && document.fonts.ready) document.fonts.ready.then(refit);
   let rt = null;
@@ -11183,7 +11189,7 @@ rOff.addEventListener('click', async () => {
   promo.addEventListener('animationend', () => { promo.style.animation = 'none'; });
   function spin(){
     if(reduceMotion || !logo.animate) return;
-    [logo, inLogo].forEach(l => l.animate([{ transform:'rotate(0deg)' }, { transform:'rotate(360deg)' }], { duration:900, easing:'cubic-bezier(.45,0,.2,1)' }));
+    logos.forEach(l => l.animate([{ transform:'rotate(0deg)' }, { transform:'rotate(360deg)' }], { duration:900, easing:'cubic-bezier(.45,0,.2,1)' }));
   }
   function next(){
     if(copied || document.hidden) return;
@@ -11229,12 +11235,22 @@ rOff.addEventListener('click', async () => {
   if('IntersectionObserver' in window){
     new IntersectionObserver((es) => { inlineVis = es[0].isIntersecting; applyBanner(); }, { threshold:0.6 }).observe(inline);
     // أول ما أي نسخة تظهر (كانت مخفية فقياسها كان صفر) نعيد ظبط عرض كلامها
-    const refitIO = new IntersectionObserver((es) => es.forEach(e => {
+    refitIO = new IntersectionObserver((es) => es.forEach(e => {
       if(!e.isIntersecting) return;
       const el = e.target.querySelector('.promo-msg'); const w = el && measure(el); if(w) el.style.width = w + 'px';
     }));
     refitIO.observe(inline); refitIO.observe(promo);
   }
+  /* (2.5.27) نسخة إضافية لأي قسم (القرآن): تأخذ نفس الرسالة وعرضها ودوران الشعار */
+  window.toobaPromoCopy = function(){
+    const pc = inline.cloneNode(true), pm = pc.querySelector('.promo-main'), m = pc.querySelector('.promo-msg');
+    m.style.width = ''; m.classList.remove('out'); m.textContent = curText;
+    msgs.push(m); logos.push(pc.querySelector('.promo-logo'));
+    pm.addEventListener('click', (e) => { e.preventDefault(); e.stopPropagation(); share(); });
+    pm.addEventListener('keydown', (e) => { if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); e.stopPropagation(); share(); } });
+    if(refitIO) refitIO.observe(pc);
+    return pc;
+  };
 })();
 
 // مولّد QR مصغّر (بايت، تصحيح M، إصدارات 1–10)
@@ -13327,8 +13343,8 @@ if('serviceWorker' in navigator && /(^|\.)toobaapp\.com$/.test(location.hostname
 
   function showDone(){
     clearTimeout(doneT);
-    done.classList.remove('show'); void done.offsetWidth; done.classList.add('show');
-    const fin = () => { clearTimeout(doneT); ov.classList.remove('open'); setTimeout(() => done.classList.remove('show'), 450); };
+    pinDone(done); done.classList.remove('show'); void done.offsetWidth; done.classList.add('show');
+    const fin = () => { clearTimeout(doneT); ov.classList.remove('open'); setTimeout(() => { done.classList.remove('show'); unpinDone(done); }, 450); };
     done.onclick = fin;
     const calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
     doneT = setTimeout(fin, calm ? 5000 : 8500);
@@ -13426,7 +13442,7 @@ if('serviceWorker' in navigator && /(^|\.)toobaapp\.com$/.test(location.hostname
   if(NATIVE) setTimeout(() => { initStore().then(revealGroup, () => {}); }, 4000);
 
   window.openSupport = function(){
-    clearTimeout(doneT); done.classList.remove('show'); say('');
+    clearTimeout(doneT); done.classList.remove('show'); unpinDone(done); say('');
     if(web){
       fine.textContent = 'الدفع عبر صفحة PayPal الآمنة. الدعم اختياري تمامًا، ولا يفتح أي مزايا إضافية. يذهب إلى تكاليف التشغيل والتطوير.';
       renderWeb(); ov.classList.add('open'); return;
@@ -13476,6 +13492,8 @@ html[lang="en"] #qz .qz-index .qz-first{ text-align:right; }
 body[data-mode="quran"] .en-opts{ display:none !important; }   /* (2.5.13) أزرار النطق والمعنى للأذكار فقط */
 #qz{ position:fixed; inset:0; z-index:100; background:var(--bg); color:var(--text); display:none; }
 #qz.qz-hold:not(.open){ display:block; pointer-events:none; }   /* (2.4.994) يبقى ظاهرًا حتى تفتح الإعدادات */
+/* (2.5.29) منطقة شريط الحالة معتمة بلون الخلفية كباقي الصفحات */
+#qz::before{ content:''; position:absolute; top:0; left:0; right:0; height:var(--sa-top); background:var(--bg); z-index:11; pointer-events:none; }
 #qz.open{ display:block; animation:qzIn .35s cubic-bezier(.2,.8,.3,1); }
 @keyframes qzIn{ from{ opacity:0; transform:translateX(-36px); } }
 #qz.kf-l{ --bg:#fbfbfa; --surface:#ffffff; --text:#1d1d1f; --text-dim:#6e6e73; --border:rgba(0,0,0,0.07); color-scheme:light; }
@@ -14285,17 +14303,7 @@ body.qz-reading .undo-toast{ z-index:120; bottom:calc(var(--sa-bottom) + 44px); 
         + '<div class="qz-none qz-pgnone qz-dim" role="status" hidden>لا توجد صفحة بهذا الرقم</div>'
         + '<div class="qz-list qz-pages"></div></div>';
       /* (2.5.11) بانر «شارك تطبيق طوبى» أسفل الفهرس مثل بقية الأقسام */
-      const src = document.querySelector('.promo.inline:not(.qz-promo)');
-      if(src){
-        const pc = src.cloneNode(true), pm = pc.querySelector('.promo-main'), msg = pc.querySelector('.promo-msg'), from = src.querySelector('.promo-msg');
-        pc.classList.add('qz-promo'); msg.style.width = ''; msg.classList.remove('out');
-        const go = (e) => { e.preventDefault(); e.stopPropagation(); src.querySelector('.promo-main').click(); };
-        pm.addEventListener('click', go);
-        pm.addEventListener('keydown', (e) => { if(e.key === 'Enter' || e.key === ' ') go(e); });
-        new MutationObserver(() => { msg.textContent = from.textContent; }).observe(from, { childList:true, characterData:true, subtree:true });
-        msg.textContent = from.textContent;
-        index.appendChild(pc);
-      }
+      if(window.toobaPromoCopy){ const pc = window.toobaPromoCopy(); pc.classList.add('qz-promo'); index.appendChild(pc); }
       paintSub();
     }
     const c = index.querySelector('.qz-cont');
