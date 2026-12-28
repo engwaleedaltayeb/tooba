@@ -3845,7 +3845,7 @@
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4"/><path d="M8.5 7.5L12 4l3.5 3.5"/><path d="M5 12v5a3 3 0 0 0 3 3h8a3 3 0 0 0 3-3v-5"/></svg>
       <span id="aboutShareLabel">شارك الأجر واجعلها صدقة جارية عنك</span>
     </button>
-    <div class="about-ver">الإصدار 2.5.29</div>
+    <div class="about-ver">الإصدار 2.5.39</div>
     <button class="sheet-close" id="aboutClose">إغلاق</button>
   </div>
 </div>
@@ -13719,11 +13719,11 @@ body.qz-nav.bt-leave:not(.focus) #tReset, body.qz-nav.bt-leave:not(.focus) #focu
 .bar.qz-prog{ transition:top .45s cubic-bezier(.3,.8,.3,1), left .45s cubic-bezier(.3,.8,.3,1), right .45s cubic-bezier(.3,.8,.3,1), height .45s ease, border-radius .45s ease; }
 .qz-cnt{ position:absolute; z-index:12; top:var(--sa-top); left:24px; right:24px; text-align:center; direction:rtl; font-family:'IBM Plex Sans Arabic', system-ui, sans-serif; font-size:13px; font-weight:500; line-height:18px; color:var(--text-dim); pointer-events:none; opacity:0; transition:top .45s cubic-bezier(.3,.8,.3,1), opacity .2s ease; }
 .qz-cnt[hidden]{ display:none; }
-#kfOverlay:not(.kf-bare):not(.kf-atlast) .bar.qz-prog, #qz.qz-wird:not(.bare) .bar.qz-prog{ top:calc(max(var(--sa-top), env(safe-area-inset-bottom,0px)) + 36px); left:calc(50% - min(58px, 50vw - 112px)); right:calc(50% - min(58px, 50vw - 112px)); height:4px; border-radius:4px; }
-#kfOverlay:not(.kf-bare):not(.kf-atlast) .bar.qz-prog .bar-fill, #qz.qz-wird:not(.bare) .bar.qz-prog .bar-fill{ border-radius:4px; }
-#kfOverlay:not(.kf-bare):not(.kf-atlast) .qz-cnt, #qz.qz-wird:not(.bare) .qz-cnt{ top:calc(max(var(--sa-top), env(safe-area-inset-bottom,0px)) + 16px); line-height:16px; font-size:12px; opacity:1; transition:top .45s cubic-bezier(.3,.8,.3,1), opacity .3s ease .15s; }
+#kfOverlay:not(.kf-bare):not(.kf-atlast) .bar.qz-prog, #qz.qz-wird .bar.qz-prog{ top:calc(max(var(--sa-top), env(safe-area-inset-bottom,0px)) + 36px); left:calc(50% - min(58px, 50vw - 112px)); right:calc(50% - min(58px, 50vw - 112px)); height:4px; border-radius:4px; }
+#kfOverlay:not(.kf-bare):not(.kf-atlast) .bar.qz-prog .bar-fill, #qz.qz-wird .bar.qz-prog .bar-fill{ border-radius:4px; }
+#kfOverlay:not(.kf-bare):not(.kf-atlast) .qz-cnt, #qz.qz-wird .qz-cnt{ top:calc(max(var(--sa-top), env(safe-area-inset-bottom,0px)) + 16px); line-height:16px; font-size:12px; opacity:1; transition:top .45s cubic-bezier(.3,.8,.3,1), opacity .3s ease .15s; }
 #kfOverlay:not(.kf-bare):not(.kf-atlast) .kf-glass, #qz.qz-wird:not(.bare) .kf-glass{ height:calc(max(var(--sa-top), env(safe-area-inset-bottom,0px)) + 60px); }
-@media (prefers-reduced-motion: reduce){ .bar.qz-prog, .qz-cnt, #kfOverlay:not(.kf-bare):not(.kf-atlast) .qz-cnt, #qz.qz-wird:not(.bare) .qz-cnt{ transition:none; } }
+@media (prefers-reduced-motion: reduce){ .bar.qz-prog, .qz-cnt, #kfOverlay:not(.kf-bare):not(.kf-atlast) .qz-cnt, #qz.qz-wird .qz-cnt{ transition:none; } }
 #qz #qzReset:disabled{ color:var(--text-dim); }
 body.qz-reading .undo-toast{ z-index:120; bottom:calc(var(--sa-bottom) + 44px); }
 #qz .qz-a{ inset-inline-start:auto; box-sizing:border-box; }
@@ -13732,10 +13732,30 @@ body.qz-reading .undo-toast{ z-index:120; bottom:calc(var(--sa-bottom) + 44px); 
 #qz .qz-read #qzList{ inset-inline-start:68px; inset-inline-end:auto; }   /* (2.4.966) بجوار الرجوع، مكان زر التصفير في الورد */
 #qz .qz-a:disabled{ opacity:.35; pointer-events:none; }
 #qz .pg-back, #kfOverlay .pg-back{ touch-action:manipulation; -webkit-user-select:none; user-select:none; }
+/* (2.5.35) بلون أهدأ، وخلفهما خلفية صماء حتى لا تمرّ الآيات تحتهما عند التمرير */
+#qz.qz-wird.bare .bar.qz-prog, #qz.qz-wird.bare .qz-cnt{ opacity:.6; }
+#qz.qz-wird.bare::before{ height:calc(max(var(--sa-top), env(safe-area-inset-bottom,0px)) + 46px); }
 #qz.bare .qz-read .pg-back, #qz.bare #qzBack, #qz.bare .kf-glass{ opacity:0; pointer-events:none; }
 #qz .kf-glass{ position:absolute; z-index:11; top:0; left:0; right:0; height:calc(var(--sa-top) + 60px); background:color-mix(in srgb, var(--bg) 82%, transparent); -webkit-backdrop-filter:blur(14px) saturate(160%); backdrop-filter:blur(14px) saturate(160%); opacity:0; pointer-events:none; transition:opacity .25s ease; }
 #qz .kf-glass::after{ content:''; position:absolute; left:24px; right:24px; bottom:0; height:1px; background:var(--border); }
-#qz.scrolled .kf-glass{ opacity:1; }
+#qz.scrolled:not(.bare) .kf-glass{ opacity:1; }
+/* (2.5.33) الهيدر ينزلق من أعلى زي البار السفلي ما بينزلق من تحت */
+#qz .qz-read .pg-back, #qz #qzBack, #kfOverlay .pg-back{ transition:translate .3s cubic-bezier(.3,.8,.3,1), opacity .25s ease, transform .15s ease; }
+#qz .qz-read .kf-glass, #kfOverlay .kf-glass{ transition:translate .3s cubic-bezier(.3,.8,.3,1), opacity .25s ease; }
+#qz.bare .qz-read .pg-back, #qz.bare #qzBack, #kfOverlay.kf-bare .pg-back{ translate:0 calc(-1 * (var(--sa-top) + 56px)); }
+#qz.bare .qz-read .kf-glass{ opacity:0; }
+/* (2.5.35) النزول داخل الصفحة يخفي الأعلى مع البار السفلي. خلفية الهيدر تتلاشى بلا تحريك (تحريك الضباب يربك رسم الشاشة) */
+#qz.scr-off .qz-read .pg-back, #qz.scr-off #qzBack, #kfOverlay.scr-off .pg-back{ translate:0 calc(-1 * (var(--sa-top) + 56px)); opacity:0; pointer-events:none; }
+#qz.scr-off .qz-read .kf-glass, #kfOverlay.scr-off.kf-scrolled .kf-glass{ opacity:0; }
+#qz.qz-wird.scr-off .bar.qz-prog, #qz.qz-wird.scr-off .qz-cnt{ opacity:.6; }
+#qz.qz-wird.scr-off::before{ height:calc(max(var(--sa-top), env(safe-area-inset-bottom,0px)) + 46px); }
+/* (2.5.38) الورد: عند عودة الأزرار يبقى الغطاء حتى تكتمل خلفية الهيدر، فلا يومض النص تحتها */
+#qz.qz-wird::before{ transition:height 0s linear .32s; }
+#qz.qz-wird.bare::before, #qz.qz-wird.scr-off::before{ transition:none; }
+/* (2.5.37) أثناء القراءة: المخفي من النوافذ والرسائل لا يُرسم أصلًا، فيخف الحمل على كارت الشاشة */
+body.qz-reading .sheet-overlay:not(.open), body.qz-reading .undo-toast:not(.show), body.qz-reading .battery-toast:not(.show){ visibility:hidden; }
+#qz:not(.qz-wird)::before{ z-index:13; }
+@media (prefers-reduced-motion: reduce){ #qz .pg-back, #kfOverlay .pg-back, #qz .kf-glass, #kfOverlay .kf-glass{ transition:none; } }
 .qz-pill{ position:absolute; z-index:13; left:50%; bottom:calc(env(safe-area-inset-bottom,0px) + 3px); transform:translateX(-50%); white-space:nowrap; border:0; border-radius:999px; background:var(--accent); color:#fff; padding:4px 16px; font:600 13px 'IBM Plex Sans Arabic', system-ui, sans-serif; cursor:pointer; box-shadow:0 6px 20px rgba(0,0,0,.22); }
 .qz-pill[hidden], #qz.bare .qz-pill{ display:none; }
 </style>
@@ -13805,7 +13825,7 @@ body.qz-reading .undo-toast{ z-index:120; bottom:calc(var(--sa-bottom) + 44px); 
     let h = '';
     for(let i = 292; i < 304; i++) parse(i).forEach(l => { if(l.w && l.w[0].v.indexOf('18:') === 0) h += '<span style="display:inline-block">' + lineHtml(l.w) + '</span><br>'; });
     m.innerHTML = h; root.appendChild(m);
-    let max = 0; m.querySelectorAll(':scope > span').forEach(e => { max = Math.max(max, e.getBoundingClientRect().width); }); m.remove();
+    let max = 0; m.querySelectorAll(':scope > span').forEach(e => { max = Math.max(max, e.offsetWidth); }); m.remove();
     if(document.fonts.check('24px "TB Hafs"')) REFW = max * 0.9;
     return max * 0.9;
   };
@@ -13828,7 +13848,7 @@ body.qz-reading .undo-toast{ z-index:120; bottom:calc(var(--sa-bottom) + 44px); 
       box.classList.add('kn-s');
       const spans = Array.prototype.map.call(lines, e => e.firstChild);
       box.classList.remove('kn-s');
-      const nat = spans.map(e => e.getBoundingClientRect().width);
+      const nat = spans.map(e => e.offsetWidth);   /* (2.5.30) لا getBoundingClientRect: يتأثر بتصغير حركة دخول القارئ */
       spans.forEach((e, k) => {
         const p = e.parentNode, short = nat[k] < W * 0.85;
         if(i < 2 || (p.dataset.last && short) || (i >= 601 && nat[k] < W * 0.74)){ p.classList.add('kl-c'); if(nat[k] > W) e.style.transform = 'scale(' + (W / nat[k]).toFixed(4) + ')'; return; }
@@ -13848,7 +13868,7 @@ body.qz-reading .undo-toast{ z-index:120; bottom:calc(var(--sa-bottom) + 44px); 
         const words = groups[el.dataset.k].w;
         el.style.whiteSpace = 'nowrap';
         el.innerHTML = words.map(o => '<i style="display:inline-block;font-style:normal">' + lineHtml([o]) + '</i>').join('') + '<i style="display:inline-block;font-style:normal">\u00a0</i>';
-        const wd = Array.prototype.map.call(el.children, c => c.getBoundingClientRect().width), sp = wd.pop();
+        const wd = Array.prototype.map.call(el.children, c => c.offsetWidth), sp = wd.pop();
         const n = words.length, best = new Array(n + 1).fill(Infinity), nxt = new Array(n).fill(n); best[n] = 0;
         for(let a = n - 1; a >= 0; a--){
           let len = -sp;
@@ -14074,7 +14094,8 @@ body.qz-reading .undo-toast{ z-index:120; bottom:calc(var(--sa-bottom) + 44px); 
     raf = requestAnimationFrame(() => { raf = 0; if(view !== 'read' || !ku.clientWidth) return; const x = Math.abs(ku.scrollLeft) / ku.clientWidth, k = Math.round(x); if(Math.abs(x - k) < 0.08){
       moved(k); } state(); });
   }, { passive:true });
-  ku.addEventListener('scroll', () => state(), { capture:true, passive:true });
+  /* (2.5.36) السكرول داخل الصفحة لا يعيد حساب الواجهة كلها: يبدّل خلفية الأعلى فقط */
+  ku.addEventListener('scroll', () => { const pg = ku.children[cur]; root.classList.toggle('scrolled', view === 'read' && !!pg && pg.scrollTop > 4); }, { capture:true, passive:true });
 
   /* لمسة تخفي الأزرار، وضغطة مطوّلة تحدد الآية */
   let down = null, hold = 0;
@@ -14097,7 +14118,9 @@ body.qz-reading .undo-toast{ z-index:120; bottom:calc(var(--sa-bottom) + 44px); 
   ['pointerup', 'pointercancel'].forEach(n => ku.addEventListener(n, () => clearTimeout(hold)));
   ku.addEventListener('contextmenu', (e) => e.preventDefault());
   ku.addEventListener('click', (e) => { if(e.target.closest('.qz-sj')){ if(typeof haptic === 'function') haptic('tap'); window.sajdaSheet(root); return; }
-    if(down && !down.long && Date.now() - down.t < 350 && Math.hypot(e.clientX - down.x, e.clientY - down.y) < 10) root.classList.toggle('bare'); });
+    if(down && !down.long && Date.now() - down.t < 350 && Math.hypot(e.clientX - down.x, e.clientY - down.y) < 10){
+      /* (2.5.35) مخفي بسبب النزول: اللمسة تُظهر الأعلى والأسفل معًا */
+      if(root.classList.contains('scr-off') && !root.classList.contains('bare')) root.dispatchEvent(new Event('rd-show')); else root.classList.toggle('bare'); } });
 
   /* ---------- المظهر والخط ---------- */
   const isDark = () => (() => { const c = getComputedStyle(document.body).backgroundColor.match(/\d+/g); return !!c && (+c[0] + +c[1] + +c[2]) < 200; })();
@@ -14236,9 +14259,9 @@ body.qz-reading .undo-toast{ z-index:120; bottom:calc(var(--sa-bottom) + 44px); 
     const box = home.querySelector('.qz-pk-t'); if(!box || !box.clientWidth) return;
     const spans = Array.prototype.map.call(box.querySelectorAll('.qz-pk-l > span'), e => e);
     box.style.fontSize = '24px'; spans.forEach(e => e.style.wordSpacing = '0px');
-    const W = box.clientWidth, max = Math.max.apply(null, spans.map(e => e.getBoundingClientRect().width)); if(!max) return;
+    const W = box.clientWidth, max = Math.max.apply(null, spans.map(e => e.offsetWidth)); if(!max) return;
     box.style.fontSize = Math.min(30, 24 * W / max * 0.995).toFixed(2) + 'px';
-    spans.forEach(e => { const nat = e.getBoundingClientRect().width, gaps = (e.textContent.match(/[ \u00a0]/g) || []).length; if(gaps && nat > W * 0.75) e.style.wordSpacing = ((W - nat) / gaps).toFixed(2) + 'px'; });
+    spans.forEach(e => { const nat = e.offsetWidth, gaps = (e.textContent.match(/[ \u00a0]/g) || []).length; if(gaps && nat > W * 0.75) e.style.wordSpacing = ((W - nat) / gaps).toFixed(2) + 'px'; });
   };
   const canReset = () => S.day === today() && (S.n > 0 || S.ok === today());
   window.qzCanReset = canReset;
@@ -14784,18 +14807,20 @@ body.qz-reading .undo-toast{ z-index:120; bottom:calc(var(--sa-bottom) + 44px); 
     if(kf.classList.contains('open')) return kf.classList.contains('kf-atlast') ? null : kf;   // شاشة الختام على حالها
     return qz.classList.contains('open') && b.contains('qz-reading') && !qz.classList.contains('qz-atend') ? qz : null;
   };
+  let navKey = '';
   const sync = () => {
     const h = host();
     if(h){
       const card = qz.querySelector('.qz-done');
       const off = h.classList.contains(h === kf ? 'kf-bare' : 'bare') || down || (h === qz && !!card && !card.hidden);
-      const cs = getComputedStyle(h); NV.forEach(v => nav.style.setProperty(v, cs.getPropertyValue(v)));
+      const key = h.id + (h.classList.contains('kf-d') ? 'd' : 'l') + document.documentElement.getAttribute('style') + document.body.className.replace(/\brd-\S+/g, '');
+      if(was !== h || key !== navKey){ navKey = key; const cs = getComputedStyle(h); NV.forEach(v => nav.style.setProperty(v, cs.getPropertyValue(v))); }
       if(was !== h) nav.classList.remove('hide');
-      b.toggle('rd-nav', true); b.toggle('rd-off', off);
+      b.toggle('rd-nav', true); b.toggle('rd-off', off); h.classList.toggle('scr-off', !!down);
       const card2 = h === qz && !!card && !card.hidden;
       if(card2 || h.classList.contains(h === kf ? 'kf-bare' : 'bare')) hintOff(); else if(!was) hintOn(host);
     }else if(was){
-      b.remove('rd-nav', 'rd-off'); down = false; hintOff();
+      b.remove('rd-nav', 'rd-off'); down = false; was.classList.remove('scr-off'); hintOff();
       if(!b.contains('kf-nav') && !b.contains('qz-nav')) NV.forEach(v => nav.style.removeProperty(v));
     }
     was = h;
@@ -14805,8 +14830,10 @@ body.qz-reading .undo-toast{ z-index:120; bottom:calc(var(--sa-bottom) + 44px); 
     const t = e.target; if(!t.classList || !t.classList.contains('kpg')) return;
     const y = Math.max(0, t.scrollTop);
     if(t !== pg){ pg = t; y0 = 0; }
-    if(y > y0 + 2 && y > 6) down = true; else if(y < y0 - 2 || y < 6) down = false;
-    y0 = y; sync();
+    /* (2.5.36) هامش 12px فلا يرتعش، ولا مزامنة إلا عند تغيّر الحالة */
+    const before = down;
+    if(y < 6){ down = false; y0 = y; } else if(y > y0 + 12){ down = true; y0 = y; } else if(y < y0 - 12){ down = false; y0 = y; }
+    if(down !== before) sync();
   };
   /* صفحة جديدة أو لمسة: يعود لحالته مع أزرار الأعلى */
   const turned = (e) => { if(e.target.classList && e.target.classList.contains('ku') && down){ down = false; sync(); } };
@@ -14815,6 +14842,7 @@ body.qz-reading .undo-toast{ z-index:120; bottom:calc(var(--sa-bottom) + 44px); 
   [kf, qz].forEach(r => {
     r.addEventListener('scroll', scrolled, { capture:true, passive:true });
     r.addEventListener('scroll', turned, { capture:true, passive:true });
+    r.addEventListener('rd-show', () => { down = false; sync(); });
     r.addEventListener('click', () => { if(down){ down = false; sync(); } });
     new MutationObserver(sync).observe(r, { attributes:true, attributeFilter:['class', 'hidden'], subtree:true });
   });
