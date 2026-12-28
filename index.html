@@ -3846,7 +3846,7 @@
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4"/><path d="M8.5 7.5L12 4l3.5 3.5"/><path d="M5 12v5a3 3 0 0 0 3 3h8a3 3 0 0 0 3-3v-5"/></svg>
       <span id="aboutShareLabel">شارك الأجر واجعلها صدقة جارية عنك</span>
     </button>
-    <div class="about-ver">الإصدار 2.5.69</div>
+    <div class="about-ver">الإصدار 2.5.72</div>
     <button class="sheet-close" id="aboutClose">إغلاق</button>
   </div>
 </div>
@@ -13622,9 +13622,14 @@ body.qz-nav .bnav.hide, body.qz-nav.qz-type .bnav{ transform:translate(-50%, 170
 .qz-home .qz-khx b{ color:var(--accent-text); }
 .qz-home .qz-khx svg{ width:15px; height:15px; transition:transform .2s ease; }
 .qz-home .qz-khx[aria-expanded="true"] svg{ transform:rotate(180deg); }
-.qz-home .qz-khx + .qz-kh{ margin-top:10px; }
-.qz-home .qz-khx + .qz-kh .qz-kh-top{ display:none; }
-.qz-home .qz-khx + .all-done{ padding-top:28px; }
+.qz-home .qz-khw{ display:grid; grid-template-columns:minmax(0,1fr); grid-template-rows:0fr; opacity:0; visibility:hidden; transition:grid-template-rows .34s cubic-bezier(.3,.8,.3,1) .06s, opacity .14s ease, visibility 0s linear .4s; }
+.qz-home .qz-khw.open{ grid-template-rows:1fr; opacity:1; visibility:visible; transition:grid-template-rows .38s cubic-bezier(.3,.8,.3,1), opacity .34s ease .14s; }
+.qz-home .qz-khw > div{ min-height:0; min-width:0; }   /* (2.5.72) بلا قص: لا يبدو المحتوى داخل إطار */
+.qz-home .qz-khw .qz-kh{ margin-top:10px; transform:translateY(-16px); transition:transform .3s ease; }   /* (2.5.71) المحتوى ينزل من فوق */
+.qz-home .qz-khw.open .qz-kh{ transform:none; transition:transform .46s cubic-bezier(.2,.8,.3,1) .1s; }
+.qz-home .qz-khw .qz-kh-top{ display:none; }
+.qz-home .qz-khw + .all-done{ padding-top:28px; }
+@media (prefers-reduced-motion:reduce){ .qz-home .qz-khw, .qz-home .qz-khw.open, .qz-home .qz-khw .qz-kh{ transition:none; } }
 .qz-home .qz-kh-top, .qz-home .qz-kh-sub{ display:flex; justify-content:space-between; align-items:center; gap:8px; }
 .qz-home .qz-kh-top span{ font-size:13.5px; font-weight:600; }
 .qz-home .qz-kh-top b{ font-size:15px; color:var(--accent-text); }
@@ -14278,7 +14283,7 @@ body.qz-reading .sheet-overlay:not(.open), body.qz-reading .undo-toast:not(.show
   const khFold = () => {
     const bar = khBar(); if(!bar) return '';
     const tot = khTot(), n = khFull() ? tot : Math.max(0, Math.min(tot - 1, S.kh - 1 - pFirst())), en = window.LANG === 'en';
-    return '<button type="button" class="qz-khx" data-a="khx" aria-expanded="' + khOpen + '"><span>' + (isB() ? (en ? 'al-Baqarah progress' : 'تقدّم سورة البقرة') : (en ? 'Khatma progress' : 'تقدّم الختمة')) + '</span><b>' + Math.floor(n * 100 / tot) + '%</b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>' + (khOpen ? bar : '');
+    return '<button type="button" class="qz-khx" data-a="khx" aria-expanded="' + khOpen + '"><span>' + (isB() ? (en ? 'al-Baqarah progress' : 'تقدّم سورة البقرة') : (en ? 'Khatma progress' : 'تقدّم الختمة')) + '</span><b>' + Math.floor(n * 100 / tot) + '%</b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="qz-khw' + (khOpen ? ' open' : '') + '"><div>' + bar + '</div></div>';
   };
   const khBar = () => {
     const tot = khTot();
@@ -14536,7 +14541,7 @@ body.qz-reading .sheet-overlay:not(.open), body.qz-reading .undo-toast:not(.show
       S.goal = +g.dataset.g; S.set = 1; S.chose = 1; editing = false; save(); paintHome(); lastDone.quran = null; updateProgress(); notifyWird(); return; }
     if(!a) return;
     if(a.dataset.a === 'edit'){ editing = true; paintHome(); return; }
-    if(a.dataset.a === 'khx'){ khOpen = !khOpen; haptic('tap'); paintHome(); return; }
+    if(a.dataset.a === 'khx'){ khOpen = !khOpen; haptic('tap'); a.setAttribute('aria-expanded', khOpen); a.nextElementSibling.classList.toggle('open', khOpen); return; }   /* (2.5.70) بلا إعادة رسم حتى تنزل وتطلع بحركة */
     if(a.dataset.a === 'wird') openRead(S.kh - 1, true);
     else if(a.dataset.a === 'last') openRead(S.last, false);
     else if(a.dataset.a === 'remind') window.qzRemind(a);
