@@ -3842,7 +3842,7 @@
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4"/><path d="M8.5 7.5L12 4l3.5 3.5"/><path d="M5 12v5a3 3 0 0 0 3 3h8a3 3 0 0 0 3-3v-5"/></svg>
       <span id="aboutShareLabel">شارك الأجر واجعلها صدقة جارية عنك</span>
     </button>
-    <div class="about-ver">الإصدار 2.5.41</div>
+    <div class="about-ver">الإصدار 2.5.44</div>
     <button class="sheet-close" id="aboutClose">إغلاق</button>
   </div>
 </div>
@@ -10709,9 +10709,10 @@ async function syncQr(){
     if(!on.length) return;
     try{ await LN.createChannel({ id:LN_CHANNEL, name:'تذكير الأذكار', description:'تذكير بأوقات أذكار الصباح والمساء', importance:4, visibility:1, vibration:true }); }catch(e){}
     const info = window.qzWirdInfo ? window.qzWirdInfo() : { chose:false, done:false, goal:0 };
+    if(!info.chose || !(info.goal > 0)) return;   // (2.5.42) لا إشعار قرآن قبل اختيار الوِرد
     const per = Math.ceil(info.goal / on.length);
     const share = per === 2 ? 'صفحتان' : per >= 3 && per <= 10 ? per + ' صفحات' : per + ' صفحة';
-    const body = !info.chose ? 'اضغط لاختيار وِردك.' : info.goal > on.length && per > 1 ? 'حصتك نحو ' + share + '، اضغط لتكمل من حيث وقفت.' : 'اضغط لتكمل وِردك من حيث وقفت.';
+    const body = info.goal > on.length && per > 1 ? 'حصتك نحو ' + share + '، اضغط لتكمل من حيث وقفت.' : 'اضغط لتكمل وِردك من حيث وقفت.';
     const now = new Date(), list = [];
     for(let d = 0; d < QR_DAYS; d++){
       if(d === 0 && info.done) continue;
