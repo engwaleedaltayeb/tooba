@@ -3417,6 +3417,10 @@
   .spage .promo.in-settings{ position:relative; display:flex !important; left:auto; right:auto; bottom:auto; z-index:auto; height:auto; min-height:62px; padding:10px 8px; border:1px solid var(--border); border-radius:20px; background:var(--surface); -webkit-backdrop-filter:none; backdrop-filter:none; box-shadow:0 1px 3px var(--shadow); animation:none !important; transform:none !important; opacity:1 !important; pointer-events:auto; }
   .sp-foot{ text-align:center; font-size:12.5px; color:var(--text-dim); margin:6px 0 0; }
 </style>
+<style>
+/* (2.5.69) لوحة الآية تنسيقها متأخر في الملف: تُخفى من البداية حتى لا تومض أثناء فتح التطبيق */
+#ayaSheet{ position:fixed; visibility:hidden; opacity:0; pointer-events:none; }
+</style>
 </head>
 <body data-mode="morning">
 <div id="rmOrn" aria-hidden="true"><svg class="rm-moon" viewBox="0 0 120 120"><defs><mask id="rmM"><rect width="120" height="120" fill="#fff"/><circle cx="80" cy="46" r="40" fill="#000"/></mask></defs><circle cx="55" cy="62" r="46" fill="var(--brand)" mask="url(#rmM)"/></svg><svg class="rm-st a" viewBox="-10 -10 20 20" aria-hidden="true"><path d="M0-10C1-3 3-1 10 0C3 1 1 3 0 10C-1 3-3 1-10 0C-3-1-1-3 0-10Z"/></svg><svg class="rm-st b" viewBox="-10 -10 20 20" aria-hidden="true"><path d="M0-10C1-3 3-1 10 0C3 1 1 3 0 10C-1 3-3 1-10 0C-3-1-1-3 0-10Z"/></svg><svg class="rm-st c" viewBox="-10 -10 20 20" aria-hidden="true"><path d="M0-10C1-3 3-1 10 0C3 1 1 3 0 10C-1 3-3 1-10 0C-3-1-1-3 0-10Z"/></svg><svg class="rm-st d" viewBox="-10 -10 20 20" aria-hidden="true"><path d="M0-10C1-3 3-1 10 0C3 1 1 3 0 10C-1 3-3 1-10 0C-3-1-1-3 0-10Z"/></svg><svg class="rm-st e" viewBox="-10 -10 20 20" aria-hidden="true"><path d="M0-10C1-3 3-1 10 0C3 1 1 3 0 10C-1 3-3 1-10 0C-3-1-1-3 0-10Z"/></svg><div class="rm-ln l1"><i></i><svg viewBox="0 0 44 102" aria-hidden="true"><g transform="translate(4 0)"><circle class="ls" cx="18" cy="3" r="2.2"/><path class="ls" d="M18 5.2V8"/><path class="lf" d="M9 22C5 17 12 14 18 8C24 14 31 17 27 22Z"/><path class="lf" d="M10 22H26V25H10Z"/><path class="lf" d="M8 25H28L30 31H6Z"/><path class="lf" d="M7 31H29V78H7Z" style="fill-opacity:.08"/><path class="ls" d="M12 76V43C12 37 16 34 18 33C20 34 24 37 24 43V76Z"/><path class="lf" d="M9.5 50L11.1 52.6L9.5 55.2L7.9 52.6Z"/><path class="lf" d="M26.5 50L28.1 52.6L26.5 55.2L24.9 52.6Z"/><path class="lg" d="M18 52C22 58 22 64 18 68C14 64 14 58 18 52Z"/><path class="lf" d="M16.2 68H19.8V76H16.2Z"/><path class="lf" d="M6 78H30V82H6Z"/><path class="lf" d="M8 82H28L24 91H12Z"/><path class="lf" d="M11 91H25V94H11Z"/><path class="ls" d="M18 94V96.2"/><circle class="lf" cx="18" cy="98" r="1.8"/></g></svg></div><div class="rm-ln l2"><i></i><svg viewBox="0 0 44 102" aria-hidden="true"><g transform="translate(4 0)"><circle class="ls" cx="18" cy="3" r="2.2"/><path class="ls" d="M18 5.2V8"/><path class="lf" d="M9 22C5 17 12 14 18 8C24 14 31 17 27 22Z"/><path class="lf" d="M10 22H26V25H10Z"/><path class="lf" d="M8 25H28L30 31H6Z"/><path class="lf" d="M7 31H29V78H7Z" style="fill-opacity:.08"/><path class="ls" d="M12 76V43C12 37 16 34 18 33C20 34 24 37 24 43V76Z"/><path class="lf" d="M9.5 50L11.1 52.6L9.5 55.2L7.9 52.6Z"/><path class="lf" d="M26.5 50L28.1 52.6L26.5 55.2L24.9 52.6Z"/><path class="lg" d="M18 52C22 58 22 64 18 68C14 64 14 58 18 52Z"/><path class="lf" d="M16.2 68H19.8V76H16.2Z"/><path class="lf" d="M6 78H30V82H6Z"/><path class="lf" d="M8 82H28L24 91H12Z"/><path class="lf" d="M11 91H25V94H11Z"/><path class="ls" d="M18 94V96.2"/><circle class="lf" cx="18" cy="98" r="1.8"/></g></svg></div></div>
@@ -3842,7 +3846,7 @@
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4"/><path d="M8.5 7.5L12 4l3.5 3.5"/><path d="M5 12v5a3 3 0 0 0 3 3h8a3 3 0 0 0 3-3v-5"/></svg>
       <span id="aboutShareLabel">شارك الأجر واجعلها صدقة جارية عنك</span>
     </button>
-    <div class="about-ver">الإصدار 2.5.59</div>
+    <div class="about-ver">الإصدار 2.5.69</div>
     <button class="sheet-close" id="aboutClose">إغلاق</button>
   </div>
 </div>
@@ -13613,7 +13617,14 @@ body.qz-nav .bnav.hide, body.qz-nav.qz-type .bnav{ transform:translate(-50%, 170
 .qz-home .qz-sq b{ font-size:30px; line-height:1.3; color:var(--accent-text); }
 .qz-home .qz-sq span{ font-size:13px; font-weight:600; line-height:1.7; white-space:nowrap; }
 .qz-home .qz-sq small{ font-size:11.5px; line-height:1.7; color:var(--text-dim); }
-.qz-home .qz-kh{ margin:0 0 16px; }
+.qz-home .qz-kh{ margin:-4px 0 16px; }
+.qz-home .qz-khx{ display:flex; align-items:center; justify-content:center; gap:8px; height:32px; margin:-4px auto 0; padding:0 14px; border:0; background:none; font:inherit; font-size:13px; font-weight:600; color:var(--text-dim); cursor:pointer; -webkit-tap-highlight-color:transparent; }
+.qz-home .qz-khx b{ color:var(--accent-text); }
+.qz-home .qz-khx svg{ width:15px; height:15px; transition:transform .2s ease; }
+.qz-home .qz-khx[aria-expanded="true"] svg{ transform:rotate(180deg); }
+.qz-home .qz-khx + .qz-kh{ margin-top:10px; }
+.qz-home .qz-khx + .qz-kh .qz-kh-top{ display:none; }
+.qz-home .qz-khx + .all-done{ padding-top:28px; }
 .qz-home .qz-kh-top, .qz-home .qz-kh-sub{ display:flex; justify-content:space-between; align-items:center; gap:8px; }
 .qz-home .qz-kh-top span{ font-size:13.5px; font-weight:600; }
 .qz-home .qz-kh-top b{ font-size:15px; color:var(--accent-text); }
@@ -13627,7 +13638,8 @@ body.qz-nav .bnav.hide, body.qz-nav.qz-type .bnav{ transform:translate(-50%, 170
 .qz-home .qz-d.now:active i{ transform:scale(.94); }
 .qz-home .qz-d i{ width:42px; height:42px; display:flex; align-items:center; justify-content:center; border-radius:12px; border:1.5px solid transparent; background:color-mix(in srgb, var(--text-dim) 12%, transparent); color:var(--text-dim); font-style:normal; font-size:13.5px; font-weight:600; }
 .qz-home .qz-d small{ font-size:10px; line-height:1.45; text-align:center; white-space:nowrap; color:var(--text-dim); }
-.qz-home .qz-d.on i{ background:var(--accent); color:#fff; }
+.qz-home .qz-d.on i{ background:color-mix(in srgb, var(--accent) 16%, transparent); color:var(--accent-text); }   /* (2.5.64) شكل 2.5.59 والمتمّ بأخضر هادئ */
+.qz-home .qz-d .qz-ck{ display:block; width:13px; height:13px; margin:1px auto; }
 .qz-home .qz-d.now i{ border-color:var(--accent); background:transparent; color:var(--accent-text); }
 .qz-home .qz-d.now small{ color:var(--accent-text); font-weight:600; }
 .qz-home .qz-kh-sub{ font-size:12px; color:var(--text-dim); }
@@ -14248,7 +14260,7 @@ body.qz-reading .sheet-overlay:not(.open), body.qz-reading .undo-toast:not(.show
     for(let i = 0; i < done; i++) if(got[i]) lastOf[new Date(got[i]).toDateString()] = i;
     let h = '';
     for(let i = 0; i < total; i++){
-      const past = i < done, when = past ? (got[i] && lastOf[new Date(got[i]).toDateString()] === i ? dm(new Date(got[i]), en) : '✓') : dm(plus(i - done + (ok ? 1 : 0)), en);
+      const past = i < done, when = past ? (got[i] && lastOf[new Date(got[i]).toDateString()] === i ? dm(new Date(got[i]), en) : '<svg class="qz-ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>') : dm(plus(i - done + (ok ? 1 : 0)), en);
       h += '<span class="qz-d ' + (past ? 'on' : i === done ? 'now' : '') + '"' + (!past && i === done ? ' data-a="wird"' : '') + '><i>' + (i + 1) + '</i><small>' + when + '</small></span>';
     }
     return h;
@@ -14261,6 +14273,13 @@ body.qz-reading .sheet-overlay:not(.open), body.qz-reading .undo-toast:not(.show
   /* (2.5.46) تقدّم الختمة كلها، غير تقدّم اليوم */
   const khTot = () => isB() ? 48 : 604;
   const khFull = () => isB() ? S.wrap === today() : khatma();
+  /* (2.5.68) بعد إتمام الورد يتلمّ تقدّم الختمة في سطر واحد، ويتفتح بالضغط */
+  let khOpen = false;
+  const khFold = () => {
+    const bar = khBar(); if(!bar) return '';
+    const tot = khTot(), n = khFull() ? tot : Math.max(0, Math.min(tot - 1, S.kh - 1 - pFirst())), en = window.LANG === 'en';
+    return '<button type="button" class="qz-khx" data-a="khx" aria-expanded="' + khOpen + '"><span>' + (isB() ? (en ? 'al-Baqarah progress' : 'تقدّم سورة البقرة') : (en ? 'Khatma progress' : 'تقدّم الختمة')) + '</span><b>' + Math.floor(n * 100 / tot) + '%</b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>' + (khOpen ? bar : '');
+  };
   const khBar = () => {
     const tot = khTot();
     if(Math.ceil(tot / S.goal) < 2) return '';   /* السورة كاملة في يوم: مربع واحد لا معنى له */
@@ -14301,7 +14320,7 @@ body.qz-reading .sheet-overlay:not(.open), body.qz-reading .undo-toast:not(.show
     /* سطر الورد وزر التعديل: بنفس مكان وشكل «إضافة ذكر خاص» و«تخصيص» (والأيقونة نفسها) */
     const ORD_ROW = window.ORD_ROW || '';
     const ic = (/<button class="ord-link"[^>]*>(<svg.*?<\/svg>)/.exec(ORD_ROW) || [])[1] || '';
-    home.innerHTML = khBar() + (done ? '' : peek(i))
+    home.innerHTML = (done ? khFold() : khBar()) + (done ? '' : peek(i))
       + (done ? '<div class="all-done">' + window.DONE_SVG + '<div class="all-done-title">' + (khatma() ? 'ختمت القرآن الكريم' : 'أتممت وِرد القرآن') + '</div><div class="all-done-sub">' + (khatma() ? 'تقبّل الله منك. ويبدأ وِردك من جديد من سورة الفاتحة.' : 'تقبّل الله منك') + '</div><button type="button" class="replay-btn" data-a="cele" aria-label="أعد الاحتفال">' + window.CELE_SVG + '</button>' + window.qzRemindBtn('data-a="remind"') + '</div><button type="button" class="qz-second qz-more" data-a="more">متابعة القراءة</button>' : '')
       + '<p class="qz-wline">وِردك: ' + G.find(g => g[0] === S.goal)[1] + '</p>'
       + '<div class="zrow qz-zrow"><button type="button" class="wird-add" data-a="edit">' + ic + '<span>تعديل</span></button>'
@@ -14517,12 +14536,13 @@ body.qz-reading .sheet-overlay:not(.open), body.qz-reading .undo-toast:not(.show
       S.goal = +g.dataset.g; S.set = 1; S.chose = 1; editing = false; save(); paintHome(); lastDone.quran = null; updateProgress(); notifyWird(); return; }
     if(!a) return;
     if(a.dataset.a === 'edit'){ editing = true; paintHome(); return; }
+    if(a.dataset.a === 'khx'){ khOpen = !khOpen; haptic('tap'); paintHome(); return; }
     if(a.dataset.a === 'wird') openRead(S.kh - 1, true);
     else if(a.dataset.a === 'last') openRead(S.last, false);
     else if(a.dataset.a === 'remind') window.qzRemind(a);
     else if(a.dataset.a === 'rem') window.qzRemSheet();
     else if(a.dataset.a === 'more') openRead(S.kh - 1, true);
-    else if(a.dataset.a === 'cele' && typeof megaCelebrate === 'function') megaCelebrate(a);
+    else if(a.dataset.a === 'cele' && typeof megaCelebrate === 'function'){ haptic('done'); megaCelebrate(a); }   /* (2.5.63) هزّة مثل باقي أزرار الاحتفال */
   });
   index.addEventListener('click', (e) => {
     if(e.target.closest('.qz-cont')){ indexTop = index.scrollTop; openRead(contPage(), false); return; }
@@ -14537,7 +14557,7 @@ body.qz-reading .sheet-overlay:not(.open), body.qz-reading .undo-toast:not(.show
   });
   root.querySelector('#qzList').onclick = () => openIndex();
   pill.onclick = () => {
-    if(!S.plan || (S.plan.from === 1 && S.plan.to === 114)) S.khatmas++; S.kh = pFirst() + 1; save(); show('home'); if(typeof megaCelebrate === 'function') megaCelebrate();
+    if(!S.plan || (S.plan.from === 1 && S.plan.to === 114)) S.khatmas++; S.kh = pFirst() + 1; save(); show('home'); haptic('done'); if(typeof megaCelebrate === 'function') megaCelebrate();
   };
   root.querySelector('#qzBack').onclick = () => { if(view === 'index' && idxFrom === 'home'){ leave(); } else if(view === 'read' && from === 'home'){ leave(); } else if(view === 'read' && from === 'index'){ from = idxFrom = 'home'; renderIndex(); show('index'); index.scrollTop = indexTop; } else if(view === 'index' && idxFrom === 'read'){ show('read'); goPage(cur); } else show('home'); };
   let rz = 0; window.addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { if(view === 'read' && root.classList.contains('open')) goPage(cur); }, 150); });
