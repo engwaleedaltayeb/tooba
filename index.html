@@ -3842,7 +3842,7 @@
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4"/><path d="M8.5 7.5L12 4l3.5 3.5"/><path d="M5 12v5a3 3 0 0 0 3 3h8a3 3 0 0 0 3-3v-5"/></svg>
       <span id="aboutShareLabel">شارك الأجر واجعلها صدقة جارية عنك</span>
     </button>
-    <div class="about-ver">الإصدار 2.5.44</div>
+    <div class="about-ver">الإصدار 2.5.56</div>
     <button class="sheet-close" id="aboutClose">إغلاق</button>
   </div>
 </div>
@@ -10080,7 +10080,7 @@ document.addEventListener('click', (e) => {
   }
   document.addEventListener('touchstart', (e) => {
     const t = e.touches[0];
-    if(e.touches.length !== 1 || ovStack.length || (mode === 'tasbeeh' && body.classList.contains('focus')) || (e.target.closest && e.target.closest(((e.target.id === 'duQ' || e.target.id === 'myQ') && document.activeElement !== e.target ? 'textarea' : 'input, textarea') + ', .wsel, .asel, .ft-sl, .svgrid, .bnav, .spage, .promo, .undo-toast, .t-reset, .du-cats, .du-form')) ||   /* (2.4.658) السوايب فوق بحث «الأدعية» (أدعيتي/القرآن/السنة) ينقل بين الأقسام ما لم يكن البحث مفتوحًا للكتابة */
+    if(e.touches.length !== 1 || ovStack.length || (mode === 'tasbeeh' && body.classList.contains('focus')) || (e.target.closest && e.target.closest(((e.target.id === 'duQ' || e.target.id === 'myQ') && document.activeElement !== e.target ? 'textarea' : 'input, textarea') + ', .wsel, .asel, .ft-sl, .svgrid, .bnav, .spage, .promo, .undo-toast, .t-reset, .du-cats, .du-form, .qz-kh-days')) ||   /* (2.4.658) السوايب فوق بحث «الأدعية» (أدعيتي/القرآن/السنة) ينقل بين الأقسام ما لم يكن البحث مفتوحًا للكتابة */
        t.clientX < 14 || t.clientX > window.innerWidth - 14){ ok = false; return; }
     sx = t.clientX; sy = t.clientY; st = Date.now(); ok = true;
   }, { passive:true });
@@ -10101,7 +10101,7 @@ document.addEventListener('click', (e) => {
   document.addEventListener('touchcancel', () => { ok = false; }, { passive:true });
   // الماوس (الويب على الكمبيوتر): اسحب بالضغط المستمر يمينًا أو شمالًا، نفس شروط اللمس
   let mx = 0, my = 0, mt = 0, mok = false, swipedAt = 0;
-  const NOSWIPE = 'input, textarea, .wsel, .asel, .ft-sl, .svgrid, .promo, .undo-toast, #tReset, .du-cats, .du-form';   // (2.4.336) .asel: شريط الأذكار زي شريط الأوراد
+  const NOSWIPE = 'input, textarea, .wsel, .asel, .ft-sl, .svgrid, .promo, .undo-toast, #tReset, .du-cats, .du-form, .qz-kh-days';   // (2.4.336) .asel: شريط الأذكار زي شريط الأوراد
   document.addEventListener('pointerdown', (e) => {
     if(e.pointerType !== 'mouse' || e.button !== 0 || ovStack.length || (e.target.closest && e.target.closest(NOSWIPE))){ mok = false; return; }
     mx = e.clientX; my = e.clientY; mt = Date.now(); mok = true;
@@ -10122,7 +10122,7 @@ document.addEventListener('click', (e) => {
   // التراكباد: تمرير بإصبعين أفقيًا
   let wx = 0, wlock = 0, wreset = null;
   document.addEventListener('wheel', (e) => {
-    if(ovStack.length || Math.abs(e.deltaX) < Math.abs(e.deltaY) * 1.5 || (e.target.closest && e.target.closest('input, textarea, .wsel, .asel, .ft-sl, .du-cats'))) return;   // (2.4.336) التمرير الأفقي فوق الشريط يحرّك الشريط نفسه بسلاسة (2.4.386: وكذلك سلايدر اسم اليوم/دعاء اليوم)
+    if(ovStack.length || Math.abs(e.deltaX) < Math.abs(e.deltaY) * 1.5 || (e.target.closest && e.target.closest('input, textarea, .wsel, .asel, .ft-sl, .du-cats, .qz-kh-days'))) return;   // (2.4.336) التمرير الأفقي فوق الشريط يحرّك الشريط نفسه بسلاسة (2.4.386: وكذلك سلايدر اسم اليوم/دعاء اليوم)
     const now = Date.now();
     if(now < wlock) return;
     wx += e.deltaX;
@@ -12679,8 +12679,8 @@ if('serviceWorker' in navigator && /(^|\.)toobaapp\.com$/.test(location.hostname
     "تقبّل الله منك. ويبدأ وِردك من جديد من سورة الفاتحة.": "May Allah accept it. Your wird starts again from Surah al-Fatihah.", "أعد الاحتفال": "Celebrate again", "ذكّر أحبابك بوِرد القرآن": "Remind your loved ones of the Quran wird",
     "حدِّد وِردك اليومي": "Set your daily wird", "«أَحَبُّ الأعمالِ إلى اللهِ أدومُها وإنْ قلَّ»": "“The most beloved deeds to Allah are the most consistent, even if few.”", "متفق عليه": "Agreed upon (al-Bukhari and Muslim)",
     "ختمة القرآن": "Full Quran", "سورة البقرة": "Surah al-Baqarah", "صفحة يوميًا": "page a day", "صفحات يوميًا": "pages a day", "خمس صفحات يوميًا": "Five pages a day", "20 صفحة يوميًا": "20 pages a day",
-    "البقرة، صفحة يوميًا": "al-Baqarah, 1 page a day", "البقرة، 16 صفحة يوميًا": "al-Baqarah, 16 pages a day", "البقرة كاملة يوميًا": "All of al-Baqarah daily",
-    "تتمها في": "Finish in", "ختمة في": "Khatma in", "48 يومًا": "48 days", "3 أيام": "3 days", "السورة كاملة": "Whole surah", "كل يوم": "every day", "20 شهرًا": "20 months", "4 أشهر": "4 months", "شهر": "1 month",
+    "البقرة، صفحة يوميًا": "al-Baqarah, 1 page a day", "البقرة، 7 صفحات يوميًا": "al-Baqarah, 7 pages a day", "البقرة، 16 صفحة يوميًا": "al-Baqarah, 16 pages a day", "البقرة كاملة يوميًا": "All of al-Baqarah daily",
+    "تتمها في": "Finish in", "ختمة في": "Khatma in", "48 يومًا": "48 days", "مدة أخرى": "Another duration", "15 يومًا": "15 days", "10 أيام": "10 days", "أسبوع": "1 week", "41 صفحة يوميًا": "41 pages a day", "61 صفحة يوميًا": "61 pages a day", "87 صفحة يوميًا": "87 pages a day", "202 صفحة يوميًا": "202 pages a day", "3 أيام": "3 days", "السورة كاملة": "Whole surah", "كل يوم": "every day", "20 شهرًا": "20 months", "4 أشهر": "4 months", "شهر": "1 month",
     "السورة كاملة في اليوم: نحو 10 صفحات بعد كل صلاة.": "Whole surah daily: about 10 pages after each prayer.", "الختمة في شهر: نحو 4 صفحات بعد كل صلاة.": "Khatma in a month: about 4 pages after each prayer.",
     "تعديل": "Edit", "التذكير": "Reminder", "فعّل التذكير": "Turn on reminder", "تابِع الوِرد": "Continue wird", "ابدأ الوِرد": "Start wird", "تابِع من العلامة": "Continue from bookmark", "تابِع القراءة": "Continue reading", "اضغط لبدء الوِرد": "Tap to start the wird",
     "تم تصفير وِرد اليوم": "Today’s wird was reset", "المس الصفحة لإخفاء الأزرار وإظهارها": "Tap the page to hide or show buttons",
@@ -13613,6 +13613,19 @@ body.qz-nav .bnav.hide, body.qz-nav.qz-type .bnav{ transform:translate(-50%, 170
 .qz-home .qz-sq b{ font-size:30px; line-height:1.3; color:var(--accent-text); }
 .qz-home .qz-sq span{ font-size:13px; font-weight:600; line-height:1.7; white-space:nowrap; }
 .qz-home .qz-sq small{ font-size:11.5px; line-height:1.7; color:var(--text-dim); }
+.qz-home .qz-kh{ margin:0 0 16px; }
+.qz-home .qz-kh-top, .qz-home .qz-kh-sub{ display:flex; justify-content:space-between; align-items:center; gap:8px; }
+.qz-home .qz-kh-top span{ font-size:13.5px; font-weight:600; }
+.qz-home .qz-kh-top b{ font-size:15px; color:var(--accent-text); }
+.qz-home .qz-kh-days{ display:flex; gap:6px; margin:10px -24px 8px; padding:2px 24px; overflow-x:auto; overscroll-behavior-x:contain; scrollbar-width:none; touch-action:pan-x pan-y; }
+.qz-home .qz-kh-days::-webkit-scrollbar{ display:none; }
+.qz-home .qz-d{ flex:none; width:44px; display:flex; flex-direction:column; align-items:center; gap:5px; }
+.qz-home .qz-d i{ width:42px; height:42px; display:flex; align-items:center; justify-content:center; border-radius:12px; border:1.5px solid transparent; background:color-mix(in srgb, var(--text-dim) 12%, transparent); color:var(--text-dim); font-style:normal; font-size:13.5px; font-weight:600; }
+.qz-home .qz-d small{ font-size:10px; line-height:1.45; text-align:center; white-space:nowrap; color:var(--text-dim); }
+.qz-home .qz-d.on i{ background:var(--accent); color:#fff; }
+.qz-home .qz-d.now i{ border-color:var(--accent); background:transparent; color:var(--accent-text); }
+.qz-home .qz-d.now small{ color:var(--accent-text); font-weight:600; }
+.qz-home .qz-kh-sub{ font-size:12px; color:var(--text-dim); }
 #qz.qz-wird #qzList{ display:none; }
 .qz-index small{ font:13px 'IBM Plex Sans Arabic', system-ui, sans-serif; color:var(--text-dim); }
 .qz-index .qz-nm, .qz-index .qz-none, .qz-index .qz-list{ max-width:632px; margin-left:auto; margin-right:auto; }
@@ -13751,6 +13764,8 @@ body.qz-reading .undo-toast{ z-index:120; bottom:calc(var(--sa-bottom) + 44px); 
 #qz.qz-wird::before{ transition:height 0s linear .32s; }
 #qz.qz-wird.bare::before, #qz.qz-wird.scr-off::before{ transition:none; }
 /* (2.5.37) أثناء القراءة: المخفي من النوافذ والرسائل لا يُرسم أصلًا، فيخف الحمل على كارت الشاشة */
+/* (2.5.55) صفحة المصحف لا تمرير فيها: لا خلفية خلف العدّاد حتى لا يُقصّ كعب المصحف */
+#qz.qz-wird.qz-mus.bare::before, #qz.qz-wird.qz-mus.scr-off::before{ height:var(--sa-top); }
 body.qz-reading .sheet-overlay:not(.open), body.qz-reading .undo-toast:not(.show), body.qz-reading .battery-toast:not(.show){ visibility:hidden; }
 #qz:not(.qz-wird)::before{ z-index:13; }
 @media (prefers-reduced-motion: reduce){ #qz .pg-back, #kfOverlay .pg-back, #qz .kf-glass, #kfOverlay .kf-glass{ transition:none; } }
@@ -13954,7 +13969,8 @@ body.qz-reading .sheet-overlay:not(.open), body.qz-reading .undo-toast:not(.show
   };
   const isB = () => S.type === 'b';   /* ورد سورة البقرة: الصفحات ٢ إلى ٤٩ */
   const pFirst = () => isB() ? 1 : 0, pLast = () => isB() ? 48 : 603;
-  const GOALS = () => isB() ? [1, 16, 48] : [1, 5, 20];
+  const GOALS = () => isB() ? [1, 7, 16, 48] : [1, 5, 20, 41, 61, 87, 202];
+  const sq = (g, mine) => '<button type="button" data-g="' + g[0] + '" class="' + (mine && S.goal === g[0] ? 'on' : '') + '" aria-pressed="' + (!!mine && S.goal === g[0]) + '"><b>' + g[1] + '</b><span>' + g[2] + '</span><small>' + g[3] + '</small></button>';
   /* صفحات من أول سورة إلى آخر سورة (الحساب بالصفحات) */
   const range = (f, t) => {
     const a = Q.s[f - 1][1] - 1;
@@ -13962,7 +13978,7 @@ body.qz-reading .sheet-overlay:not(.open), body.qz-reading .undo-toast:not(.show
     if(t < 114){ const p = Q.s[t][1] - 1; b = Q.p[p][0] === t + 1 ? p - 1 : p; }
     return { start:a, end:Math.max(a, b) };
   };
-  const newDayTrack = () => { S.n = 0; S.ok = ''; S.okN = 0; S.st = { day:today(), kh:S.kh, khatmas:S.khatmas }; };
+  const newDayTrack = () => { S.n = 0; S.ok = ''; S.okN = 0; S.ex = 0; S.st = { day:today(), kh:S.kh, khatmas:S.khatmas }; };
   const clearEnd = () => {
     if(endSec){ endSec.remove(); endSec = null; }
     ku.querySelectorAll('.qz-off').forEach(e => e.classList.remove('qz-off'));
@@ -14008,14 +14024,15 @@ body.qz-reading .sheet-overlay:not(.open), body.qz-reading .undo-toast:not(.show
     newDay();
     if(S.counted !== today()){ S.days++; S.counted = today(); }
     S.ok = today(); S.okN = S.goal; S.n = Math.max(S.n, S.goal);
-    extra(last); save(); notifyWird();
+    extra(last); S.ex = 0; save(); notifyWird();
     lastDone.quran = S.goal; pending = true; state();
     const d = sheet(); d.querySelector('.qz-done-h b').textContent = khatma() ? 'ختمت القرآن الكريم' : 'وصلت لوِرد اليوم';
     clearTimeout(sheetT); d.hidden = false; void d.offsetWidth; d.classList.add('in');
     if(typeof haptic === 'function') haptic('tap');
   };
   /* آخر صفحة قرأها: بكرة يبدأ من بعدها */
-  const extra = (i) => { if(i >= pLast()){ if(!isB()) S.khatmas++; S.kh = pFirst() + 1; S.wrap = today(); } else S.kh = i + 2; };
+  /* (2.5.53) S.ex: صفحات ما بعد الورد، بقدر ما تقدّم به موضع الختمة */
+  const extra = (i) => { const k = S.kh; if(i >= pLast()){ if(!isB()) S.khatmas++; S.kh = pFirst() + 1; S.wrap = today(); S.ex = (S.ex || 0) + 1; } else { S.kh = i + 2; S.ex = (S.ex || 0) + Math.max(0, S.kh - k); } };
   const finish = () => {
     if(!pending) return;
     pending = false;
@@ -14044,6 +14061,7 @@ body.qz-reading .sheet-overlay:not(.open), body.qz-reading .undo-toast:not(.show
   const buildShell = () => { if(ku.children.length) return; let h = ''; for(let i = 0; i < 604; i++) h += '<section class="kpg ' + ((i + 1) % 2 ? 'kp-r' : 'kp-l') + '"></section>'; ku.innerHTML = h; };
   const goPage = (i) => { cur = Math.max(0, Math.min(603, i)); measure(); around(); ku.scrollLeft = -cur * ku.clientWidth; since = Date.now(); state(); };
   const state = () => {
+    root.classList.toggle('qz-mus', S.fs <= 20);   /* (2.5.55) أصغر خط = صفحة المصحف كاملة */
     const pg = ku.children[cur]; root.classList.toggle('scrolled', view === 'read' && !!pg && pg.scrollTop > 4);
     pill.hidden = true;
     const bar = root.querySelector('.qz-prog'), rb = root.querySelector('#qzReset'); bar.hidden = rb.hidden = root.querySelector('.qz-cnt').hidden = !wird;
@@ -14052,7 +14070,7 @@ body.qz-reading .sheet-overlay:not(.open), body.qz-reading .undo-toast:not(.show
       const done = S.day !== today() ? 0 : confirmed() ? S.goal : Math.min(S.n, S.goal - 1), f = done / S.goal;
       bar.firstChild.style.width = (f * 100).toFixed(1) + '%'; bar.setAttribute('aria-valuenow', Math.round(f * 100));
       rb.disabled = !canReset() && cur === wStart;
-      const h = '<b class="pnum">' + done + '</b> من ' + S.goal, cn = root.querySelector('.qz-cnt');
+      const h = '<b class="pnum">' + done + '</b> من ' + S.goal + (confirmed() && S.ex > 0 ? ' · <bdi dir="ltr" class="pnum">+' + S.ex + '</bdi>' : ''), cn = root.querySelector('.qz-cnt');
       if(cn.dataset.v !== h){ cn.dataset.v = h; cn.innerHTML = h; }
     }
   };
@@ -14078,7 +14096,7 @@ body.qz-reading .sheet-overlay:not(.open), body.qz-reading .undo-toast:not(.show
   const settle = () => {
     if(!wird || view !== 'read' || S.day !== today()) return;
     if(Date.now() - since < (window.QZ_DWELL || 10000)) return;
-    if(confirmed()){ if(S.wrap !== today() && cur > S.kh - 1 && cur <= pLast()){ S.kh = cur + 1; save(); } }
+    if(confirmed()){ if(S.wrap !== today() && cur > S.kh - 1 && cur <= pLast()){ S.ex = (S.ex || 0) + cur + 1 - S.kh; S.kh = cur + 1; save(); state(); } }
     else if(endAt !== null){
       if(cur >= endAt) complete(cur > endAt ? cur - 1 : cur);
       else if(cur > S.kh - 1 && cur > wStart){ S.kh = cur + 1; S.n = Math.min(S.goal - 1, wBase + cur - wStart); save(); }
@@ -14204,29 +14222,80 @@ body.qz-reading .sheet-overlay:not(.open), body.qz-reading .undo-toast:not(.show
   };
   index.addEventListener('keydown', (e) => { if(e.key === 'Enter' && e.target.classList.contains('qz-search')) e.target.blur(); });
   index.addEventListener('input', (e) => { if(e.target.classList.contains('qz-search')){ query = e.target.value; filterList(); } });
+  /* (2.5.50) تواريخ أيام الختمة: القادم محسوب (وِرد كل يوم)، والمتمّ من يوم ما يتسجّل، ولا نخمّن تاريخًا قديمًا */
+  const MON = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+  const MEN = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  const WD = ['الأحد','الإثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+  const plus = (k) => { const d = new Date(); d.setHours(12, 0, 0, 0); d.setDate(d.getDate() + k); return d; };
+  const dm = (d, en) => d.getDate() + '<br>' + (en ? MEN : MON)[d.getMonth()];
+  const khDays = (n, en) => {
+    const total = Math.ceil(604 / S.goal), done = khatma() ? total : Math.floor(n / S.goal), ok = confirmed(), key = S.khatmas + '-' + S.goal;
+    if(!khatma()){
+      if(!S.kd || S.kd.key !== key) S.kd = { key:key, d:{} };
+      if(ok && done > 0 && !S.kd.d[done - 1]){ S.kd.d[done - 1] = plus(0).getTime(); quiet(); }
+    }
+    const got = (S.kd && S.kd.d) || {};
+    /* (2.5.54) تاريخ اليوم الواحد يظهر مرة واحدة: على آخر مربع أُتمّ فيه */
+    const lastOf = {};
+    for(let i = 0; i < done; i++) if(got[i]) lastOf[new Date(got[i]).toDateString()] = i;
+    let h = '';
+    for(let i = 0; i < total; i++){
+      const past = i < done, when = past ? (got[i] && lastOf[new Date(got[i]).toDateString()] === i ? dm(new Date(got[i]), en) : '✓') : dm(plus(i - done + (ok ? 1 : 0)), en);
+      h += '<span class="qz-d ' + (past ? 'on' : i === done ? 'now' : '') + '"><i>' + (i + 1) + '</i><small>' + when + '</small></span>';
+    }
+    return h;
+  };
+  const khEnd = (left, en) => {
+    if(!left) return '';
+    const d = plus(left - 1 + (confirmed() ? 1 : 0)), y = d.getFullYear() === new Date().getFullYear() ? '' : ' ' + d.getFullYear();
+    return en ? 'Finish: ' + d.getDate() + ' ' + MEN[d.getMonth()] + y + ', in shaa Allah' : 'تختم إن شاء الله ' + WD[d.getDay()] + ' ' + d.getDate() + ' ' + MON[d.getMonth()] + y;
+  };
+  /* (2.5.46) تقدّم الختمة كلها، غير تقدّم اليوم */
+  const khBar = () => {
+    if(isB()) return '';
+    const n = khatma() ? 604 : Math.max(0, Math.min(603, S.kh - 1)), pct = Math.floor(n * 100 / 604), left = Math.ceil((604 - n) / S.goal), en = window.LANG === 'en';
+    return '<div class="qz-kh" role="progressbar" aria-valuemin="0" aria-valuemax="604" aria-valuenow="' + n + '">'
+      + '<div class="qz-kh-top"><span>' + (en ? 'Khatma progress' : 'تقدّم الختمة') + '</span><b>' + pct + '%</b></div>'
+      + '<div class="qz-kh-days" aria-hidden="true">' + khDays(n, en) + '</div>'
+      + '<div class="qz-kh-sub"><span>' + (en ? n + ' of 604 pages' : n + ' من 604 صفحة') + '</span><span>' + khEnd(left, en) + '</span></div></div>';
+  };
+  /* (2.5.47) الشريط يقف عند الوِرد الحالي (بعد ما يظهر على الشاشة) */
+  const khCenter = () => {
+    const box = home.querySelector('.qz-kh-days'); if(!box || !window.ResizeObserver) return;
+    const ro = new ResizeObserver(() => {
+      if(!box.isConnected){ ro.disconnect(); return; } if(!box.clientWidth) return; ro.disconnect();
+      const c = box.querySelector('.now') || box.lastElementChild, r = c.getBoundingClientRect(), b = box.getBoundingClientRect();
+      box.scrollLeft += (r.left + r.width / 2) - (b.left + b.width / 2);
+    });
+    ro.observe(box);
+  };
   const paintHome = () => {
     newDay(); fix();
     const done = confirmed(), i = S.kh - 1;
-    const G = isB() ? [[1, 'البقرة، صفحة يوميًا'], [16, 'البقرة، 16 صفحة يوميًا'], [48, 'البقرة كاملة يوميًا']] : [[1, 'صفحة يوميًا'], [5, 'خمس صفحات يوميًا'], [20, '20 صفحة يوميًا']];
+    const G = isB() ? [[1, 'البقرة، صفحة يوميًا'], [7, 'البقرة، 7 صفحات يوميًا'], [16, 'البقرة، 16 صفحة يوميًا'], [48, 'البقرة كاملة يوميًا']] : [[1, 'صفحة يوميًا'], [5, 'خمس صفحات يوميًا'], [20, '20 صفحة يوميًا'], [41, '41 صفحة يوميًا'], [61, '61 صفحة يوميًا'], [87, '87 صفحة يوميًا'], [202, '202 صفحة يوميًا']];
     if(editing || !S.chose){
       const t = pickType || (isB() ? 'b' : 'k');
-      const O = t === 'b' ? [[1, 'صفحة يوميًا', 'تتمها في<br>48 يومًا'], [16, 'صفحة يوميًا', 'تتمها في<br>3 أيام'], [48, 'صفحة يوميًا', 'السورة كاملة<br>كل يوم']]
-        : [[1, 'صفحة يوميًا', 'ختمة في<br>20 شهرًا'], [5, 'صفحات يوميًا', 'ختمة في<br>4 أشهر'], [20, 'صفحة يوميًا', 'ختمة في<br>شهر']];
+      /* (2.5.46) الكارت: المدة كبيرة وتحتها عدد الصفحات */
+      const en = window.LANG === 'en', d = (g, n, ar, eng) => [g, n, en ? eng : ar, en ? g + (g === 1 ? ' page a day' : ' pages a day') : g === 1 ? 'صفحة يوميًا' : g < 11 ? g + ' صفحات يوميًا' : g + ' صفحة يوميًا'];
+      /* (2.5.56) البقرة: يوم، ٣، ٧. «صفحة يوميًا» لا تُعرض وتبقى في GOALS لمن اختارها */
+      const O = t === 'b' ? [d(48, '1', 'يوم', 'day'), d(16, '3', 'أيام', 'days'), d(7, '7', 'أيام', 'days')]
+        : [d(20, '1', 'شهر', 'month'), d(41, '15', 'يومًا', 'days'), d(61, '10', 'أيام', 'days'), d(87, '7', 'أيام', 'days'), d(202, '3', 'أيام', 'days'), d(1, '20', 'شهرًا', 'months')];   /* (2.5.49) ترتيب المستخدم. «٤ أشهر» (٥ صفحات) لا يُعرض، ويبقى في GOALS لمن اختاره من قبل */
       const mine = S.chose && t === (isB() ? 'b' : 'k');
       home.innerHTML = '<div class="qz-q">حدِّد وِردك اليومي</div><p class="qz-tip qz-hd">«أَحَبُّ الأعمالِ إلى اللهِ أدومُها وإنْ قلَّ» <small>متفق عليه</small></p>'
         + '<div class="qz-goals qz-type">' + [['k', 'ختمة القرآن'], ['b', 'سورة البقرة']].map(x => '<button type="button" data-t="' + x[0] + '" class="' + (t === x[0] ? 'on' : '') + '" aria-pressed="' + (t === x[0]) + '">' + x[1] + '</button>').join('') + '</div>'
-        + '<div class="qz-goals qz-sq">' + O.map(g => '<button type="button" data-g="' + g[0] + '" class="' + (mine && S.goal === g[0] ? 'on' : '') + '" aria-pressed="' + (!!mine && S.goal === g[0]) + '"><b>' + g[0] + '</b><span>' + g[1] + '</span><small>' + g[2] + '</small></button>').join('') + '</div>'
+        + '<div class="qz-goals qz-sq' + (t === 'k' ? ' qz-sq4' : '') + '">' + O.map(g => sq(g, mine)).join('') + '</div>'
         + (t === 'b' ? '<p class="qz-tip">السورة كاملة في اليوم: نحو 10 صفحات بعد كل صلاة.</p>' : '<p class="qz-tip">الختمة في شهر: نحو 4 صفحات بعد كل صلاة.</p>');
       return;
     }
     /* سطر الورد وزر التعديل: بنفس مكان وشكل «إضافة ذكر خاص» و«تخصيص» (والأيقونة نفسها) */
     const ORD_ROW = window.ORD_ROW || '';
     const ic = (/<button class="ord-link"[^>]*>(<svg.*?<\/svg>)/.exec(ORD_ROW) || [])[1] || '';
-    home.innerHTML = (done ? '' : peek(i))
+    home.innerHTML = khBar() + (done ? '' : peek(i))
       + (done ? '<div class="all-done">' + window.DONE_SVG + '<div class="all-done-title">' + (khatma() ? 'ختمت القرآن الكريم' : 'أتممت وِرد القرآن') + '</div><div class="all-done-sub">' + (khatma() ? 'تقبّل الله منك. ويبدأ وِردك من جديد من سورة الفاتحة.' : 'تقبّل الله منك') + '</div><button type="button" class="replay-btn" data-a="cele" aria-label="أعد الاحتفال">' + window.CELE_SVG + '</button>' + window.qzRemindBtn('data-a="remind"') + '</div><button type="button" class="qz-second qz-more" data-a="more">متابعة القراءة</button>' : '')
       + '<p class="qz-wline">وِردك: ' + G.find(g => g[0] === S.goal)[1] + '</p>'
       + '<div class="zrow qz-zrow"><button type="button" class="wird-add" data-a="edit">' + ic + '<span>تعديل</span></button>'
       + (NATIVE ? '<button type="button" class="wird-add qz-rem" data-a="rem">' + bell() + '<span>' + remLabel() + '</span></button>' : '') + '</div>';
+    khCenter();
     if(window.paintFootCards) window.paintFootCards(home);   /* (2.4.950) بطاقات أسفل القسم مثل باقي الأقسام */
   };
   const bell = () => { const s = document.querySelector('#bellBtn svg'); if(!s) return ''; const c = s.cloneNode(true); const h = c.querySelector('.hslash'); if(h) h.remove(); return c.outerHTML; };
@@ -14266,7 +14335,7 @@ body.qz-reading .sheet-overlay:not(.open), body.qz-reading .undo-toast:not(.show
   const zero = () => {
     const snap = JSON.parse(JSON.stringify(S));
     const st = S.st && S.st.day === today() ? S.st : { kh:Math.max(1, S.kh - S.n), khatmas:S.khatmas };
-    S.kh = st.kh; S.khatmas = st.khatmas; S.n = 0; S.ok = ''; S.okN = 0; S.wrap = ''; S.last = S.kh - 1; save(); notifyWird();
+    S.kh = st.kh; S.khatmas = st.khatmas; S.n = 0; S.ok = ''; S.okN = 0; S.ex = 0; S.wrap = ''; S.last = S.kh - 1; save(); notifyWird();
     return snap;
   };
   window.qzReset = () => {
@@ -14462,7 +14531,7 @@ body.qz-reading .sheet-overlay:not(.open), body.qz-reading .undo-toast:not(.show
   root.querySelector('#qzBack').onclick = () => { if(view === 'index' && idxFrom === 'home'){ leave(); } else if(view === 'read' && from === 'home'){ leave(); } else if(view === 'read' && from === 'index'){ from = idxFrom = 'home'; renderIndex(); show('index'); index.scrollTop = indexTop; } else if(view === 'index' && idxFrom === 'read'){ show('read'); goPage(cur); } else show('home'); };
   let rz = 0; window.addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { if(view === 'read' && root.classList.contains('open')) goPage(cur); }, 150); });
   window.qzChosen = () => !!S.chose;
-  const WK = ['type', 'goal', 'chose', 'set', 'kh', 'pos', 'khatmas', 'days', 'counted', 'wrap', 'day', 'n', 'ok', 'okN', 'st'];
+  const WK = ['type', 'goal', 'chose', 'set', 'kh', 'pos', 'khatmas', 'days', 'counted', 'wrap', 'day', 'n', 'ok', 'okN', 'ex', 'st'];
   const PARTS = { 'q:w':['tsW', WK], 'q:m':['tsM', ['mark', 'markPg']], 'q:k':['tsK', ['wmark', 'wmarkPg']], 'q:l':['tsL', ['last', 'noCont']], 'q:p':['tsP', ['pins']] };
   window.qzSync = {
     snap:() => {
