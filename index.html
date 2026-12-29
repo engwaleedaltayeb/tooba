@@ -3906,7 +3906,7 @@
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4"/><path d="M8.5 7.5L12 4l3.5 3.5"/><path d="M5 12v5a3 3 0 0 0 3 3h8a3 3 0 0 0 3-3v-5"/></svg>
       <span id="aboutShareLabel">شارك الأجر واجعلها صدقة جارية عنك</span>
     </button>
-    <div class="about-ver">الإصدار 2.5.82</div>
+    <div class="about-ver">الإصدار 2.5.83</div>
     <button class="sheet-close" id="aboutClose">إغلاق</button>
   </div>
 </div>
@@ -13924,6 +13924,11 @@ body.qz-nav.bt-leave:not(.focus) #tReset, body.qz-nav.bt-leave:not(.focus) #focu
 #qz.qz-two .kpg{ flex-basis:50%; }
 #qz.qz-two .kpg.kp-l{ scroll-snap-align:none; }
 #qz.qz-two :is(.kpg-in, .kp-h, .kp-f){ max-width:var(--qzw); }
+/* (2.5.83) الصفحتان تكبران مع الشاشة وتتقاربان عند المنتصف كالمصحف المفتوح */
+#qz.qz-two .kpg{ padding-left:56px; padding-right:56px; }
+#qz.qz-two .kp-r :is(.kpg-in, .kp-h, .kp-f){ align-self:flex-end; }
+#qz.qz-two .kp-l :is(.kpg-in, .kp-h, .kp-f){ align-self:flex-start; }
+#qz.qz-two :is(.kp-h, .kp-f){ font-size:clamp(13px, calc(var(--qzw) / 48), 19px); }
 #qz .qz-wend{ margin-top:10px; display:flex; align-items:center; gap:10px; direction:rtl; white-space:nowrap; font:600 13px/22px 'IBM Plex Sans Arabic', system-ui, sans-serif; color:var(--accent-text); }
 #qz .qz-wend::before, #qz .qz-wend::after{ content:''; flex:1; height:1px; background:color-mix(in srgb, var(--accent) 55%, transparent); }
 #qz .kpg-in{ margin:auto 0; width:100%; max-width:640px; align-self:center; padding:8px 0; }
@@ -14053,7 +14058,7 @@ body.qz-reading .sheet-overlay:not(.open), body.qz-reading .undo-toast:not(.show
   root.querySelector('.qz-done').addEventListener('click', (e) => { e.stopPropagation(); if(e.target.closest('.qz-done-x')) closeDone(); else if(e.target.closest('.done-btn')) finish(); });
   const home = $('div', 'qz-home'), index = root.querySelector('.qz-index'), read = root.querySelector('.qz-read'), ku = read.querySelector('.ku'), pill = read.querySelector('.qz-pill');
   if(window.LANG === 'en'){ index.dir = 'ltr'; home.dir = 'ltr'; }   // (2.5.14) الواجهة من اليسار لليمين، وصفحات المصحف تبقى من اليمين
-  let view = 'home', from = 'home', idxFrom = 'home', wird = false, cur = 0, since = Date.now(), W = 0, H = 0, REFW = 0, two = false, laidW = 0;
+  let view = 'home', from = 'home', idxFrom = 'home', wird = false, cur = 0, since = Date.now(), W = 0, H = 0, REFW = 0, two = false, laidW = 0, zoom = 1;
   const WIDE = window.matchMedia('(min-width:900px) and (min-height:560px) and (orientation:landscape)');
   const step = () => two ? 2 : 1, pageW = () => ku.clientWidth / step(), pairOf = (i) => two ? i - i % 2 : i;
 
@@ -14087,7 +14092,7 @@ body.qz-reading .sheet-overlay:not(.open), body.qz-reading .undo-toast:not(.show
     const data = parse(i), mus = S.fs <= 20;
     sec.innerHTML = '<div class="kp-h"><span>سُورَةُ ' + Q.s[surahOf(i) - 1][0] + '</span><span>الجُزْء ' + ar(Q.m[i][2]) + '</span></div><div class="kpg-in"></div><div class="kp-f">' + foot(i) + '</div>';
     const box = sec.querySelector('.kpg-in'); box.style.setProperty('--kfw', W + 'px');
-    const sizeOf = mus ? Math.floor(24 * W / refWidth() * 10) / 10 : S.fs;
+    const sizeOf = mus ? Math.floor(24 * W / refWidth() * 10) / 10 : S.fs * zoom;
     const lh = mus ? Math.min(sizeOf * 2.05, Math.max(sizeOf * 1.9, (H - 72) / 15)) : sizeOf * 2.1;
     box.style.fontSize = sizeOf + 'px'; box.style.lineHeight = lh.toFixed(1) + 'px';
     const head = (l) => l.h ? '<div class="qz-sh"><span class="fr" aria-hidden="true">\uFC20</span><span class="nm">سُورَةُ ' + Q.s[l.h - 1][0] + '</span></div>' : '<div class="qz-bs" aria-label="بسم الله الرحمن الرحيم">' + BSM + '</div>';
@@ -14295,10 +14300,10 @@ body.qz-reading .sheet-overlay:not(.open), body.qz-reading .undo-toast:not(.show
   const measure = () => {
     const probe = ku.children[0]; const cs = getComputedStyle(probe);
     two = WIDE.matches; root.classList.toggle('qz-two', two); laidW = ku.clientWidth;
-    W = Math.min(pageW() - 48, 640);
     H = ku.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
-    /* صفحتان: يُقاس العرض على الارتفاع أيضًا لتظهر الصفحة كاملة بلا تمرير */
-    if(two && S.fs <= 20) W = Math.min(W, Math.floor(refWidth() / 24 * (H - 48) / 27));
+    W = Math.min(pageW() - 48, 640); zoom = 1;
+    /* صفحتان: العرض بقدر ما يتسع الارتفاع لصفحة كاملة، بلا حد ثابت؛ وأحجام الخط الأكبر تكبر بالنسبة نفسها */
+    if(two){ const k = refWidth() / 24; W = Math.floor(Math.min(pageW() - 112, k * (H - 48) / 27)); zoom = Math.max(1, W / k / 22); }
     root.style.setProperty('--qzw', W + 'px');
   };
   const buildShell = () => { if(ku.children.length) return; let h = ''; for(let i = 0; i < 604; i++) h += '<section class="kpg ' + ((i + 1) % 2 ? 'kp-r' : 'kp-l') + '"></section>'; ku.innerHTML = h; };
