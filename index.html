@@ -3127,16 +3127,32 @@
   .ig-box > i:last-child{ width:60%; }
   .ig-add{ position:relative; width:70%; height:46px; display:flex; align-items:center; justify-content:center; gap:8px; border-radius:16px; border:1.5px dashed color-mix(in srgb, var(--text-dim) 45%, transparent); color:var(--text-dim); font-size:13.5px; }
   .ig-add svg{ width:16px; height:16px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; }
-  .qw-demo[data-s="0"] .ig-add .wc-fing{ animation:wcTap 1.1s ease 1.4s both; }
-  .ig-shot{ width:54px; height:92px; padding:8px 7px; border-radius:11px; border:1px solid var(--border); background:var(--surface); display:flex; flex-direction:column; gap:8px; transform:scale(.4); opacity:0; }
-  .ig-shot > i{ height:5px; border-radius:3px; background:color-mix(in srgb, var(--text-dim) 30%, transparent); }
-  .ig-shot > b{ height:20px; border-radius:5px; border:1.5px solid var(--brand); background:color-mix(in srgb, var(--brand) 16%, transparent); }
-  .qw-demo[data-s="1"] .ig-shot{ transform:none; opacity:1; transition:transform .5s cubic-bezier(.3,1.4,.5,1) .5s, opacity .3s ease .5s; }
-  @media (max-height:700px){ .ig-box{ display:none; } .ig-shot{ height:84px; } }
+  .ig-add{ height:60px; transition:border-color .3s ease; }
+  .ig-empty, .ig-full{ position:absolute; inset:0; display:flex; align-items:center; justify-content:center; gap:10px; }
+  .ig-full{ opacity:0; color:var(--text); }
+  .ig-thumb{ width:28px; height:44px; border-radius:6px; border:1px solid var(--border); background:var(--surface); padding:11px 4px; transform:translateY(-70px) scale(1.8); }
+  .ig-thumb b{ display:block; height:11px; border-radius:3px; border:1.5px solid var(--brand); }
+  .qw-demo[data-s="1"] .ig-add{ border-style:solid; border-color:var(--brand); transition:border-color .3s ease 1.4s; }
+  .qw-demo[data-s="1"] .ig-empty{ opacity:0; transition:opacity .2s ease 1.3s; }
+  .qw-demo[data-s="1"] .ig-full{ opacity:1; transition:opacity .25s ease 1.4s; }
+  .qw-demo[data-s="1"] .ig-thumb{ transform:none; transition:transform .7s cubic-bezier(.3,1.3,.5,1) 1.4s; }
+  .qw-demo[data-s="1"] .ig-add .wc-fing{ animation:wcTap 1.1s ease .4s both; }
+  .ig-cap{ position:relative; }
+  .ig-phone{ width:76px; height:122px; padding:12px 9px; border-radius:16px; border:2px solid var(--border); background:var(--surface); display:flex; flex-direction:column; gap:10px; }
+  .ig-phone > i{ height:6px; border-radius:3px; background:color-mix(in srgb, var(--text-dim) 30%, transparent); }
+  .ig-phone > b{ height:28px; border-radius:7px; border:2px solid var(--brand); background:color-mix(in srgb, var(--brand) 16%, transparent); }
+  .ig-frame{ position:absolute; inset:-8px; border:2px dashed var(--brand); border-radius:22px; }
+  .ig-flash{ position:absolute; inset:0; border-radius:16px; background:var(--brand); opacity:0; }
+  .qw-demo[data-s="0"] .ig-flash{ animation:igFlash .5s ease .8s both; }
+  .qw-demo[data-s="0"] .ig-frame{ animation:igFrame .45s ease 1.05s both; }
+  .qw-demo[data-s="0"] .ig-phone{ animation:igSnap .5s ease .8s both; }
+  .ig-lbl{ font-size:12.5px; color:var(--text-dim); }
+  @keyframes igFlash{ 0%, 100%{ opacity:0; } 30%{ opacity:.45; } }
+  @keyframes igFrame{ from{ opacity:0; transform:scale(1.15); } to{ opacity:1; transform:none; } }
+  @keyframes igSnap{ 35%{ transform:scale(.93); } }
   @media (prefers-reduced-motion: reduce){
     #imgOverlay .wc-demo *{ transition:none !important; animation:none !important; }
     #imgOverlay .wc-fing{ display:none; }
-    #imgOverlay .ig-shot{ transform:none; opacity:1; }
     #imgOverlay.open .wn-badge{ animation:none; }
   }
   #imgDemo[data-s="0"] ~ .wc-steps li:nth-child(1), #imgDemo[data-s="1"] ~ .wc-steps li:nth-child(2), #imgDemo[data-s="2"] ~ .wc-steps li:nth-child(3){ color:var(--text); }
@@ -3809,8 +3825,8 @@
   <div class="wn-title">أرِنا المشكلة كما تراها</div>
   <p class="wn-lead">صار بإمكانك إرفاق لقطة شاشة مع مشكلتك أو اقتراحك.</p>
   <div class="wc-demo qw-demo" id="imgDemo" aria-hidden="true">
-    <div class="qw-p qw-p0"><div class="ig-box"><i></i><i></i></div><div class="ig-add"><svg viewBox="0 0 24 24"><path d="M12 5v14"/><path d="M5 12h14"/></svg><span>إرفاق لقطة شاشة</span><i class="wc-fing"></i></div></div>
-    <div class="qw-p qw-p1"><div class="ig-box"><i></i><i></i></div><div class="ig-shot"><i></i><b></b><i></i><i></i></div></div>
+    <div class="qw-p qw-p0"><div class="ig-cap"><div class="ig-phone"><i></i><b></b><i></i><i></i></div><span class="ig-frame"></span><span class="ig-flash"></span></div><div class="ig-lbl">لقطة للشاشة</div></div>
+    <div class="qw-p qw-p1"><div class="ig-box"><i></i><i></i></div><div class="ig-add"><span class="ig-empty"><svg viewBox="0 0 24 24"><path d="M12 5v14"/><path d="M5 12h14"/></svg>إرفاق لقطة شاشة</span><span class="ig-full"><span class="ig-thumb"><b></b></span>أُرفقت الصورة ✓</span><i class="wc-fing"></i></div></div>
     <div class="qw-p qw-p2"><svg class="qw-ok" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><div class="qw-t">وصلتنا رسالتك</div></div>
   </div>
   <ol class="wc-steps"><li>التقط صورة للشاشة التي فيها ملاحظتك</li><li>أرفقها من «المساعدة والملاحظات»</li><li>اكتب رسالتك ثم أرسلها</li></ol>
@@ -3890,7 +3906,7 @@
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4"/><path d="M8.5 7.5L12 4l3.5 3.5"/><path d="M5 12v5a3 3 0 0 0 3 3h8a3 3 0 0 0 3-3v-5"/></svg>
       <span id="aboutShareLabel">شارك الأجر واجعلها صدقة جارية عنك</span>
     </button>
-    <div class="about-ver">الإصدار 2.5.79</div>
+    <div class="about-ver">الإصدار 2.5.80</div>
     <button class="sheet-close" id="aboutClose">إغلاق</button>
   </div>
 </div>
