@@ -3848,7 +3848,7 @@
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4"/><path d="M8.5 7.5L12 4l3.5 3.5"/><path d="M5 12v5a3 3 0 0 0 3 3h8a3 3 0 0 0 3-3v-5"/></svg>
       <span id="aboutShareLabel">شارك الأجر واجعلها صدقة جارية عنك</span>
     </button>
-    <div class="about-ver">الإصدار 2.5.73</div>
+    <div class="about-ver">الإصدار 2.5.75</div>
     <button class="sheet-close" id="aboutClose">إغلاق</button>
   </div>
 </div>
@@ -12721,6 +12721,15 @@ if('serviceWorker' in navigator && /(^|\.)toobaapp\.com$/.test(location.hostname
     [/^([٠-٩]+)$/, m => western(m[1])]
   );
   P.push([/^سورة (?!البقرة$)(.+)$/, m => 'Surah ' + iso(m[1])]);
+  Object.assign(D, {"تذكير بوِرد القرآن: يفتح لك من حيث وقفت، ويتوقف بقية اليوم إذا أتممت وِردك.": "Quran wird reminder: opens where you left off, and stops for the rest of the day once you finish your wird.",
+    "تذكير بوِرد القرآن": "Quran wird reminder", "بعد الظهر": "After Dhuhr", "بعد العصر": "After Asr", "بعد المغرب": "After Maghrib", "بعد العشاء": "After Isha",
+    "وِرد القرآن": "Quran wird", "اضغط لتكمل وِردك من حيث وقفت.": "Tap to continue your wird where you left off.",
+    "أتممت سورة الكهف": "You completed Surah al-Kahf", "البقرة: 261": "Al-Baqarah: 261",
+    "كود طوبى صدقة جارية، نسأل الله أن يتقبّلها عنّا وعن والدينا وأقاربنا وعن المسلمين. وهو مفتوح للجميع بترخيص": "Tooba’s code is an ongoing charity; we ask Allah to accept it from us, our parents, our relatives and all Muslims. It is open to everyone under the",
+    "، يحق لكل أحد أن يستخدمه ويبني عليه. أما اسم «طوبى» وشعارها فمحفوظان للتطبيق الرسمي وحده.": "license: anyone may use it and build on it. The “Tooba” name and logo are reserved for the official app only.",
+    "أخضر": "Green", "أزرق": "Blue", "بنفسجي": "Purple", "وردي": "Pink", "برتقالي": "Orange", "تركواز": "Turquoise", "ذهبي": "Gold",
+    "تقدّم السورة": "Surah progress", "بحث في أسماء الله الحسنى": "Search the Beautiful Names of Allah"});
+  P.push([/^حصتك نحو (?:(صفحتان)|(\d+) (?:صفحات|صفحة))، اضغط لتكمل من حيث وقفت\.$/, m => 'Your share is about ' + (m[1] ? '2' : m[2]) + ' pages. Tap to continue where you left off.']);
   function tr(raw){
     if(typeof raw !== 'string' || !AR.test(raw)) return raw;
     const w = /^(\s*)([\s\S]*?)(\s*)$/.exec(raw), core = w[2], key = core.replace(/\s+/g, ' ');
@@ -13011,7 +13020,7 @@ if('serviceWorker' in navigator && /(^|\.)toobaapp\.com$/.test(location.hostname
       try{
         if(localStorage.getItem('tooba-hide-sup') === '1') return true;
         if(donorState() === 'thanks') return localStorage.getItem('tooba-thx-x') === localStorage.getItem('tooba-donor-at');
-        return !!localStorage.getItem('tooba-sup-ban-x');
+        return !!(window.supBanClosed && window.supBanClosed());
       }catch(e){ return false; }
     };
     const capRow = $s('spSupCapRow'), capSw = $s('spSupCap');
@@ -13109,13 +13118,22 @@ if('serviceWorker' in navigator && /(^|\.)toobaapp\.com$/.test(location.hostname
   // (2.4.805) بانر «صدقة جارية» أعلى قائمة الصباح والمساء بنفس بطاقة الجمعة. يظهر بنفس شرط الكبسولة القديمة (الدعم متاح، ومستخدم جديد بعد 3 أيام)،
   // ولا يظهر يوم الجمعة (لبطاقة الجمعة وحدها) ولا خلال شهر «جزاك الله خيرًا» للمتبرع. يُغلق بالـ✕ نهائيًا (مفتاح محلي tooba-sup-ban-x) مع «تراجع» نحو 4 ثوانٍ (2.4.811)
   const SB_KEY = 'tooba-sup-ban-x';
+  // (2.5.74) الإغلاق بالـ✕ يخفي البانر 30 يومًا ثم يعود. القيمة وقت الإغلاق؛ والقيمة القديمة «1» تبدأ مدتها من الآن
+  window.supBanClosed = function(){
+    try{
+      const v = localStorage.getItem(SB_KEY); if(!v) return false;
+      let t = parseInt(v, 10);
+      if(!(t > 1e12) || t > Date.now()){ t = Date.now(); localStorage.setItem(SB_KEY, String(t)); }
+      return Date.now() - t < 30 * 864e5;
+    }catch(e){ return false; }
+  };
   window.supBanOn = function(){
     try{
       if(!group || group.hidden || !supReady) return false;
       if(new Date().getDay() === 5) return false;
       if(donorState() === 'thanks') return false;
       if(localStorage.getItem('tooba-hide-sup') === '1') return false;   // (2.4.837) مفتاح الإعدادات
-      return !localStorage.getItem(SB_KEY);   // (2.4.811) أُغلق مرة = لا يعود
+      return !window.supBanClosed();
     }catch(e){ return false; }
   };
   window.supBanHTML = function(){
@@ -13333,7 +13351,7 @@ if('serviceWorker' in navigator && /(^|\.)toobaapp\.com$/.test(location.hostname
     const t = e.target.closest && e.target.closest('#supBanGo');
     if(t){ if(typeof haptic === 'function') haptic('tap'); if(window.openSupport) window.openSupport(); return; }
     const b = e.target.closest && e.target.closest('#supBanX'); if(!b) return;
-    try{ localStorage.setItem(SB_KEY, '1'); }catch(err){}
+    try{ localStorage.setItem(SB_KEY, String(Date.now())); }catch(err){}
     if(typeof haptic === 'function') haptic('tap');
     const c = document.getElementById('supBan'); if(c) supBanFold(c);
     if(window.supCapPaint) window.supCapPaint();   // (2.4.837)   // (2.4.820) تبدأ الحركة فورًا ويختفي نهائيًا
