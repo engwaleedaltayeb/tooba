@@ -3906,7 +3906,7 @@
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4"/><path d="M8.5 7.5L12 4l3.5 3.5"/><path d="M5 12v5a3 3 0 0 0 3 3h8a3 3 0 0 0 3-3v-5"/></svg>
       <span id="aboutShareLabel">شارك الأجر واجعلها صدقة جارية عنك</span>
     </button>
-    <div class="about-ver">الإصدار 2.5.81</div>
+    <div class="about-ver">الإصدار 2.5.82</div>
     <button class="sheet-close" id="aboutClose">إغلاق</button>
   </div>
 </div>
@@ -13920,6 +13920,12 @@ body.qz-nav.bt-leave:not(.focus) #tReset, body.qz-nav.bt-leave:not(.focus) #focu
 #qz .ku::-webkit-scrollbar, #qz .kpg::-webkit-scrollbar{ display:none; }
 #qz .kpg{ flex:0 0 100%; height:100%; overflow-y:auto; overflow-x:hidden; scroll-snap-align:start; scroll-snap-stop:always; display:flex; flex-direction:column; box-sizing:border-box; padding:calc(var(--sa-top) + 58px) 24px calc(env(safe-area-inset-bottom, 0px) + 6px); scrollbar-width:none; }
 #qz .kpg:not(.qz-end){ padding-top:calc(max(var(--sa-top), env(safe-area-inset-bottom,0px)) + 54px); padding-bottom:calc(max(var(--sa-top), env(safe-area-inset-bottom,0px)) + 54px); }
+/* (2.5.82) الشاشات الواسعة: صفحتان متجاورتان كالمصحف (الفردية يمينًا) */
+#qz.qz-two .kpg{ flex-basis:50%; }
+#qz.qz-two .kpg.kp-l{ scroll-snap-align:none; }
+#qz.qz-two :is(.kpg-in, .kp-h, .kp-f){ max-width:var(--qzw); }
+#qz .qz-wend{ margin-top:10px; display:flex; align-items:center; gap:10px; direction:rtl; white-space:nowrap; font:600 13px/22px 'IBM Plex Sans Arabic', system-ui, sans-serif; color:var(--accent-text); }
+#qz .qz-wend::before, #qz .qz-wend::after{ content:''; flex:1; height:1px; background:color-mix(in srgb, var(--accent) 55%, transparent); }
 #qz .kpg-in{ margin:auto 0; width:100%; max-width:640px; align-self:center; padding:8px 0; }
 #qz .kl{ position:relative; isolation:isolate; white-space:nowrap; direction:rtl; text-align:right; }
 #qz .kl > span{ display:inline-block; transform-origin:right center; -webkit-text-stroke:.010em currentColor; }
@@ -14047,7 +14053,9 @@ body.qz-reading .sheet-overlay:not(.open), body.qz-reading .undo-toast:not(.show
   root.querySelector('.qz-done').addEventListener('click', (e) => { e.stopPropagation(); if(e.target.closest('.qz-done-x')) closeDone(); else if(e.target.closest('.done-btn')) finish(); });
   const home = $('div', 'qz-home'), index = root.querySelector('.qz-index'), read = root.querySelector('.qz-read'), ku = read.querySelector('.ku'), pill = read.querySelector('.qz-pill');
   if(window.LANG === 'en'){ index.dir = 'ltr'; home.dir = 'ltr'; }   // (2.5.14) الواجهة من اليسار لليمين، وصفحات المصحف تبقى من اليمين
-  let view = 'home', from = 'home', idxFrom = 'home', wird = false, cur = 0, since = Date.now(), W = 0, H = 0, REFW = 0;
+  let view = 'home', from = 'home', idxFrom = 'home', wird = false, cur = 0, since = Date.now(), W = 0, H = 0, REFW = 0, two = false, laidW = 0;
+  const WIDE = window.matchMedia('(min-width:900px) and (min-height:560px) and (orientation:landscape)');
+  const step = () => two ? 2 : 1, pageW = () => ku.clientWidth / step(), pairOf = (i) => two ? i - i % 2 : i;
 
   /* ---------- أدوات الصفحة ---------- */
   const lineHtml = (ws) => ws.map(o => '<span class="kv" data-v="' + o.v + '">' + (o.end ? '<b class="kn">' + ar(o.t) + '</b>' : o.t) + '</span>').join(' ');
@@ -14073,7 +14081,7 @@ body.qz-reading .sheet-overlay:not(.open), body.qz-reading .undo-toast:not(.show
   };
 
   const renderPage = (i) => {
-    const sec = ku.children[i]; const key = S.fs + ':' + W + ':' + H + ':' + (endAt === null ? '' : wStart + '-' + endAt);
+    const sec = ku.children[i]; const key = S.fs + ':' + W + ':' + H + ':' + (two ? 2 : 1) + ':' + (endAt === null ? '' : wStart + '-' + endAt);
     if(!sec || sec.dataset.k === key) return;
     sec.dataset.k = key;
     const data = parse(i), mus = S.fs <= 20;
@@ -14132,6 +14140,7 @@ body.qz-reading .sheet-overlay:not(.open), body.qz-reading .undo-toast:not(.show
         el.innerHTML = h;
       });
     }
+    if(two && endAt === i && i % 2 === 0) box.insertAdjacentHTML('beforeend', '<div class="qz-wend">' + (window.LANG === 'en' ? 'End of today\u2019s wird' : 'نهاية وِرد اليوم') + '</div>');
     /* لا تُقصّ صفحة المصحف: إن طالت (كثرة أسماء السور) تُضغط المسافة بين السطور */
     if(mus){
       const room = sec.clientHeight - parseFloat(getComputedStyle(sec).paddingTop) - parseFloat(getComputedStyle(sec).paddingBottom) - 48 - 16;
@@ -14172,7 +14181,8 @@ body.qz-reading .sheet-overlay:not(.open), body.qz-reading .undo-toast:not(.show
   const flashStart = (s, juz) => {
     clearTimeout(goT); ku.querySelectorAll('.kf-go').forEach(e => e.remove()); ku.querySelectorAll('.qz-jgo').forEach(e => e.classList.remove('qz-jgo'));
     goT = setTimeout(() => {
-      const sec = ku.children[cur]; if(!sec || view !== 'read') return;
+      const has = (p) => p && p.querySelector('.kv[data-v="' + ayaKey(s) + '"]');
+      const sec = two && !has(ku.children[cur]) && has(ku.children[cur + 1]) ? ku.children[cur + 1] : ku.children[cur]; if(!sec || view !== 'read') return;
       const made = [], add = (host, left, width) => { const d = $('div', 'kf-hl kf-go'); d.setAttribute('aria-hidden', 'true'); d.style.left = left + 'px'; d.style.width = width + 'px'; host.appendChild(d); made.push(d); };
       sec.querySelectorAll('.kl').forEach(l => {
         const w = l.querySelectorAll('.kv[data-v="' + ayaKey(s) + '"]'); if(!w.length || l.querySelector('.kf-hl')) return;   /* آية عليها علامة: تظليلها ظاهر */
@@ -14181,7 +14191,7 @@ body.qz-reading .sheet-overlay:not(.open), body.qz-reading .undo-toast:not(.show
         add(l, a - r.left - 3, b - a + 6);
       });
       /* (2.4.993) من تبويب الأجزاء: «الجزء ن» في رأس الصفحة يخضرّ لحظة. لا يضيء إن كان الرأس للجزء السابق (الجزءان ٧ و١١ يبدآن وسط الصفحة) */
-      const jl = juz && Q.m[cur][2] === juz ? sec.querySelector('.kp-h span:last-child') : null; if(jl) jl.classList.add('qz-jgo');
+      const jl = juz && Q.m[Array.prototype.indexOf.call(ku.children, sec)][2] === juz ? sec.querySelector('.kp-h span:last-child') : null; if(jl) jl.classList.add('qz-jgo');
       if(made.length){ const y = made[0].getBoundingClientRect(), v = sec.getBoundingClientRect(); if(y.bottom > v.bottom - 90) sec.scrollTop += y.top - v.top - sec.clientHeight / 3; }   /* الأحجام الأكبر */
       goT = setTimeout(() => { made.forEach(d => d.remove()); if(jl) jl.classList.remove('qz-jgo'); }, 1600);
     }, 280);
@@ -14214,7 +14224,7 @@ body.qz-reading .sheet-overlay:not(.open), body.qz-reading .undo-toast:not(.show
     endAt = null; atEnd = false; root.classList.remove('qz-atend');
   };
   const around = () => { const max = 603;
-    for(let k = cur - 2; k <= cur + 2; k++) if(k >= 0 && k <= max) renderPage(k);
+    for(let k = cur - 2; k <= cur + 1 + step(); k++) if(k >= 0 && k <= max) renderPage(k);
     Array.prototype.forEach.call(ku.children, (s, k) => { if(s !== endSec && s.firstChild && Math.abs(k - cur) > 4){ s.textContent = ''; s.dataset.k = ''; } }); };
   const foot = (i) => ar(i + 1);
   /* البار السفلي يطلع بانزلاق في شاشة الإتمام، كما في الكهف */
@@ -14278,17 +14288,21 @@ body.qz-reading .sheet-overlay:not(.open), body.qz-reading .undo-toast:not(.show
   };
   /* آخر صفحة في المصحف لا تقليب بعدها: تُحسب بعد المكث عليها */
   setInterval(() => {
-    if(document.hidden || !wird || view !== 'read' || !root.classList.contains('open') || cur !== pLast() || cur !== S.kh - 1) return;
+    if(document.hidden || !wird || view !== 'read' || !root.classList.contains('open') || pLast() < cur || pLast() > cur + step() - 1 || S.kh - 1 < cur || S.kh - 1 > pLast()) return;
     if(Date.now() - since < (window.QZ_DWELL || 10000)) return;
-    if(!confirmed()){ if(endAt !== null) complete(cur); }else{ extra(cur); save(); }
+    if(!confirmed()){ if(endAt !== null) complete(pLast()); }else{ extra(pLast()); save(); }
   }, 500);
   const measure = () => {
     const probe = ku.children[0]; const cs = getComputedStyle(probe);
-    W = Math.min(ku.clientWidth - 48, 640);
+    two = WIDE.matches; root.classList.toggle('qz-two', two); laidW = ku.clientWidth;
+    W = Math.min(pageW() - 48, 640);
     H = ku.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+    /* صفحتان: يُقاس العرض على الارتفاع أيضًا لتظهر الصفحة كاملة بلا تمرير */
+    if(two && S.fs <= 20) W = Math.min(W, Math.floor(refWidth() / 24 * (H - 48) / 27));
+    root.style.setProperty('--qzw', W + 'px');
   };
   const buildShell = () => { if(ku.children.length) return; let h = ''; for(let i = 0; i < 604; i++) h += '<section class="kpg ' + ((i + 1) % 2 ? 'kp-r' : 'kp-l') + '"></section>'; ku.innerHTML = h; };
-  const goPage = (i) => { cur = Math.max(0, Math.min(603, i)); measure(); around(); ku.scrollLeft = -cur * ku.clientWidth; since = Date.now(); state(); };
+  const goPage = (i) => { cur = Math.max(0, Math.min(603, i)); measure(); cur = pairOf(cur); around(); ku.scrollLeft = -cur * pageW(); since = Date.now(); state(); };
   const state = () => {
     root.classList.toggle('qz-mus', S.fs <= 20);   /* (2.5.55) أصغر خط = صفحة المصحف كاملة */
     const pg = ku.children[cur]; root.classList.toggle('scrolled', view === 'read' && !!pg && pg.scrollTop > 4);
@@ -14298,32 +14312,39 @@ body.qz-reading .sheet-overlay:not(.open), body.qz-reading .undo-toast:not(.show
       /* (2.5.2) الداخل كالخارج تمامًا: يعدّ الصفحات المُتمّة لا الصفحة المعروضة */
       const done = S.day !== today() ? 0 : confirmed() ? S.goal : Math.min(S.n, S.goal - 1), f = done / S.goal;
       bar.firstChild.style.width = (f * 100).toFixed(1) + '%'; bar.setAttribute('aria-valuenow', Math.round(f * 100));
-      rb.disabled = !canReset() && cur === wStart;
+      rb.disabled = !canReset() && cur === pairOf(wStart);
       const h = '<b class="pnum">' + done + '</b> من ' + S.goal + (confirmed() && S.ex > 0 ? ' · <bdi dir="ltr" class="pnum">+' + S.ex + '</bdi>' : ''), cn = root.querySelector('.qz-cnt');
       if(cn.dataset.v !== h){ cn.dataset.v = h; cn.innerHTML = h; }
     }
   };
 
   /* ---------- حساب الورد (2.4.958): الصفحة تُحسب فور تقليبها للتالية؛ ومن خرج دون تقليب تُحسب له بعد ١٠ ثوانٍ (settle) ---------- */
-  const moved = (to) => {
-    if(to === cur) return;
-    closeDone(); newDay();
-    if(wird && to === cur + 1 && cur >= S.kh - 1){
-      if(confirmed()) extra(cur);
-      else if(endAt !== null && cur >= wStart){ if(cur >= endAt) complete(cur); else { S.kh = cur + 2; S.n = Math.min(S.goal - 1, wBase + cur - wStart + 1); } }
+  const count = (from, to) => {
+    if(wird && to === from + 1 && from >= S.kh - 1){
+      if(confirmed()) extra(from);
+      else if(endAt !== null && from >= wStart){ if(from >= endAt) complete(from); else { S.kh = from + 2; S.n = Math.min(S.goal - 1, wBase + from - wStart + 1); } }
     }
     /* (2.5.5) الرجوع ينقص التقدّم إلى الموضع الحالي، والتقدّم ثانيةً يعيده؛ ووِرد اليوم المكتمل لا ينقص.
        القفزة البعيدة ليست تقليبًا (إعادة تخطيط الشاشة)، فلا تُنقص شيئًا */
-    else if(wird && to < cur && cur - to <= 3 && endAt !== null && !confirmed() && to < S.kh - 1){
+    else if(wird && to < from && from - to <= 3 && endAt !== null && !confirmed() && to < S.kh - 1){
       const d0 = S.st && S.st.day === today() ? S.st.kh - 1 : wStart - wBase;
       wStart = Math.max(to, d0); wBase = wStart - d0; endAt = Math.min(pLast(), d0 + S.goal - 1);
       S.kh = wStart + 1; S.n = Math.min(S.goal - 1, wBase);
     }
     /* (2.5.76) بعد الإتمام: الرجوع ينقص عدّاد الزيادة صفحةً صفحة إلى الصفر، ولا يمسّ الورد المكتمل */
-    else if(wird && to < cur && cur - to <= 3 && confirmed() && S.ex > 0 && to < S.kh - 1){
+    else if(wird && to < from && from - to <= 3 && confirmed() && S.ex > 0 && to < S.kh - 1){
       const back = Math.max(0, Math.min(S.ex, S.kh - 1 - to, S.kh - 1 - pFirst()));
       S.ex -= back; S.kh -= back;
     }
+  };
+  const moved = (to) => {
+    if(to === cur) return;
+    closeDone(); newDay();
+    if(two && Math.abs(to - cur) === 2){
+      const mid = (cur + to) / 2, k = S.kh;
+      count(cur, mid);
+      if(!(S.kh === pFirst() + 1 && k > S.kh)) count(mid, to);   /* إن عاد الموضع لأول المصحف فلا تُعدّ الصفحة التالية */
+    }else count(cur, to);
     cur = to; since = Date.now(); S.last = cur; save(); around(); state();
   };
   /* المستخدم وقف على صفحة وقرأ فيها ثم خرج: ما قبلها محسوب، ويرجع إليها هي */
@@ -14332,7 +14353,7 @@ body.qz-reading .sheet-overlay:not(.open), body.qz-reading .undo-toast:not(.show
     if(Date.now() - since < (window.QZ_DWELL || 10000)) return;
     if(confirmed()){ if(S.wrap !== today() && cur > S.kh - 1 && cur <= pLast()){ S.ex = (S.ex || 0) + cur + 1 - S.kh; S.kh = cur + 1; save(); state(); } }
     else if(endAt !== null){
-      if(cur >= endAt) complete(cur > endAt ? cur - 1 : cur);
+      if(cur + step() - 1 >= endAt) complete(Math.max(endAt, cur - 1));
       else if(cur > S.kh - 1 && cur > wStart){ S.kh = cur + 1; S.n = Math.min(S.goal - 1, wBase + cur - wStart); save(); }
     }
   };
@@ -14341,8 +14362,8 @@ body.qz-reading .sheet-overlay:not(.open), body.qz-reading .undo-toast:not(.show
   let raf = 0;
   ku.addEventListener('scroll', () => {
     if(raf) return;
-    raf = requestAnimationFrame(() => { raf = 0; if(view !== 'read' || !ku.clientWidth) return; const x = Math.abs(ku.scrollLeft) / ku.clientWidth, k = Math.round(x); if(Math.abs(x - k) < 0.08){
-      moved(k); } state(); });
+    raf = requestAnimationFrame(() => { raf = 0; if(view !== 'read' || !ku.clientWidth || ku.clientWidth !== laidW || two !== WIDE.matches) return; const x = Math.abs(ku.scrollLeft) / ku.clientWidth, k = Math.round(x); if(Math.abs(x - k) < 0.08){
+      moved(k * step()); } state(); });
   }, { passive:true });
   /* (2.5.36) السكرول داخل الصفحة لا يعيد حساب الواجهة كلها: يبدّل خلفية الأعلى فقط */
   ku.addEventListener('scroll', () => { const pg = ku.children[cur]; root.classList.toggle('scrolled', view === 'read' && !!pg && pg.scrollTop > 4); }, { capture:true, passive:true });
@@ -14362,7 +14383,7 @@ body.qz-reading .sheet-overlay:not(.open), body.qz-reading .undo-toast:not(.show
   ku.addEventListener('pointerdown', (e) => {
     down = { t:Date.now(), x:e.clientX, y:e.clientY, long:false };
     const w = wordAt(e); clearTimeout(hold);
-    if(w) hold = setTimeout(() => { down.long = true; if(typeof haptic === 'function') haptic('tap'); askAya(w.dataset.v); }, 500);
+    if(w) hold = setTimeout(() => { down.long = true; if(typeof haptic === 'function') haptic('tap'); askAya(w.dataset.v, Array.prototype.indexOf.call(ku.children, w.closest('.kpg'))); }, 500);
   });
   ku.addEventListener('pointermove', (e) => { if(down && Math.hypot(e.clientX - down.x, e.clientY - down.y) > 10) clearTimeout(hold); });
   ['pointerup', 'pointercancel'].forEach(n => ku.addEventListener(n, () => clearTimeout(hold)));
@@ -14379,7 +14400,7 @@ body.qz-reading .sheet-overlay:not(.open), body.qz-reading .undo-toast:not(.show
     paintNav();
   };
   const fonts = () => { root.querySelector('#qzSmall').disabled = S.fs === SIZES[0]; root.querySelector('#qzBig').disabled = S.fs === SIZES[SIZES.length - 1]; };
-  const size = (d) => { S.fs = SIZES[Math.max(0, Math.min(SIZES.length - 1, SIZES.indexOf(S.fs) + d))]; save(); fonts(); around(); ku.children[cur].scrollTop = 0; state(); };
+  const size = (d) => { S.fs = SIZES[Math.max(0, Math.min(SIZES.length - 1, SIZES.indexOf(S.fs) + d))]; save(); fonts(); measure(); around(); ku.children[cur].scrollTop = 0; if(two) ku.children[cur + 1].scrollTop = 0; state(); };
   root.querySelector('#qzBig').onclick = () => size(1);
   root.querySelector('#qzSmall').onclick = () => size(-1);
 
@@ -14606,8 +14627,8 @@ body.qz-reading .sheet-overlay:not(.open), body.qz-reading .undo-toast:not(.show
     showUndo('quran', null, null, 'تم تصفير وِرد اليوم', () => { Object.assign(S, snap); save(); wStart = was.wStart; wBase = was.wBase; endAt = was.endAt; lastDone.quran = confirmed() ? S.goal : null; goPage(was.cur); });
   };
   const leave = () => { endHint(); settle(); closeDone(); document.body.classList.remove('qz-reading'); if(undoState && undoState.mode === 'quran') hideUndo(); view = 'home'; clearEnd(); setTimeout(endNav, 0); root.classList.remove('open', 'bare', 'scrolled'); if(mode === 'quran') render(); try{ svUpdate(); }catch(e){} if(justDone){ justDone = false; backY = null; scrollHome(); } if(backY !== null){ const y = backY; backY = null; window.scrollTo(0, y); requestAnimationFrame(() => window.scrollTo(0, y)); } };
-  const askAya = (v) => {
-    const [s, a] = v.split(':').map(Number), words = [], k = markKey(), pg = cur;
+  const askAya = (v, at) => {
+    const [s, a] = v.split(':').map(Number), words = [], k = markKey(), pg = at >= 0 ? at : cur;
     for(let i = Math.max(0, pg - 1); i <= Math.min(603, pg + 1); i++) parse(i).forEach(l => { if(l.w) l.w.forEach(o => { if(o.v === v && !o.end) words.push(o.t); }); });
     window.ayaSheet({ host:root, v:v, surah:Q.s[s - 1][0], s:s, n:a, words:words, sajda:words.some(t => t.includes('\u06E9')), marked:S[k] === v, onMark:() => { S[k] = S[k] === v ? '' : v; S[k + 'Pg'] = pg; save(); paintMark(); } });
   };
@@ -14780,7 +14801,16 @@ body.qz-reading .sheet-overlay:not(.open), body.qz-reading .undo-toast:not(.show
     if(!S.plan || (S.plan.from === 1 && S.plan.to === 114)) S.khatmas++; S.kh = pFirst() + 1; save(); show('home'); haptic('done'); if(typeof megaCelebrate === 'function') megaCelebrate();
   };
   root.querySelector('#qzBack').onclick = () => { if(view === 'index' && idxFrom === 'home'){ leave(); } else if(view === 'read' && from === 'home'){ leave(); } else if(view === 'read' && from === 'index'){ from = idxFrom = 'home'; renderIndex(); show('index'); index.scrollTop = indexTop; } else if(view === 'index' && idxFrom === 'read'){ show('read'); goPage(cur); } else show('home'); };
-  let rz = 0; window.addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { if(view === 'read' && root.classList.contains('open')) goPage(cur); }, 150); });
+  let rz = 0; window.addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { if(view === 'read' && root.classList.contains('open')){
+    /* من صفحتين إلى واحدة: نقف على صفحة الورد الحالية لا على اليمنى */
+    goPage(two && !WIDE.matches && wird && S.kh - 1 === cur + 1 ? cur + 1 : cur); } }, 150); });
+  document.addEventListener('keydown', (e) => {
+    if((e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') || view !== 'read' || !root.classList.contains('open') || e.altKey || e.ctrlKey || e.metaKey) return;
+    if(document.querySelector('#ayaSheet.open, .sheet-overlay.open') || /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
+    e.preventDefault();
+    const to = Math.max(0, Math.min(pairOf(603), cur + (e.key === 'ArrowLeft' ? step() : -step())));   /* المصحف: اليسار للتالية */
+    ku.scrollTo({ left:-to * pageW(), behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  });
   window.qzChosen = () => !!S.chose;
   const WK = ['type', 'goal', 'chose', 'set', 'kh', 'pos', 'khatmas', 'days', 'counted', 'wrap', 'day', 'n', 'ok', 'okN', 'ex', 'st'];
   const PARTS = { 'q:w':['tsW', WK], 'q:m':['tsM', ['mark', 'markPg']], 'q:k':['tsK', ['wmark', 'wmarkPg']], 'q:l':['tsL', ['last', 'noCont']], 'q:p':['tsP', ['pins']] };
