@@ -1185,7 +1185,6 @@
   .sheet-ico span{ font-size:13px; color:var(--text); }
   body.qz-nav #sheetOverlay{ z-index:130; }   /* فوق صفحة القرآن وشريطها */
   .sheet-steps .ios-share{ width:18px; height:18px; vertical-align:-3px; fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; }
-  .pv-ios{ position:fixed; z-index:60; left:12px; bottom:calc(96px + env(safe-area-inset-bottom)); border:1px dashed var(--border); border-radius:999px; background:var(--surface); color:var(--text-dim); font:500 12px/1 inherit; font-family:inherit; padding:9px 13px; cursor:pointer; }
   html.pb-off body:not(.settings-open) .top-actions, html.pb-desk body:not(.settings-open) .top-actions{ display:none !important; }
   .flame-btn, .reset-btn, .theme-toggle{ top:calc(var(--sa-top) + 14px + var(--pb, 0px)); }
   body #tReset, body #focusBtn, body #hapticBtn{ top:calc(var(--sa-top) + 14px + var(--pb, 0px)) !important; }
@@ -3785,7 +3784,7 @@
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4"/><path d="M8.5 7.5L12 4l3.5 3.5"/><path d="M5 12v5a3 3 0 0 0 3 3h8a3 3 0 0 0 3-3v-5"/></svg>
       <span id="aboutShareLabel">شارك الأجر واجعلها صدقة جارية عنك</span>
     </button>
-    <div class="about-ver">الإصدار 2.5.94</div>
+    <div class="about-ver">الإصدار 2.5.95</div>
     <button class="sheet-close" id="aboutClose">إغلاق</button>
   </div>
 </div>
@@ -10503,7 +10502,7 @@ const ua = navigator.userAgent;
 const isIOS = /iPad|iPhone|iPod/.test(ua) || (ua.includes('Macintosh') && 'ontouchend' in document);
 const isAndroid = /Android/.test(ua);
 // على الويب: زر «حمّل التطبيق من جوجل بلاي» هو الأساسي؛ على الآيفون (مفيش Play) يفضل «ثبت التطبيق» الأصلي
-const PREVIEW = !/(^|\.)toobaapp\.com$/.test(location.hostname);   /* (2.5.89) في المعاينة (الآرتيفاكت) يظهر الشريط على كل الأجهزة */
+const PREVIEW = !NATIVE && /(^|\.)claudeusercontent\.com$/.test(location.hostname);   /* (2.5.95) قائمة سماح: التطبيق والموقع لا يكونان معاينة أبدًا */   /* (2.5.89) في المعاينة (الآرتيفاكت) يظهر الشريط على كل الأجهزة */
 if(isIOS && !PREVIEW){ document.getElementById('playBtn').style.display = 'none'; document.getElementById('playBtnEn').style.display = 'none'; }
 
 // ---------- (2.5.88) شريط «حمّل التطبيق» ----------
@@ -10531,12 +10530,7 @@ if(isIOS && !PREVIEW){ document.getElementById('playBtn').style.display = 'none'
     let live = true; const step = () => { if(!live) return; sync(); requestAnimationFrame(step); }; step();
     a.onfinish = () => { live = false; done(); a.cancel(); b.cancel(); box.removeAttribute('style'); delete box.dataset.closing; };
   };
-  /* (2.5.93) الآيفون: الشريط نفسه بزر «طريقة الإضافة». وفي المعاينة فقط زر للتبديل بين شكل الأندرويد والآيفون */
-  if(PREVIEW){
-    const pv = document.createElement('button'); pv.type = 'button'; pv.className = 'pv-ios'; pv.textContent = 'معاينة الآيفون';
-    pv.onclick = () => { pv.textContent = root.classList.toggle('pb-ios') ? 'معاينة الأندرويد' : 'معاينة الآيفون'; root.classList.remove('pb-off'); };
-    document.body.appendChild(pv);
-  }
+  /* (2.5.95) أُزيل زر «معاينة الآيفون»: ظهر داخل التطبيق. لا توضع أدوات تجربة في الملف الذي يُنشر */
   document.addEventListener('click', (e) => {
     if(e.target.closest && e.target.closest('.pbar-add')){ e.preventDefault(); openSheet(); }
     if(e.target.closest && e.target.closest('.pbar-x')){ e.preventDefault(); close(e.target.closest('.top-actions')); }
