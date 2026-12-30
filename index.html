@@ -3906,7 +3906,7 @@
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4"/><path d="M8.5 7.5L12 4l3.5 3.5"/><path d="M5 12v5a3 3 0 0 0 3 3h8a3 3 0 0 0 3-3v-5"/></svg>
       <span id="aboutShareLabel">شارك الأجر واجعلها صدقة جارية عنك</span>
     </button>
-    <div class="about-ver">الإصدار 2.5.83</div>
+    <div class="about-ver">الإصدار 2.5.85</div>
     <button class="sheet-close" id="aboutClose">إغلاق</button>
   </div>
 </div>
@@ -11596,7 +11596,8 @@ function syncSnapshot(){
   return o;
 }
 // يُنادى من كل دوال الحفظ: يقارن اللقطة بالحالة السابقة ويسجّل وقت آخر تعديل لكل مفتاح (ما نغيّرش شكل المفاتيح في localStorage)
-function dayStale(){ return new Date().toDateString() !== BOOT_DAY; }   // عدّى منتصف الليل والصفحة لسه ما اتحدّثتش: لا نزامن بيانات أمس تحت تاريخ اليوم
+let winStale = false;   // (2.5.84) نافذة أخرى غيّرت البيانات: ما في ذاكرة هذه النافذة قديم
+function dayStale(){ return winStale || new Date().toDateString() !== BOOT_DAY; }   // عدّى منتصف الليل والصفحة لسه ما اتحدّثتش: لا نزامن بيانات أمس تحت تاريخ اليوم
 function syncTouch(seedT){
   if(!window.__syncReady || syncApplying || !syCfg() || dayStale()) return;
   const st = syState(), cur = syncSnapshot(), now = typeof seedT === 'number' ? seedT : Date.now(), d = ymd(new Date());
@@ -11659,6 +11660,7 @@ function syncApply(st){
       else if(k === 'sv'){ secView = v === 'cards' ? 'cards' : 'strip'; }
       else if(k === 'st'){ try{ localStorage.setItem(STREAK_KEY, JSON.stringify(v)); }catch(e){} }
     });
+    if(st.wo && st.wo.v === null) wirdOrder = [];   // (2.5.84) «الترتيب الافتراضي» للأوراد يصل لكل الأجهزة
     if(st.so && st.so.v === null) secOrder = [];
     if(st.sp && st.sp.v === null) secPin = null;
     if(st.sv && st.sv.v === null) secView = 'strip';
@@ -12305,6 +12307,24 @@ const syWake = () => { if(rolloverCheck()) return; if(syCfg()) setTimeout(syncNo
 document.addEventListener('visibilitychange', () => { if(document.visibilityState === 'visible') syWake(); });
 window.addEventListener('online', syWake); window.addEventListener('focus', syWake);
 if(NATIVE){ try{ nativePlugin('App').addListener('resume', syWake); }catch(e){} }
+// (2.5.84) طوبى مفتوح في نافذتين: النافذة التي لم يحدث فيها التغيير تُحدّث نفسها، حتى لا تكتب القديم فوق الجديد
+const WIN_KEYS = ['tooba-wird-order', 'tooba-order', 'tooba-sec-order', 'tooba-sec-pin', 'tooba-sec-view', 'tooba-wird-cust', 'tooba-custom-wirds', 'tooba-custom-adhkar', 'tooba-wird-targets', 'tooba-progress-v1', 'tooba-wird', 'tooba-tasbih'];
+let winT = 0;
+function winReload(){
+  if(!winStale) return;
+  clearTimeout(winT);
+  const a = document.activeElement, typing = a && /^(INPUT|TEXTAREA)$/.test(a.tagName) && a.value;
+  if(typing){ winT = setTimeout(winReload, 5000); return; }
+  try{ sessionStorage.setItem('tooba-skip-splash', '1'); }catch(e){}
+  location.reload();
+}
+window.addEventListener('storage', (e) => {
+  if(e.key !== null && !WIN_KEYS.includes(e.key)) return;
+  winStale = true; clearTimeout(syncTimer); clearTimeout(winT);
+  if(document.visibilityState !== 'visible' || !document.hasFocus()) winT = setTimeout(winReload, 1500);
+});
+window.addEventListener('focus', winReload);
+document.addEventListener('visibilitychange', () => { if(document.visibilityState === 'visible') winReload(); });
 window.__syncReady = true;
 paintTapStats();
 setTimeout(() => { if(syCfg()) syncNow(); }, 3000);
@@ -13854,6 +13874,14 @@ body.qz-nav .bnav.hide, body.qz-nav.qz-type .bnav{ transform:translate(-50%, 170
 .qz-home .qz-d.today small{ color:var(--accent-text); font-weight:600; }
 .qz-home .qz-d.now i{ border-color:var(--accent); background:transparent; color:var(--accent-text); }
 .qz-home .qz-d.now small{ color:var(--accent-text); font-weight:600; }
+/* (2.5.85) الماء: نفس أخضر المربع المتمّ، يرتفع بموجة مرة واحدة ثم يسكن */
+.qz-home .qz-d i{ position:relative; overflow:hidden; }
+.qz-home .qz-d i em{ position:relative; font-style:normal; }
+.qz-home .qz-water{ position:absolute; left:0; right:0; bottom:0; height:max(7px, calc(var(--f) * 100%)); text-decoration:none; pointer-events:none; --wc:color-mix(in srgb, var(--accent) 16%, transparent); background:var(--wc); animation:qzRise 1.4s cubic-bezier(.3,.7,.3,1) .15s both; }
+.qz-home .qz-water::before{ content:''; position:absolute; left:0; bottom:100%; width:200%; height:4px; background:var(--wc); -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 4' preserveAspectRatio='none'%3E%3Cpath d='M0 2Q5 0 10 2T20 2T30 2T40 2V4H0Z'/%3E%3C/svg%3E") 0 0/50% 100% repeat-x; mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 4' preserveAspectRatio='none'%3E%3Cpath d='M0 2Q5 0 10 2T20 2T30 2T40 2V4H0Z'/%3E%3C/svg%3E") 0 0/50% 100% repeat-x; animation:qzWave 1.8s ease-out both; }
+@keyframes qzRise{ from{ height:0; } }
+@keyframes qzWave{ from{ transform:translateX(-50%); } to{ transform:translateX(0); } }
+@media (prefers-reduced-motion:reduce){ .qz-home .qz-water, .qz-home .qz-water::before{ animation:none; } }
 .qz-home .qz-kh-sub{ font-size:12px; color:var(--text-dim); }
 #qz.qz-wird #qzList{ display:none; }
 .qz-index small{ font:13px 'IBM Plex Sans Arabic', system-ui, sans-serif; color:var(--text-dim); }
@@ -14507,7 +14535,9 @@ body.qz-reading .sheet-overlay:not(.open), body.qz-reading .undo-toast:not(.show
       const past = i < done, isToday = past && !!got[i] && lastOf[new Date(got[i]).toDateString()] === i && new Date(got[i]).toDateString() === plus(0).toDateString();
       const when = past ? (isToday ? dm(new Date(got[i]), en) : '<svg class="qz-ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>') : dm(plus(i - done + (ok ? 1 : 0)), en);
       const cls = past ? (isToday ? 'on today' : 'on') : i === done ? (ok ? 'next' : 'now') : '';
-      h += '<span class="qz-d ' + cls + '"' + (!past && i === done ? ' data-a="wird"' : '') + '><i>' + (i + 1) + '</i><small>' + when + '</small></span>';
+      /* (2.5.85) مربع ورد اليوم يمتلئ كالكوب بقدر ما قُرئ منه */
+      const fill = cls === 'now' && S.day === today() ? Math.min(S.n, S.goal - 1) / S.goal : 0;
+      h += '<span class="qz-d ' + cls + '"' + (!past && i === done ? ' data-a="wird"' : '') + '><i>' + (fill > 0 ? '<u class="qz-water" style="--f:' + fill.toFixed(3) + '" aria-hidden="true"></u>' : '') + '<em>' + (i + 1) + '</em></i><small>' + when + '</small></span>';
     }
     return h;
   };
