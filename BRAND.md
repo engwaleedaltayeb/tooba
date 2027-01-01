@@ -9,11 +9,11 @@
 1. **الاسم:** «طوبى» / «Tooba» وأي اسم يشبهه إلى حد يوقع في اللبس.
 2. **الشعار:** شعار طوبى (الأخضر) بجميع أشكاله، ومنه أيقونة التطبيق التي تحمله.
 
-وكذلك يلزم التمييز بين نسختك والرسمية في أمور تقنية لا تُستعمل إلا مرة واحدة: معرّف الحزمة `com.toobaapp.tooba` والدومين `toobaapp.com` وحسابات الدعم والتبرع.
+وكذلك يلزم التمييز بين نسختك والرسمية في أمور تقنية لا تُستعمل إلا مرة واحدة: معرّف الحزمة `com.toobaapp.tooba` والدومين `toobaapp.com`.
 
 ### إن بنيت على الكود
 - ضع اسمك وشعارك أنت، ولا تقدّم تطبيقك على أنه طوبى الرسمي أو تابع له.
-- لا تستخدم معرّف الحزمة ولا الدومين ولا روابط الدعم الخاصة بنا.
+- لا تستخدم معرّف الحزمة ولا الدومين.
 - كل شيء آخر لك: الأيقونات، والتصميم، والألوان، وطريقة العمل.
 - الإشارة إلى أنه «مبني على كود طوبى» مع رابط المستودع مستحبة وليست شرطًا، مع بقاء إشعار حقوق النشر وملف NOTICE كما يقتضيه الترخيص.
 
@@ -28,11 +28,11 @@ Everything in this repository is open to everyone as a sadaqa jariyah: code, des
 1. **The name:** "Tooba" / "طوبى", and any name confusingly similar to it.
 2. **The logo:** the Tooba (green) logo in all its forms, including the app icon that carries it.
 
-Technical identifiers that can only belong to one app are also not reusable: the application ID `com.toobaapp.tooba`, the domain `toobaapp.com`, and the official support/donation accounts.
+Technical identifiers that can only belong to one app are also not reusable: the application ID `com.toobaapp.tooba`, and the domain `toobaapp.com`.
 
 ### If you build on this code
 - Use your own name and logo, and do not present your app as the official Tooba or as affiliated with it.
-- Do not reuse our application ID, domain, or support/donation links.
+- Do not reuse our application ID or domain.
 - Everything else is yours: icons, design, colors, behavior.
 - Saying "Based on Tooba's code" with a link to this repository is appreciated but not required; the copyright notice and NOTICE file must be kept as the license requires.
 
