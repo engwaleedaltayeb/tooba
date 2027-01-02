@@ -1,0 +1,5 @@
+King Fahd Glorious Quran Printing Complex — Mushaf-Publisher fonts (QCF4).
+Copyright of the Complex, all rights reserved. Included unmodified, for non-commercial use.
+https://qurancomplex.gov.sa
+
+fonts/QCF_BSML.TTF: King Fahd Glorious Quran Printing Complex (sura frame and basmala). Included unmodified, for non-commercial use.

@@ -1,16 +1,18 @@
-const VERSION = 'tooba-v2.5.152';
+const VERSION = 'tooba-v2.5.198';
 const CORE = [
   '/', '/index.html', '/manifest.webmanifest',
   '/icon-192.png', '/icon-512.png', '/icon-maskable-512.png', '/badge-96.png',
   '/apple-touch-icon.png', '/favicon.ico', '/favicon-32.png', '/favicon-64.png',
   '/fonts/plex-400.woff', '/fonts/plex-500.woff', '/fonts/plex-600.woff',
   '/fonts/naskh-400.woff', '/fonts/naskh-700.woff', '/fonts/amiri-700.woff',
-  '/fonts/hafs.ttf'
+  '/fonts/hafs.ttf', '/fonts/QCF_BSML.TTF'
 ];
 
 // ملفات البيانات الكبيرة (التفسير): مخزن مستقل لا يُعاد تنزيله مع كل إصدار. غيّر الاسم فقط إذا تغيّر الملف نفسه.
 const DATA = 'tooba-data-1';
 const DATA_FILES = ['/tafsir.js'];
+// خطوط المصحف المطبوع: تديرها الصفحة نفسها في مخزن مستقل، ولا تُمسح مع تحديث الإصدار
+const QCF = 'tooba-qcf4';
 const keepData = () => caches.open(DATA).then((c) => Promise.allSettled(DATA_FILES.map(async (u) => {
   if (await c.match(u)) return;
   const r = await fetch(u, { cache: 'reload' });
@@ -33,7 +35,7 @@ self.addEventListener('install', (e) => {
 self.addEventListener('activate', (e) => {
   e.waitUntil(
     caches.keys()
-      .then((keys) => Promise.all(keys.filter((k) => k !== VERSION && k !== DATA).map((k) => caches.delete(k))))
+      .then((keys) => Promise.all(keys.filter((k) => k !== VERSION && k !== DATA && k !== QCF).map((k) => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });
@@ -44,6 +46,7 @@ self.addEventListener('fetch', (e) => {
   const url = new URL(req.url);
   // واجهات الخادم (المزامنة وغيرها) لا تُخزَّن أبدًا: لازم ترجع بيانات حيّة
   if (url.origin === location.origin && url.pathname.startsWith('/api/')) return;
+  if (url.origin === location.origin && url.pathname.startsWith('/fonts/qcf4/')) return;
 
   // الصفحة نفسها: الشبكة أولًا، ولو مفيش نت من الكاش
   if (url.origin === location.origin && DATA_FILES.includes(url.pathname)) {
